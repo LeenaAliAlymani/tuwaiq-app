@@ -16,6 +16,7 @@ export default function Screen65bStreakAnswerCorrect() {
         a={[
           [
             when([eq(ref('nav/streak-from'), 'trainee'), [go('23-trainee-home-default', 'back')]], [true, []]),
+            when([eq(ref('nav/streak-from'), 'new'), [go('23n-newuser-home-firstday', 'back')]], [true, []]),
             when([eq(ref('nav/streak-from'), 'timer'), [go('23b-trainee-home-sessiontimer', 'back')]], [true, []]),
             when([eq(ref('nav/streak-from'), 'visitor'), [go('44-shared-home-default', 'back')]], [true, []]),
           ],

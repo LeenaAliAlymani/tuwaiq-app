@@ -43,20 +43,36 @@ const fromHash = () => {
 
 export function start(initial: string) {
   const slug = fromHash() || initial;
+  // فتح رئيسية دور مباشرة من رابط يثبّت صاحب الحساب
+  const owner: Record<string, string> = {
+    '63-shared-profile-roleswitcher': 'parent',
+    '63a-trainee-profile-star': 'trainee',
+    '63l-trainer-profile-nodependents': 'exec',
+    '63b2-trainee-journeys-shahad': 'trainee',
+  };
+  if (read('user/home') === 'guest' && getState().vars['user/signed']) setVar('user/home', 'new'); // حسابات محفوظة من نسخة أقدم
+  setVar('user/signed', false);
+  const opened = roleOfHome(slug) ?? (read('user/home') === 'guest' ? owner[slug] : undefined);
+  if (opened) setVar('user/home', opened);
   record(() => history.replaceState({ depth: 0 }, '', `#/${slug}`));
   emit({ stack: [{ key: seq++, slug }], overlays: [], transition: 'none' });
   addEventListener('popstate', (e) => {
     const depth = (e.state as { depth?: number } | null)?.depth ?? 0;
-    const slug = fromHash() || HOME;
+    // بعد تسجيل الخروج، الرجوع ما يفتح صفحات الحساب السابق
+    const out = read('user/home') === 'guest';
+    const back = fromHash() || HOME;
+    const slug = out ? ownPage(back) : back;
+    if (slug !== back) record(() => history.replaceState(e.state, '', `#/${slug}`));
     // iOS يرسم حركة السحب بنفسه، فلا نكررها
     const stack = nav.stack.slice(0, depth + 1);
     if (stack[stack.length - 1]?.slug !== slug) stack.push({ key: seq++, slug });
-    emit({ stack, overlays: [], transition: pendingBack ? 'back' : 'none' });
+    emit({ stack, overlays: waiting.splice(0).map((slug) => ({ key: seq++, slug })), transition: pendingBack ? 'back' : 'none' });
     pendingBack = false;
     update({ lastScreen: slug });
   });
 }
 let pendingBack = false;
+const waiting: string[] = [];
 /** بعض المتصفحات تمنع سجل التصفح عند فتح الملف من الجهاز، فنكمل بالمكدّس الداخلي */
 let useHistory = true;
 const record = (fn: () => void) => {
@@ -83,22 +99,47 @@ const afterLogin: Record<string, string> = {
 };
 const signIn = (slug: string) => {
   if (!/^0[78]/.test(current())) return slug;
-  if (slug === '09-guest-home' || (slug !== '23-trainee-home-default' && slug !== '09c-visitor-home-personalized')) return slug;
-  setVar('user/signed', true);
+  if (slug === '09-guest-home' || (slug !== '23-trainee-home-default' && slug !== '23n-newuser-home-firstday')) return slug;
   setVar('user/home', roleOfHome(slug) ?? 'guest');
   const from = String(read('nav/after-login'));
   setVar('nav/after-login', '');
   return afterLogin[from] ?? slug;
 };
 
-export function goTo(slug: string, transition: Transition) {
+const profiles = ['63-shared-profile-roleswitcher', '63a-trainee-profile-star', '63l-trainer-profile-nodependents', '09e-guest-profile'];
+const journeys = [
+  '63b-shared-journeys-default',
+  '63b2-trainee-journeys-shahad',
+  '09d-guest-journeys',
+  '63b3-newuser-journeys-empty',
+  '63b4-newuser-journeys-applied',
+];
+/** «حسابي» و«مبادراتي» تفتح صفحة صاحب الحساب المفتوح، مهما كانت الشاشة اللي جاي منها */
+function ownPage(slug: string) {
+  const role = String(read('user/home'));
+  if (role === 'dependent') return slug;
+  const signed = role !== 'guest';
+  if (profiles.includes(slug))
+    return !signed ? profiles[3] : role === 'parent' || role === 'trainer' ? profiles[0] : role === 'exec' ? profiles[2] : profiles[1];
+  if (journeys.includes(slug))
+    return { guest: journeys[2], trainee: journeys[1], new: journeys[3], applicant: journeys[4] }[role] ?? journeys[0];
+  return slug;
+}
+
+/** exact: يفتح الشاشة بعينها، ويستخدمه دليل النموذج */
+export function goTo(slug: string, transition: Transition, exact = false) {
   if (!screens[slug]) return;
   if (current() === HOME && slug === '01-onboarding-intro') slug = afterSplash();
   slug = signIn(slug);
+  if (!exact) slug = ownPage(slug);
   if (slug === '65b-streak-answer-correct' || slug === '65c-streak-answer-wrong') markAnswered();
   const role = roleOfHome(slug);
   if (role) setVar('user/home', role);
-  if (slug === '09-guest-home' || slug === '07-login-default') setVar('user/signed', false);
+  if (slug === '23-trainee-home-default' && current() === '21-applicant-status-accepted') setVar('trainee/who', 'dima');
+  if (slug === '07-login-default') {
+    setVar('user/home', 'guest');
+    setVar('trainee/who', '');
+  }
   if (slug === '09-guest-home') setVar('nav/after-login', '');
   if (slug === current()) {
     emit({ ...nav, overlays: [] });
@@ -132,6 +173,11 @@ export function goBack() {
   const home = homeOf(String(getState().vars['user/home'] ?? 'guest'));
   goTo(current() === home ? 'guide' : home, 'back');
 }
-export const openOverlay = (slug: string) => screens[slug] && emit({ ...nav, overlays: [...nav.overlays, { key: seq++, slug }] });
+export function openOverlay(slug: string) {
+  if (!screens[slug]) return;
+  // الرجوع في المتصفح يكتمل بعد لحظة، فالإشعار المطلوب معه ينتظره ولا يختفي
+  if (pendingBack) waiting.push(slug);
+  else emit({ ...nav, overlays: [...nav.overlays, { key: seq++, slug }] });
+}
 export const swapOverlay = (slug: string) => emit({ ...nav, overlays: [...nav.overlays.slice(0, -1), { key: seq++, slug }] });
 export const closeOverlay = () => emit({ ...nav, overlays: nav.overlays.slice(0, -1) });

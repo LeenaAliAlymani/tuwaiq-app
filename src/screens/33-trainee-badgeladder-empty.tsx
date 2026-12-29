@@ -27,7 +27,12 @@ export default function Screen33TraineeBadgeladderEmpty() {
             </p>
           </div>
         </div>
-        <Button v="primary-default-full-2" className="relative w-[310px] min-h-[48px] shrink-0" t={['عرض التقدم']} />
+        <Button
+          v="primary-default-full"
+          className="relative w-[310px] min-h-[48px] shrink-0"
+          t={['عرض التقدم']}
+          a={[[go('31-trainee-progress-mountain', 'forward')]]}
+        />
       </div>
     </Screen>
   );

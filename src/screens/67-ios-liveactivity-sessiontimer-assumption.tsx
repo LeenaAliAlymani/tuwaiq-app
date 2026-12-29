@@ -1,4 +1,5 @@
 /** 67-iOS-LiveActivity-SessionTimer-Assumption — Figma 171:4277 */
+import { say } from '../app/people';
 import { Art, Screen, Symbol, img } from '../ui';
 
 export default function Screen67IosLiveactivitySessiontimerAssumption() {
@@ -55,7 +56,7 @@ export default function Screen67IosLiveactivitySessiontimerAssumption() {
           <div className="absolute right-[0px] w-[204.6px] top-[0px] bottom-[0px] bg-theme-accent rounded-full" />
         </div>
         <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
-          بدأها المدرب عبدالله لمدة 15 دقيقة
+          {say('بدأها المدرب عبدالله لمدة 15 دقيقة')}
         </p>
       </div>
       <div className="absolute left-[10px] right-[10px] bottom-[calc(132.9px+var(--sab))] h-[64.1px] bg-[#ffffffb8] rounded-[22px]" />

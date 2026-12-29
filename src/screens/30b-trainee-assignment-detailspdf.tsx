@@ -1,4 +1,5 @@
 /** 30b-Trainee-Assignment-DetailsPDF — Figma 271:7214 */
+import { say } from '../app/people';
 import { Art, Screen, StatusBarSpace, Tap } from '../ui';
 import { go, open, set } from '../lib/actions';
 import { StatusTag, TopBar } from '../design-system/components';
@@ -68,7 +69,9 @@ export default function Screen30bTraineeAssignmentDetailspdf() {
           <Art name="download" className="relative text-p-text-on-action" />
           <p className="shrink-0 text-right whitespace-nowrap text-[16px] font-semibold leading-[24px] text-text-on-action">تحميل الملف</p>
         </Tap>
-        <p className="w-full shrink-0 text-center text-[14px] font-normal leading-[20px] text-text-secondary">ملف PDF من المدرب عبدالله.</p>
+        <p className="w-full shrink-0 text-center text-[14px] font-normal leading-[20px] text-text-secondary">
+          {say('ملف PDF من المدرب عبدالله.')}
+        </p>
       </div>
     </Screen>
   );

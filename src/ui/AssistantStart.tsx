@@ -11,6 +11,7 @@ const backTo: Action[] = [
   when([eq(ref('nav/assistant-from'), 'discover'), [go('10-visitor-activities-all', 'back')]], [true, []]),
   when([eq(ref('nav/assistant-from'), 'applicant'), [go('20b-applicant-home-status', 'back')]], [true, []]),
   when([eq(ref('nav/assistant-from'), 'trainee'), [go('23-trainee-home-default', 'back')]], [true, []]),
+  when([eq(ref('nav/assistant-from'), 'new'), [go('23n-newuser-home-firstday', 'back')]], [true, []]),
   when([eq(ref('nav/assistant-from'), 'graduate'), [go('39-graduate-home-default', 'back')]], [true, []]),
   when([eq(ref('nav/assistant-from'), 'parent'), [go('44-shared-home-default', 'back')]], [true, []]),
   when([eq(ref('nav/assistant-from'), 'trainer'), [go('50-trainer-home-default', 'back')]], [true, []]),

@@ -1,4 +1,5 @@
 /** 48g-Parent-RegisterChild-Review — Figma 778:18899 */
+import { say } from '../app/people';
 import { Art, Screen, StatusBarSpace, Swap, Tap } from '../ui';
 import { go, open, set, when, ref, eq } from '../lib/actions';
 import { TopBar } from '../design-system/components';
@@ -17,7 +18,7 @@ export default function Screen48gParentRegisterchildReview() {
       />
       <div className="relative w-full flex-1 min-h-0 card-grid flex flex-col gap-[16px] items-start pt-[4px] pr-[20px] pl-[20px] overflow-y-auto overscroll-contain scrollbar-none">
         <p className="w-full shrink-0 text-right text-[16px] font-normal leading-[24px] text-text-secondary">
-          أخذنا البيانات من حساب نورة، فلا تحتاج إلى إدخالها.
+          {say('أخذنا البيانات من حساب نورة، فلا تحتاج إلى إدخالها.')}
         </p>
         <div className="relative w-full shrink-0 card-cell flex flex-col gap-[4px] items-start pt-[16px] pb-[16px] pr-[16px] pl-[16px] bg-surface-sheet rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
           <div className="relative w-full shrink-0 flex gap-[12px] justify-start items-center">
@@ -51,17 +52,19 @@ export default function Screen48gParentRegisterchildReview() {
           </div>
           <div className="relative w-full shrink-0 min-h-[40px] flex gap-[12px] justify-start items-center">
             <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-normal leading-[20px] text-text-secondary">الاسم</p>
-            <p className="flex-1 min-w-0 text-left text-[14px] font-semibold leading-[20px] text-text-primary">نورة العمري</p>
+            <p className="flex-1 min-w-0 text-left text-[14px] font-semibold leading-[20px] text-text-primary">{say('نورة العمري')}</p>
           </div>
           <div className="relative w-full shrink-0 min-h-[40px] flex gap-[12px] justify-start items-center">
             <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-normal leading-[20px] text-text-secondary">الجوال</p>
-            <p className="flex-1 min-w-0 text-left text-[14px] font-semibold leading-[20px] text-text-primary">0551234567</p>
+            <p className="flex-1 min-w-0 text-left text-[14px] font-semibold leading-[20px] text-text-primary">{say('0551234567')}</p>
           </div>
           <div className="relative w-full shrink-0 min-h-[40px] flex gap-[12px] justify-start items-center">
             <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-normal leading-[20px] text-text-secondary">
               بريد ولي الأمر
             </p>
-            <p className="flex-1 min-w-0 text-left text-[14px] font-semibold leading-[20px] text-text-primary">abdullah@example.com</p>
+            <p className="flex-1 min-w-0 text-left text-[14px] font-semibold leading-[20px] text-text-primary">
+              {say('abdullah@example.com')}
+            </p>
           </div>
         </div>
         <div className="relative w-full shrink-0 card-cell flex flex-col items-start pt-[4px] pb-[12px] pr-[16px] pl-[16px] bg-surface-sheet rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
@@ -99,7 +102,7 @@ export default function Screen48gParentRegisterchildReview() {
             <div className="relative w-[24px] shrink-0 h-[24px] bg-surface-base rounded-[8px] outline-[2px] outline-solid -outline-offset-[2px] outline-border-strong overflow-hidden" />
           </Swap>
           <p className="flex-1 min-w-0 text-right text-[14px] font-normal leading-[20px] text-text-primary">
-            أؤكد صحة بيانات نورة وتفرّغها طوال فترة المعسكر.
+            {say('أؤكد صحة بيانات نورة وتفرّغها طوال فترة المعسكر.')}
           </p>
         </Tap>
         <Swap

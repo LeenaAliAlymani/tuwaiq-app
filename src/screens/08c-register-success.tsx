@@ -1,4 +1,5 @@
 /** 08c-Register-Success — Figma 449:25973 */
+import { say } from '../app/people';
 import { Art, Screen } from '../ui';
 import { open, set } from '../lib/actions';
 import { MPixelButton } from '../design-system/components';
@@ -14,7 +15,7 @@ export default function Screen08cRegisterSuccess() {
         <Art name="check-56" className="relative text-text-on-action" />
       </div>
       <p className="absolute left-[calc(50%-106.5px)] w-[213px] top-[calc(320px+var(--dt))] h-[32px] text-center whitespace-nowrap text-[24px] font-bold leading-[32px] text-text-action">
-        حسابك جاهز يا شهد
+        {say('حسابك جاهز يا ديما')}
       </p>
       <p className="absolute left-[36.5px] right-[36.5px] top-[calc(364px+var(--dt))] h-[24px] text-center text-[16px] font-normal leading-[24px] text-text-secondary">
         ابدأ رحلتك، واختر أول معسكر أو برنامج يناسبك.

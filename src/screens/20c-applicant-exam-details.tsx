@@ -1,9 +1,12 @@
 /** 20c-Applicant-Exam-Details — Figma 732:18247 */
+import { useRegistered } from '../app/activity';
+import { examOf } from '../data/catalog';
 import { Art, Screen, StatusBarSpace, Tap } from '../ui';
 import { go, open, set } from '../lib/actions';
 import { Button, TopBar } from '../design-system/components';
 
 export default function Screen20cApplicantExamDetails() {
+  const a = useRegistered();
   return (
     <Screen name="20c-applicant-exam-details" layout="flex flex-col items-start" className="bg-surface-base">
       <Art name="pixel-stairs" className="absolute right-[59px] bottom-[calc(36px+var(--sab))] text-art-sky opacity-[0.7]" />
@@ -20,11 +23,9 @@ export default function Screen20cApplicantExamDetails() {
           <div className="relative w-full shrink-0 flex gap-[12px] justify-start items-center">
             <Art name="chart-48" className="relative text-icon-default" />
             <div className="relative flex-1 min-w-0 flex flex-col items-start">
-              <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">
-                معسكر هندسة الذكاء الاصطناعي
-              </p>
+              <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">{a.title}</p>
               <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
-                يبدأ الأحد 14 مارس، الرياض
+                يبدأ {a.date}، {a.mode === 'حضوري' ? 'الرياض' : 'عن بعد'}
               </p>
             </div>
           </div>
@@ -60,7 +61,7 @@ export default function Screen20cApplicantExamDetails() {
               <Art name="calendar" className="relative text-icon-default" />
               <div className="relative flex-1 min-w-0 flex flex-col items-start">
                 <p className="w-full shrink-0 text-right text-[12px] font-medium leading-[16px] text-text-secondary">التاريخ</p>
-                <p className="w-full shrink-0 text-right text-[14px] font-semibold leading-[20px] text-text-primary">الأحد 10 يناير</p>
+                <p className="w-full shrink-0 text-right text-[14px] font-semibold leading-[20px] text-text-primary">{examOf(a).date}</p>
               </div>
             </div>
           </div>

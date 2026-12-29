@@ -1,9 +1,13 @@
 /** 63l-Trainer-Profile-NoDependents — Figma 680:18106 */
+import { useVar } from '../lib/store';
+import { usePerson } from '../app/people';
 import { Art, Screen, StatusBarSpace, TabBar, Tap } from '../ui';
 import { go, set } from '../lib/actions';
 import { AssistantButton, AvatarCharacter, Button, ListRow, SectionHeader } from '../design-system/components';
 
 export default function Screen63lTrainerProfileNodependents() {
+  const exec = useVar('user/home') === 'exec'; // التنفيذي ما عنده طلبات إجازة
+  const who = usePerson();
   return (
     <Screen name="63l-trainer-profile-nodependents" size="wide" layout="flex flex-col items-start" className="bg-surface-base">
       <Art name="pixel-stairs" className="absolute right-[59px] bottom-[calc(36px+var(--sab))] text-art-sky opacity-[0.7]" />
@@ -34,8 +38,8 @@ export default function Screen63lTrainerProfileNodependents() {
             ]}
           />
           <div className="relative flex-1 min-w-0 flex flex-col items-start">
-            <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">عبدالله العمري</p>
-            <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">abdullah@example.com</p>
+            <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">{who.name}</p>
+            <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">{who.email}</p>
             <div className="relative w-[8px] h-[8px] shrink-0 overflow-hidden" />
             <Button
               v="soft-default-compact"
@@ -57,13 +61,7 @@ export default function Screen63lTrainerProfileNodependents() {
             v="chevron-13"
             className="relative w-full shrink-0"
             t={['الإنجازات']}
-            a={[
-              [
-                set('profile/name-ar', 'عبدالله العمري'),
-                set('profile/name-en', 'Abdullah Alamri'),
-                go('63h-profile-achievements', 'forward'),
-              ],
-            ]}
+            a={[[go('63h-profile-achievements', 'forward')]]}
           />
           <div className="relative w-full h-[1px] shrink-0 bg-border-default" />
           <ListRow v="chevron-14" className="relative w-full shrink-0" t={['التحديثات']} a={[[go('63i-profile-updates', 'forward')]]} />
@@ -81,7 +79,7 @@ export default function Screen63lTrainerProfileNodependents() {
             v="chevron-17"
             className="relative w-full shrink-0"
             t={['السيرة الذاتية']}
-            a={[[go('63k2-profile-cv-abdullah', 'forward')]]}
+            a={[[go('63k-profile-cv-shahad', 'forward')]]}
           />
         </div>
         <div className="relative w-full shrink-0 flex flex-col items-start">
@@ -92,13 +90,17 @@ export default function Screen63lTrainerProfileNodependents() {
             t={['البيانات الشخصية']}
             a={[[go('63d-shared-personaldata-abdullah', 'forward')]]}
           />
-          <div className="relative w-full h-[1px] shrink-0 bg-border-default" />
-          <ListRow
-            v="chevron-20"
-            className="relative w-full shrink-0"
-            t={['طلبات الإجازة']}
-            a={[[set('nav/leave-from', 'profile'), go('57-trainer-leaverequest-tracking', 'forward')]]}
-          />
+          {!exec && (
+            <>
+              <div className="relative w-full h-[1px] shrink-0 bg-border-default" />
+              <ListRow
+                v="chevron-20"
+                className="relative w-full shrink-0"
+                t={['طلبات الإجازة']}
+                a={[[set('nav/leave-from', 'profile'), go('57-trainer-leaverequest-tracking', 'forward')]]}
+              />
+            </>
+          )}
         </div>
         <div className="relative w-full h-[168px] shrink-0 overflow-hidden" />
       </div>

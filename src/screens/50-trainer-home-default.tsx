@@ -1,5 +1,7 @@
 /** 50-Trainer-Home-Default — Figma 169:3383 */
-import { Art, MountainProgress, Screen, StatusBarSpace, Swap, TabBar, Tap, img } from '../ui';
+import { say } from '../app/people';
+import { PersonAvatar } from '../ui/PersonAvatar';
+import { Art, MountainProgress, Screen, StatusBarSpace, Swap, TabBar, Tap } from '../ui';
 import { go, open, set, change } from '../lib/actions';
 import { AssistantButton, Button, Search, SectionHeader } from '../design-system/components';
 import { ExpoRail } from '../ui/ExpoRail';
@@ -19,76 +21,14 @@ export default function Screen50TrainerHomeDefault() {
             on={[set('nav/switcher-from', 'trainer'), open('sheet-44b-parent-accountswitcher-sheet', 'sheet')]}
             label="شخصية المستخدم"
           >
-            <Swap
-              id={'50-trainer-home-default/I1021:51087;189:10213;626:2462'}
-              scale={[160, 160, 0.3465, 0.3465]}
-              set="avatar-hair-male"
-              init="الخيار=2"
-              bind={{ الخيار: 'avatar2/hair-m' }}
-              className="absolute left-[-5.72px] w-[55.44px] top-[-7.43px] h-[55.44px]"
-            >
-              <div className="absolute left-[-5.72px] w-[55.44px] top-[-7.43px] h-[55.44px]">
-                <div
-                  className="absolute left-[0px] w-[55.44px] top-[0px] bottom-[0px]"
-                  style={{ background: `url(${img('hair-m-2')}) center / contain no-repeat` }}
-                />
-              </div>
-            </Swap>
-            <Swap
-              id={'50-trainer-home-default/I1021:51087;189:10213;675:3676'}
-              scale={[160, 160, 0.3465, 0.3465]}
-              set="avatar-eyes-plain"
-              init="الخيار=5"
-              bind={{ الخيار: 'avatar2/eyes' }}
-              className="absolute left-[-5.72px] w-[55.44px] top-[-7.43px] h-[55.44px]"
-            >
-              <div className="absolute left-[-5.72px] w-[55.44px] top-[-7.43px] h-[55.44px]">
-                <div className="absolute left-[0px] w-[55.44px] top-[0px] bottom-[0px]">
-                  <div className="absolute left-[30.25px] w-[3.64px] top-[33.88px] h-[2.02px] bg-[#ffffff] rounded-full" />
-                  <div className="absolute left-[22.12px] w-[3.28px] top-[33.88px] h-[2.02px] bg-[#ffffff] rounded-full" />
-                  <div
-                    className="absolute left-[18.02px] w-[19.4px] top-[29.05px] h-[7.92px]"
-                    style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
-                  />
-                </div>
-              </div>
-            </Swap>
-            <Swap
-              id={'50-trainer-home-default/I1021:51087;189:10213;626:2466'}
-              scale={[160, 160, 0.3465, 0.3465]}
-              set="avatar-mouth"
-              init="الخيار=1"
-              bind={{ الخيار: 'avatar2/mouth' }}
-              className="absolute left-[-5.72px] w-[55.44px] top-[-5.69px] h-[55.44px]"
-            >
-              <div className="absolute left-[-5.72px] w-[55.44px] top-[-5.69px] h-[55.44px]">
-                <div className="absolute left-[0px] w-[55.44px] top-[0px] bottom-[0px]">
-                  <div
-                    className="absolute left-[21.83px] w-[11.78px] top-[35.24px] h-[4.37px]"
-                    style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
-                  />
-                </div>
-              </div>
-            </Swap>
-            <Swap
-              id={'50-trainer-home-default/I1021:51087;189:10213;626:2468'}
-              scale={[160, 160, 0.3465, 0.3465]}
-              set="avatar-accessory"
-              init="الخيار=0"
-              bind={{ الخيار: 'avatar2/accessory' }}
-              className="absolute left-[-5.72px] w-[55.44px] top-[-7.43px] h-[55.44px]"
-            >
-              <div className="absolute left-[-5.72px] w-[55.44px] top-[-7.43px] h-[55.44px]">
-                <div className="absolute left-[0px] w-[55.44px] top-[0px] bottom-[0px]" />
-              </div>
-            </Swap>
+            <PersonAvatar who="abdullah" scale={0.3465} x={-5.72} y={-7.43} mouth={1.74} />
           </Tap>
           <HeaderChevron />
           <Tap
             className="relative flex-1 min-w-0 flex flex-col items-start"
             on={[set('nav/switcher-from', 'trainer'), open('sheet-44b-parent-accountswitcher-sheet', 'sheet')]}
           >
-            <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">مرحبًا أ. عبدالله</p>
+            <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">{say('مرحبًا أ. عبدالله')}</p>
             <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary-on-soft">الأحد 20 ديسمبر</p>
           </Tap>
           <Swap
@@ -126,7 +66,7 @@ export default function Screen50TrainerHomeDefault() {
           <Search
             v="default"
             className="relative w-full min-h-[48px] shrink-0"
-            t={['ابحث برقم الهوية أو الإقامة']}
+            t={['ابحث عن متدرب برقم الهوية']}
             a={[[set('nav/trainee-search-from', 'trainer'), set('user/home', 'trainer'), go('52b-trainer-search-empty', 'back')]]}
           />
         </div>
@@ -214,7 +154,7 @@ export default function Screen50TrainerHomeDefault() {
               >
                 <Art name="requests-24" className="relative text-text-action" />
                 <p className="w-full shrink-0 text-center whitespace-pre-line text-[14px] font-semibold leading-[20px] text-text-primary">
-                  {'متابعة\nالتسليمات'}
+                  {'متابعة\nالتسليم'}
                 </p>
               </Tap>
               <Tap
@@ -227,7 +167,7 @@ export default function Screen50TrainerHomeDefault() {
               >
                 <Art name="timer-24" className="relative text-text-action" />
                 <p className="w-full shrink-0 text-center whitespace-pre-line text-[14px] font-semibold leading-[20px] text-text-primary">
-                  {'مؤقت\nالاستراحة'}
+                  {'مؤقت\nالجلسة'}
                 </p>
               </Tap>
             </div>

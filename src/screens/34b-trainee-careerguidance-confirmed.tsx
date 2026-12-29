@@ -1,9 +1,11 @@
 /** 34b-Trainee-CareerGuidance-Confirmed — Figma 260:6715 */
+import { useBooking } from '../app/booking';
 import { Art, Screen, StatusBarSpace } from '../ui';
 import { go, open, set } from '../lib/actions';
 import { Button } from '../design-system/components';
 
 export default function Screen34bTraineeCareerguidanceConfirmed() {
+  const booking = useBooking();
   return (
     <Screen name="34b-trainee-careerguidance-confirmed" minHeight={755} layout="flex flex-col items-start" className="bg-surface-base">
       <Art name="pixel-wave" className="absolute right-[11px] bottom-[calc(104px+var(--sab))] text-art-sky opacity-[0.7]" />
@@ -37,7 +39,7 @@ export default function Screen34bTraineeCareerguidanceConfirmed() {
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
           <p className="w-full shrink-0 text-center text-[24px] font-bold leading-[32px] text-text-primary">تم حجز جلستك</p>
           <p className="w-full shrink-0 text-center text-[16px] font-normal leading-[24px] text-text-secondary">
-            نذكّرك قبلها بساعة، ويصلك الرابط في الإشعارات.
+            {booking.mode === 'عن بعد' ? 'نذكّرك قبلها بساعة، ويصلك الرابط في الإشعارات.' : 'نذكّرك قبلها بساعة.'}
           </p>
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[4px] items-start pt-[16px] pb-[16px] pr-[16px] pl-[16px] bg-surface-sheet rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
@@ -51,17 +53,15 @@ export default function Screen34bTraineeCareerguidanceConfirmed() {
           <div className="relative w-full h-[1px] shrink-0 bg-border-default" />
           <div className="relative w-full shrink-0 min-h-[40px] flex gap-[12px] justify-start items-center">
             <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-normal leading-[20px] text-text-secondary">الموعد</p>
-            <p className="flex-1 min-w-0 text-left text-[14px] font-semibold leading-[20px] text-text-primary">
-              الثلاثاء 22 ديسمبر، 11:30 ص
-            </p>
+            <p className="flex-1 min-w-0 text-left text-[14px] font-semibold leading-[20px] text-text-primary">{booking.when}</p>
           </div>
           <div className="relative w-full shrink-0 min-h-[40px] flex gap-[12px] justify-start items-center">
             <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-normal leading-[20px] text-text-secondary">طريقة الجلسة</p>
-            <p className="flex-1 min-w-0 text-left text-[14px] font-semibold leading-[20px] text-text-primary">عن بعد</p>
+            <p className="flex-1 min-w-0 text-left text-[14px] font-semibold leading-[20px] text-text-primary">{booking.mode}</p>
           </div>
           <div className="relative w-full shrink-0 min-h-[40px] flex gap-[12px] justify-start items-center">
             <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-normal leading-[20px] text-text-secondary">موضوع الجلسة</p>
-            <p className="flex-1 min-w-0 text-left text-[14px] font-semibold leading-[20px] text-text-primary">السيرة الذاتية</p>
+            <p className="flex-1 min-w-0 text-left text-[14px] font-semibold leading-[20px] text-text-primary">{booking.topic}</p>
           </div>
         </div>
       </div>

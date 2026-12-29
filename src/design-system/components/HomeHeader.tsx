@@ -1,4 +1,5 @@
-import { Art, StatusBarSpace, Swap, Tap, img, cx } from '../../ui';
+import { PersonAvatar } from '../../ui/PersonAvatar';
+import { Art, StatusBarSpace, Swap, Tap, cx } from '../../ui';
 import { HeaderChevron } from '../../ui/HeaderChevron';
 import { variants } from '../variants';
 
@@ -22,69 +23,7 @@ export const HomeHeader = variants('HomeHeader', {
       <StatusBarSpace />
       <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-center pt-[8px] pb-[16px] pr-[20px] pl-[20px]">
         <Tap className="relative w-[44px] shrink-0 h-[44px] bg-surface-motif rounded-full overflow-hidden" on={a[0]} label="شخصية المستخدم">
-          <Swap
-            id={t[0]}
-            scale={[160, 160, 0.275, 0.275]}
-            set="avatar-hair-female"
-            init="الخيار=1"
-            bind={{ الخيار: 'avatar2/hair-f' }}
-            className="absolute left-[0px] w-[44px] top-[-1.92px] h-[44px]"
-          >
-            <div className="absolute left-[0px] w-[44px] top-[-1.92px] h-[44px]">
-              <div
-                className="absolute left-[0px] w-[44px] top-[0px] bottom-[0px]"
-                style={{ background: `url(${img('hair-f-1')}) center / contain no-repeat` }}
-              />
-            </div>
-          </Swap>
-          <Swap
-            id={t[1]}
-            scale={[160, 160, 0.275, 0.275]}
-            set="avatar-eyes"
-            init="الخيار=5"
-            bind={{ الخيار: 'avatar2/eyes' }}
-            className="absolute left-[0px] w-[44px] top-[-1.92px] h-[44px]"
-          >
-            <div className="absolute left-[0px] w-[44px] top-[-1.92px] h-[44px]">
-              <div className="absolute left-[0px] w-[44px] top-[0px] bottom-[0px]">
-                <div className="absolute left-[24.01px] w-[2.89px] top-[26.34px] h-[1.6px] bg-[#ffffff] rounded-full" />
-                <div className="absolute left-[17.56px] w-[2.6px] top-[26.34px] h-[1.6px] bg-[#ffffff] rounded-full" />
-                <div
-                  className="absolute left-[14.3px] w-[15.4px] top-[22.5px] h-[6.29px]"
-                  style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
-                />
-              </div>
-            </div>
-          </Swap>
-          <Swap
-            id={t[2]}
-            scale={[160, 160, 0.275, 0.275]}
-            set="avatar-mouth"
-            init="الخيار=1"
-            bind={{ الخيار: 'avatar2/mouth' }}
-            className="absolute left-[0px] w-[44px] top-[-0.55px] h-[44px]"
-          >
-            <div className="absolute left-[0px] w-[44px] top-[-0.55px] h-[44px]">
-              <div className="absolute left-[0px] w-[44px] top-[0px] bottom-[0px]">
-                <div
-                  className="absolute left-[17.33px] w-[9.35px] top-[27.97px] h-[3.47px]"
-                  style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
-                />
-              </div>
-            </div>
-          </Swap>
-          <Swap
-            id={t[3]}
-            scale={[160, 160, 0.275, 0.275]}
-            set="avatar-accessory"
-            init="الخيار=0"
-            bind={{ الخيار: 'avatar2/accessory' }}
-            className="absolute left-[0px] w-[44px] top-[-1.92px] h-[44px]"
-          >
-            <div className="absolute left-[0px] w-[44px] top-[-1.92px] h-[44px]">
-              <div className="absolute left-[0px] w-[44px] top-[0px] bottom-[0px]" />
-            </div>
-          </Swap>
+          <PersonAvatar who="me" scale={0.275} y={-1.92} mouth={1.37} />
         </Tap>
         <HeaderChevron />
         <Tap className="relative flex-1 min-w-0 flex flex-col items-start" on={a[1]}>
@@ -108,69 +47,7 @@ export const HomeHeader = variants('HomeHeader', {
       <StatusBarSpace />
       <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-center pt-[8px] pb-[16px] pr-[20px] pl-[20px]">
         <Tap className="relative w-[44px] shrink-0 h-[44px] bg-surface-motif rounded-full overflow-hidden" on={a[0]} label="شخصية المستخدم">
-          <Swap
-            id={t[0]}
-            scale={[160, 160, 0.275, 0.275]}
-            set="avatar-hair-female"
-            init="الخيار=1"
-            bind={{ الخيار: 'avatar2/hair-f' }}
-            className="absolute left-[0px] w-[44px] top-[-1.92px] h-[44px]"
-          >
-            <div className="absolute left-[0px] w-[44px] top-[-1.92px] h-[44px]">
-              <div
-                className="absolute left-[0px] w-[44px] top-[0px] bottom-[0px]"
-                style={{ background: `url(${img('hair-f-1')}) center / contain no-repeat` }}
-              />
-            </div>
-          </Swap>
-          <Swap
-            id={t[1]}
-            scale={[160, 160, 0.275, 0.275]}
-            set="avatar-eyes"
-            init="الخيار=5"
-            bind={{ الخيار: 'avatar2/eyes' }}
-            className="absolute left-[0px] w-[44px] top-[-1.92px] h-[44px]"
-          >
-            <div className="absolute left-[0px] w-[44px] top-[-1.92px] h-[44px]">
-              <div className="absolute left-[0px] w-[44px] top-[0px] bottom-[0px]">
-                <div className="absolute left-[24.01px] w-[2.89px] top-[26.34px] h-[1.6px] bg-[#ffffff] rounded-full" />
-                <div className="absolute left-[17.56px] w-[2.6px] top-[26.34px] h-[1.6px] bg-[#ffffff] rounded-full" />
-                <div
-                  className="absolute left-[14.3px] w-[15.4px] top-[22.5px] h-[6.29px]"
-                  style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
-                />
-              </div>
-            </div>
-          </Swap>
-          <Swap
-            id={t[2]}
-            scale={[160, 160, 0.275, 0.275]}
-            set="avatar-mouth"
-            init="الخيار=1"
-            bind={{ الخيار: 'avatar2/mouth' }}
-            className="absolute left-[0px] w-[44px] top-[-0.55px] h-[44px]"
-          >
-            <div className="absolute left-[0px] w-[44px] top-[-0.55px] h-[44px]">
-              <div className="absolute left-[0px] w-[44px] top-[0px] bottom-[0px]">
-                <div
-                  className="absolute left-[17.33px] w-[9.35px] top-[27.97px] h-[3.47px]"
-                  style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
-                />
-              </div>
-            </div>
-          </Swap>
-          <Swap
-            id={t[3]}
-            scale={[160, 160, 0.275, 0.275]}
-            set="avatar-accessory"
-            init="الخيار=0"
-            bind={{ الخيار: 'avatar2/accessory' }}
-            className="absolute left-[0px] w-[44px] top-[-1.92px] h-[44px]"
-          >
-            <div className="absolute left-[0px] w-[44px] top-[-1.92px] h-[44px]">
-              <div className="absolute left-[0px] w-[44px] top-[0px] bottom-[0px]" />
-            </div>
-          </Swap>
+          <PersonAvatar who="me" scale={0.275} y={-1.92} mouth={1.37} />
         </Tap>
         <HeaderChevron />
         <Tap className="relative flex-1 min-w-0 flex flex-col items-start" on={a[1]}>

@@ -1,5 +1,7 @@
 /** 46b-Parent-ChildProfile-Noura — Figma 733:19335 */
-import { Art, MountainProgress, Screen, StatusBarSpace, Swap, Tap, img } from '../ui';
+import { say } from '../app/people';
+import { PersonAvatar } from '../ui/PersonAvatar';
+import { Art, MountainProgress, Screen, StatusBarSpace, Tap } from '../ui';
 import { go, ref, set, when, eq } from '../lib/actions';
 import { Button, ListRow, SectionHeader } from '../design-system/components';
 
@@ -24,72 +26,10 @@ export default function Screen46bParentChildprofileNoura() {
             <Art name="chevron-right-24" className="relative text-icon-default" />
           </Tap>
           <div className="relative w-[40px] shrink-0 h-[40px] bg-surface-motif rounded-full overflow-hidden">
-            <Swap
-              id={'46b-parent-childprofile-noura/I733:19476;626:2451'}
-              scale={[160, 160, 0.25, 0.25]}
-              set="avatar-hair-female"
-              init="الخيار=1"
-              bind={{ الخيار: 'avatar2/hair-f' }}
-              className="absolute left-[0px] w-[40px] top-[-1.75px] h-[40px]"
-            >
-              <div className="absolute left-[0px] w-[40px] top-[-1.75px] h-[40px]">
-                <div
-                  className="absolute left-[0px] w-[40px] top-[0px] bottom-[0px]"
-                  style={{ background: `url(${img('hair-f-1')}) center / contain no-repeat` }}
-                />
-              </div>
-            </Swap>
-            <Swap
-              id={'46b-parent-childprofile-noura/I733:19476;626:2453'}
-              scale={[160, 160, 0.25, 0.25]}
-              set="avatar-eyes"
-              init="الخيار=5"
-              bind={{ الخيار: 'avatar2/eyes' }}
-              className="absolute left-[0px] w-[40px] top-[-1.75px] h-[40px]"
-            >
-              <div className="absolute left-[0px] w-[40px] top-[-1.75px] h-[40px]">
-                <div className="absolute left-[0px] w-[40px] top-[0px] bottom-[0px]">
-                  <div className="absolute left-[21.83px] w-[2.63px] top-[23.94px] h-[1.46px] bg-[#ffffff] rounded-full" />
-                  <div className="absolute left-[15.96px] w-[2.37px] top-[23.94px] h-[1.46px] bg-[#ffffff] rounded-full" />
-                  <div
-                    className="absolute left-[13px] w-[14px] top-[20.46px] h-[5.71px]"
-                    style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
-                  />
-                </div>
-              </div>
-            </Swap>
-            <Swap
-              id={'46b-parent-childprofile-noura/I733:19476;626:2455'}
-              scale={[160, 160, 0.25, 0.25]}
-              set="avatar-mouth"
-              init="الخيار=1"
-              bind={{ الخيار: 'avatar2/mouth' }}
-              className="absolute left-[0px] w-[40px] top-[-0.5px] h-[40px]"
-            >
-              <div className="absolute left-[0px] w-[40px] top-[-0.5px] h-[40px]">
-                <div className="absolute left-[0px] w-[40px] top-[0px] bottom-[0px]">
-                  <div
-                    className="absolute left-[15.75px] w-[8.5px] top-[25.42px] h-[3.15px]"
-                    style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
-                  />
-                </div>
-              </div>
-            </Swap>
-            <Swap
-              id={'46b-parent-childprofile-noura/I733:19476;626:2457'}
-              scale={[160, 160, 0.25, 0.25]}
-              set="avatar-accessory"
-              init="الخيار=0"
-              bind={{ الخيار: 'avatar2/accessory' }}
-              className="absolute left-[0px] w-[40px] top-[-1.75px] h-[40px]"
-            >
-              <div className="absolute left-[0px] w-[40px] top-[-1.75px] h-[40px]">
-                <div className="absolute left-[0px] w-[40px] top-[0px] bottom-[0px]" />
-              </div>
-            </Swap>
+            <PersonAvatar who="noura" scale={0.25} y={-1.75} mouth={1.25} />
           </div>
           <div className="relative flex-1 min-w-0 flex flex-col items-start pr-[8px]">
-            <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">نورة</p>
+            <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">{say('نورة')}</p>
             <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
               معسكر الأمن السيبراني، 16 عامًا
             </p>

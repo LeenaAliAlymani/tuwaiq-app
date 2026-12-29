@@ -1,4 +1,5 @@
 /** 07b-Login-Loading — Figma 449:25871 */
+import { SecretField } from '../ui/Password';
 import { useEffect, useRef } from 'react';
 import { current, goTo, useNav } from '../app/navigation';
 import { Art, After, Screen, Swap, TextField, img } from '../ui';
@@ -52,13 +53,7 @@ export default function Screen07bLoginLoading() {
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start opacity-[0.55]">
           <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-primary">كلمة المرور</p>
           <div className="relative w-full min-h-[56px] shrink-0 flex gap-[10px] justify-end items-center pr-[16px] pl-[16px] bg-surface-elevated rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden">
-            <Art name="eye" className="relative text-icon-default" />
-            <TextField
-              id={'07|كلمة المرور'}
-              value={'••••••••••'}
-              label={'كلمة المرور'}
-              className="text-right text-[16px] font-normal leading-[24px]"
-            />
+            <SecretField label="كلمة المرور" tone="text-icon-default" value="Tuwaiq2026" />
           </div>
         </div>
         <div className="relative w-full shrink-0 flex justify-between items-center opacity-[0.55] overflow-hidden">

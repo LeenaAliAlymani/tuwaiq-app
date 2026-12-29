@@ -1,6 +1,10 @@
 /** 27-Trainee-AbsenceExcuse-Default — Figma 166:2298 */
-import { Art, Screen, StatusBarSpace, Swap, Tap } from '../ui';
-import { change, go } from '../lib/actions';
+import { required } from '../app/personal';
+import { UploadBox } from '../ui/Form';
+import { TextArea } from '../ui/Form';
+import { ChipPick } from '../ui/Form';
+import { Art, Screen, StatusBarSpace } from '../ui';
+import { open, go } from '../lib/actions';
 import { Button, Input, TopBar } from '../design-system/components';
 
 export default function Screen27TraineeAbsenceexcuseDefault() {
@@ -23,76 +27,15 @@ export default function Screen27TraineeAbsenceexcuseDefault() {
         />
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
           <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">سبب الغياب</p>
-          <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-center">
-            <Swap
-              id={'27-trainee-absenceexcuse-default/166:2267'}
-              set="filter-chip"
-              init="State=Selected"
-              t={{ label: 'مرضي' }}
-              className="relative shrink-0 min-h-[44px]"
-              on={[change('filter-chip', 'State=Default')]}
-            >
-              <Tap
-                className="relative shrink-0 min-h-[44px] flex gap-[4px] justify-start items-center pr-[16px] pl-[16px] bg-action-primary rounded-full"
-                on={[change('filter-chip', 'State=Default')]}
-              >
-                <Art name="check-2" className="relative text-text-on-action" />
-                <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-on-action">مرضي</p>
-              </Tap>
-            </Swap>
-            <Swap
-              id={'27-trainee-absenceexcuse-default/166:2271'}
-              set="filter-chip"
-              init="State=Default"
-              t={{ label: 'عائلي' }}
-              className="relative shrink-0 min-h-[44px]"
-              on={[change('filter-chip', 'State=Selected')]}
-            >
-              <Tap
-                className="relative shrink-0 min-h-[44px] flex gap-[4px] justify-start items-center pr-[16px] pl-[16px] bg-surface-sheet rounded-full outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong"
-                on={[change('filter-chip', 'State=Selected')]}
-              >
-                <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-primary">عائلي</p>
-              </Tap>
-            </Swap>
-            <Swap
-              id={'27-trainee-absenceexcuse-default/166:2273'}
-              set="filter-chip"
-              init="State=Default"
-              t={{ label: 'طارئ' }}
-              className="relative shrink-0 min-h-[44px]"
-              on={[change('filter-chip', 'State=Selected')]}
-            >
-              <Tap
-                className="relative shrink-0 min-h-[44px] flex gap-[4px] justify-start items-center pr-[16px] pl-[16px] bg-surface-sheet rounded-full outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong"
-                on={[change('filter-chip', 'State=Selected')]}
-              >
-                <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-primary">طارئ</p>
-              </Tap>
-            </Swap>
-          </div>
+          <ChipPick id="27|سبب الغياب" options={['مرضي', 'عائلي', 'طارئ']} initial="مرضي" />
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
           <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">اكتب عذرك</p>
-          <div className="relative w-full min-h-[96px] shrink-0 flex flex-col items-start pt-[12px] pb-[12px] pr-[12px] pl-[12px] bg-surface-sheet rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong">
-            <p className="w-full shrink-0 text-right text-[16px] font-normal leading-[24px] text-text-primary">
-              كنت مريضة ولم أستطع الحضور، وأرفقت التقرير الطبي.
-            </p>
-          </div>
-          <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">49 من 500 حرف</p>
+          <TextArea id="27|عذر" label="اكتب عذرك" initial="كنت مريضة ولم أستطع الحضور، وأرفقت التقرير الطبي." />
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
           <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">المستند (اختياري)</p>
-          <Tap
-            className="relative w-full shrink-0 flex flex-col gap-[8px] items-center pt-[24px] pb-[24px] pr-[24px] pl-[24px] bg-surface-sheet rounded-[16px] outline-[1px] outline-dashed -outline-offset-[1px] outline-border-strong"
-            on={[go('27b-trainee-absenceexcuse-attachmenu', 'fade')]}
-          >
-            <Art name="camera" className="relative text-icon-default" />
-            <p className="w-full shrink-0 text-center text-[16px] font-semibold leading-[24px] text-text-primary">صوّر المستند أو ارفعه</p>
-            <p className="w-full shrink-0 text-center text-[14px] font-normal leading-[20px] text-text-secondary">
-              صورة أو PDF، حتى 10 ميجابايت
-            </p>
-          </Tap>
+          <UploadBox id="27|مرفق" icon="camera" title="صوّر المستند أو ارفعه" hint="صورة أو PDF، حتى 10 ميجابايت" maxMb={10} />
         </div>
         <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-start pt-[12px] pb-[12px] pr-[12px] pl-[12px] bg-surface-warning rounded-[12px]">
           <Art name="alert-20" className="relative text-text-warning" />
@@ -106,7 +49,12 @@ export default function Screen27TraineeAbsenceexcuseDefault() {
           v="primary-default-full"
           className="relative w-full min-h-[48px] shrink-0"
           t={['إرسال العذر']}
-          a={[[go('27c-trainee-absenceexcuse-sent', 'forward')]]}
+          a={[
+            [
+              required([['27|عذر', 'كنت مريضة ولم أستطع الحضور، وأرفقت التقرير الطبي.', 'اكتب عذرك']], 'سطر واحد يكفي ليراجعه الفريق.'),
+              open('sheet-27d-trainee-absenceexcuse-confirm', 'sheet'),
+            ],
+          ]}
         />
         <p className="w-full shrink-0 text-center text-[14px] font-normal leading-[20px] text-text-secondary">يصلك إشعار بعد مراجعته.</p>
       </div>

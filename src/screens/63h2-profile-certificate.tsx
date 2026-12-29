@@ -1,9 +1,11 @@
 /** 63h2-Profile-Certificate — Figma 650:30778 */
-import { Art, Screen, StatusBarSpace, Value } from '../ui';
+import { usePerson } from '../app/people';
+import { Art, Screen, StatusBarSpace } from '../ui';
 import { go, open, set } from '../lib/actions';
 import { Button, TopBar } from '../design-system/components';
 
 export default function Screen63h2ProfileCertificate() {
+  const who = usePerson();
   return (
     <Screen name="63h2-profile-certificate" minHeight={628} layout="flex flex-col items-start" className="bg-surface-base">
       <Art name="pixel-wave" className="absolute right-[11px] bottom-[calc(104px+var(--sab))] text-art-sky opacity-[0.7]" />
@@ -27,10 +29,10 @@ export default function Screen63h2ProfileCertificate() {
             Tuwaiq Academy certifies that:
           </p>
           <p className="absolute right-[16px] w-[140px] top-[99px] h-[11px] text-right font-system text-[7.5px] font-medium leading-[11px] text-p-purple-600-s">
-            <Value of="profile/name-ar" />
+            {who.name}
           </p>
           <p className="absolute left-[16px] w-[150px] top-[99px] h-[9px] text-left font-system text-[6.5px] font-medium leading-[9px] text-p-purple-600-s">
-            <Value of="profile/name-en" />
+            {who.en}
           </p>
           <p className="absolute right-[16px] w-[140px] top-[120px] h-[11px] text-right font-system text-[7.5px] font-semibold leading-[11px] text-p-slate-900-s">
             شهادة اجتياز معسكر:

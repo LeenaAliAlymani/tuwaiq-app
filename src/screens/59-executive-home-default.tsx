@@ -1,4 +1,7 @@
 /** 59-Executive-Home-Default — Figma 169:4197 */
+import { execPrograms } from '../data/catalog';
+import { ChipPick, useField } from '../ui/Form';
+import { PersonAvatar } from '../ui/PersonAvatar';
 import { Art, Screen, StatusBarSpace, Swap, TabBar, Tap, img } from '../ui';
 import { go, open, set, change } from '../lib/actions';
 import { AssistantButton, CoverAi, SectionHeader, StatusTag } from '../design-system/components';
@@ -7,6 +10,8 @@ import { EventsRail } from '../ui/WeekEvents';
 import { HeaderChevron } from '../ui/HeaderChevron';
 
 export default function Screen59ExecutiveHomeDefault() {
+  const mode = useField('59|نمط', 'الكل');
+  const programs = execPrograms.filter((p) => mode === 'الكل' || p.mode === mode);
   return (
     <Screen name="59-executive-home-default" size="wide" layout="flex flex-col items-start" className="bg-surface-base">
       <Art name="pixel-stairs" className="absolute left-[-24px] bottom-[calc(76px+var(--sab))] text-art-sky opacity-[0.7]" />
@@ -19,69 +24,7 @@ export default function Screen59ExecutiveHomeDefault() {
             on={[set('nav/single-from', 'exec'), set('user/name', 'سلطان'), open('sheet-44d-shared-accountswitcher-single', 'sheet')]}
             label="شخصية المستخدم"
           >
-            <Swap
-              id={'59-executive-home-default/I1021:51232;189:10213;626:2462'}
-              scale={[160, 160, 0.3465, 0.3465]}
-              set="avatar-hair-male"
-              init="الخيار=2"
-              bind={{ الخيار: 'avatar2/hair-m' }}
-              className="absolute left-[-5.72px] w-[55.44px] top-[-7.43px] h-[55.44px]"
-            >
-              <div className="absolute left-[-5.72px] w-[55.44px] top-[-7.43px] h-[55.44px]">
-                <div
-                  className="absolute left-[0px] w-[55.44px] top-[0px] bottom-[0px]"
-                  style={{ background: `url(${img('hair-m-2')}) center / contain no-repeat` }}
-                />
-              </div>
-            </Swap>
-            <Swap
-              id={'59-executive-home-default/I1021:51232;189:10213;675:3676'}
-              scale={[160, 160, 0.3465, 0.3465]}
-              set="avatar-eyes-plain"
-              init="الخيار=5"
-              bind={{ الخيار: 'avatar2/eyes' }}
-              className="absolute left-[-5.72px] w-[55.44px] top-[-7.43px] h-[55.44px]"
-            >
-              <div className="absolute left-[-5.72px] w-[55.44px] top-[-7.43px] h-[55.44px]">
-                <div className="absolute left-[0px] w-[55.44px] top-[0px] bottom-[0px]">
-                  <div className="absolute left-[30.25px] w-[3.64px] top-[33.88px] h-[2.02px] bg-[#ffffff] rounded-full" />
-                  <div className="absolute left-[22.12px] w-[3.28px] top-[33.88px] h-[2.02px] bg-[#ffffff] rounded-full" />
-                  <div
-                    className="absolute left-[18.02px] w-[19.4px] top-[29.05px] h-[7.92px]"
-                    style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
-                  />
-                </div>
-              </div>
-            </Swap>
-            <Swap
-              id={'59-executive-home-default/I1021:51232;189:10213;626:2466'}
-              scale={[160, 160, 0.3465, 0.3465]}
-              set="avatar-mouth"
-              init="الخيار=1"
-              bind={{ الخيار: 'avatar2/mouth' }}
-              className="absolute left-[-5.72px] w-[55.44px] top-[-5.69px] h-[55.44px]"
-            >
-              <div className="absolute left-[-5.72px] w-[55.44px] top-[-5.69px] h-[55.44px]">
-                <div className="absolute left-[0px] w-[55.44px] top-[0px] bottom-[0px]">
-                  <div
-                    className="absolute left-[21.83px] w-[11.78px] top-[35.24px] h-[4.37px]"
-                    style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
-                  />
-                </div>
-              </div>
-            </Swap>
-            <Swap
-              id={'59-executive-home-default/I1021:51232;189:10213;626:2468'}
-              scale={[160, 160, 0.3465, 0.3465]}
-              set="avatar-accessory"
-              init="الخيار=0"
-              bind={{ الخيار: 'avatar2/accessory' }}
-              className="absolute left-[-5.72px] w-[55.44px] top-[-7.43px] h-[55.44px]"
-            >
-              <div className="absolute left-[-5.72px] w-[55.44px] top-[-7.43px] h-[55.44px]">
-                <div className="absolute left-[0px] w-[55.44px] top-[0px] bottom-[0px]" />
-              </div>
-            </Swap>
+            <PersonAvatar who="sultan" scale={0.3465} x={-5.72} y={-7.43} mouth={1.74} />
           </Tap>
           <HeaderChevron />
           <Tap
@@ -132,53 +75,7 @@ export default function Screen59ExecutiveHomeDefault() {
           </div>
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-end pr-[20px] pl-[20px]">
-          <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-center">
-            <Swap
-              id={'59-executive-home-default/1021:51243'}
-              set="filter-chip"
-              init="State=Selected"
-              className="relative shrink-0 min-h-[44px]"
-              on={[change('filter-chip', 'State=Default')]}
-            >
-              <Tap
-                className="relative shrink-0 min-h-[44px] flex gap-[4px] justify-start items-center pr-[16px] pl-[16px] bg-action-primary rounded-full"
-                on={[change('filter-chip', 'State=Default')]}
-              >
-                <Art name="check-2" className="relative text-text-on-action" />
-                <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-on-action">الكل</p>
-              </Tap>
-            </Swap>
-            <Swap
-              id={'59-executive-home-default/1021:51242'}
-              set="filter-chip"
-              init="State=Default"
-              t={{ label: 'حضوري' }}
-              className="relative shrink-0 min-h-[44px]"
-              on={[change('filter-chip', 'State=Selected')]}
-            >
-              <Tap
-                className="relative shrink-0 min-h-[44px] flex gap-[4px] justify-start items-center pr-[16px] pl-[16px] bg-surface-sheet rounded-full outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong"
-                on={[change('filter-chip', 'State=Selected')]}
-              >
-                <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-primary">حضوري</p>
-              </Tap>
-            </Swap>
-            <Swap
-              id={'59-executive-home-default/1021:51241'}
-              set="filter-chip"
-              init="State=Default"
-              t={{ label: 'عن بعد' }}
-              className="relative shrink-0 min-h-[44px]"
-              on={[change('filter-chip', 'State=Selected')]}
-            >
-              <Tap
-                className="relative shrink-0 min-h-[44px] flex gap-[4px] justify-start items-center pr-[16px] pl-[16px] bg-surface-sheet rounded-full outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong"
-                on={[change('filter-chip', 'State=Selected')]}
-              >
-                <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-primary">عن بعد</p>
-              </Tap>
-            </Swap>
-          </div>
+          <ChipPick id="59|نمط" options={['الكل', 'حضوري', 'عن بعد']} initial="الكل" />
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-center">
           <div className="relative w-full shrink-0 flex flex-col items-end pr-[20px] pl-[20px] overflow-hidden">
@@ -212,43 +109,41 @@ export default function Screen59ExecutiveHomeDefault() {
             ]}
           />
         </div>
-        <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-end pr-[20px] pl-[20px]">
-          <div className="relative w-full shrink-0 flex flex-col gap-[12px] items-start rounded-[16px]">
-            <CoverAi v="default-2" className="relative w-full h-[120px] shrink-0" />
-            <div className="relative w-full shrink-0 flex flex-col gap-[4px] items-start">
-              <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">
-                الذكاء الاصطناعي للتنفيذيين: من الفكرة إلى التنفيذ
-              </p>
-              <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
-                4 أيام، حضوري في الرياض، 2,500 ريال
+        {programs.map((p) => (
+          <Tap
+            key={p.id}
+            className="relative w-full shrink-0 flex flex-col gap-[12px] items-start px-[20px]"
+            on={[
+              set('activity/current', p.id),
+              set('nav/details-from', 'home'),
+              go(p.id === 'exec-ai' ? '60-executive-programdetails-registration-assumption' : '13-visitor-activitydetails-open', 'forward'),
+            ]}
+          >
+            {p.id === 'exec-ai' ? (
+              <CoverAi v="default-2" className="relative w-full h-[120px] shrink-0" />
+            ) : (
+              <div
+                className="relative w-full h-[120px] shrink-0 rounded-[20px]"
+                style={{ background: `url(${img(p.photo)}) center / cover no-repeat` }}
+              />
+            )}
+            <div className="w-full flex flex-col gap-[4px]">
+              <p className="w-full text-right text-[20px] font-bold leading-[28px] text-text-primary">{p.title}</p>
+              <p className="w-full text-right text-[14px] font-normal leading-[20px] text-text-secondary">
+                {p.length}، {p.mode} في الرياض، {p.fee} ريال
               </p>
             </div>
-            <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-center">
-              <p className="flex-1 min-w-0 text-right text-[14px] font-semibold leading-[20px] text-text-primary">يبدأ الأحد 24 يناير</p>
+            <div className="w-full flex gap-[8px] items-center">
+              <p className="flex-1 min-w-0 text-right text-[14px] font-semibold leading-[20px] text-text-primary">يبدأ {p.date}</p>
               <StatusTag v="success" className="relative shrink-0 h-[24px]" t={['متاح التسجيل']} />
             </div>
-          </div>
-        </div>
-        <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-end pr-[20px] pl-[20px]">
-          <div className="relative w-full shrink-0 flex flex-col gap-[12px] items-start rounded-[16px]">
-            <div
-              className="relative w-full h-[120px] shrink-0 rounded-[20px] overflow-hidden"
-              style={{ background: `url(${img('cover-cyber')}) center / cover no-repeat` }}
-            />
-            <div className="relative w-full shrink-0 flex flex-col gap-[4px] items-start">
-              <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">
-                القيادة الاستراتيجية للأمن السيبراني
-              </p>
-              <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
-                أسبوعان، حضوري في الرياض، 600 ريال
-              </p>
-            </div>
-            <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-center">
-              <p className="flex-1 min-w-0 text-right text-[14px] font-semibold leading-[20px] text-text-primary">يبدأ الأحد 24 يناير</p>
-              <StatusTag v="success" className="relative shrink-0 h-[24px]" t={['متاح التسجيل']} />
-            </div>
-          </div>
-        </div>
+          </Tap>
+        ))}
+        {!programs.length && (
+          <p className="w-full px-[20px] text-right text-[16px] font-normal leading-[24px] text-text-secondary">
+            ما فيه برامج عن بعد حاليًا. كل البرامج القادمة حضورية في الرياض.
+          </p>
+        )}
         <div className="relative w-full h-[168px] shrink-0 overflow-hidden" />
       </div>
       <AssistantButton

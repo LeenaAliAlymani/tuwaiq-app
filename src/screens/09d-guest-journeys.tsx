@@ -1,9 +1,11 @@
 /** 09d-Guest-Journeys — Figma 730:24847 */
+import { useVar } from '../lib/store';
 import { Art, Screen, StatusBarSpace, TabBar } from '../ui';
 import { go, set, when, ref, eq, neq, and } from '../lib/actions';
 import { ArtCamp, AssistantButton, Button } from '../design-system/components';
 
 export default function Screen09dGuestJourneys() {
+  const signed = !!useVar('user/signed');
   return (
     <Screen name="09d-guest-journeys" size="wide" layout="flex flex-col items-start" className="bg-surface-base">
       <Art name="pixel-stairs" className="absolute left-[-36px] top-[calc(40px+var(--dt))] text-art-sky opacity-[0.7]" />
@@ -17,17 +19,19 @@ export default function Screen09dGuestJourneys() {
         <div className="relative w-[310px] shrink-0 flex flex-col gap-[16px] items-center">
           <ArtCamp v="default" className="relative w-[267px] h-[210px] shrink-0" />
           <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
-            <p className="w-full shrink-0 text-center text-[20px] font-bold leading-[28px] text-text-primary">سجّل دخولك لعرض مبادراتك</p>
+            <p className="w-full shrink-0 text-center text-[20px] font-bold leading-[28px] text-text-primary">
+              {signed ? 'ما عندك مبادرات حتى الآن' : 'سجّل دخولك لعرض مبادراتك'}
+            </p>
             <p className="w-full shrink-0 text-center text-[16px] font-normal leading-[24px] text-text-secondary">
-              تلقى هنا معسكراتك وتسجيلاتك وشهاداتك.
+              {signed ? 'سجّل في نشاط يناسبك، وتابع حالته من هنا.' : 'تلقى هنا معسكراتك وتسجيلاتك وشهاداتك.'}
             </p>
           </div>
         </div>
         <Button
           v="primary-default-full"
           className="relative w-[310px] min-h-[48px] shrink-0"
-          t={['تسجيل الدخول']}
-          a={[[go('07-login-default', 'forward')]]}
+          t={[signed ? 'اكتشف الأنشطة' : 'تسجيل الدخول']}
+          a={[[signed ? go('10-visitor-activities-all', 'fade') : go('07-login-default', 'forward')]]}
         />
         <div className="relative w-full h-[168px] shrink-0 overflow-hidden" />
       </div>
@@ -50,6 +54,7 @@ export default function Screen09dGuestJourneys() {
               when([eq(ref('user/home'), 'graduate'), [go('39-graduate-home-default', 'fade')]], [true, []]),
               when([eq(ref('user/home'), 'exec'), [go('59-executive-home-default', 'fade')]], [true, []]),
               when([eq(ref('user/home'), 'applicant'), [go('20b-applicant-home-status', 'fade')]], [true, []]),
+              when([eq(ref('user/home'), 'new'), [go('23n-newuser-home-firstday', 'fade')]], [true, []]),
               when([eq(ref('user/home'), 'dependent'), [go('49-dependent-home-under18-assumption', 'fade')]], [true, []]),
             ],
           },

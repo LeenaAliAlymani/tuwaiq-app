@@ -30,7 +30,12 @@ export default function Screen63SharedProfileDependentsEmpty() {
             </p>
           </div>
         </div>
-        <Button v="primary-default-full-2" className="relative w-[310px] min-h-[48px] shrink-0" t={['إضافة ابن']} />
+        <Button
+          v="primary-default-full"
+          className="relative w-[310px] min-h-[48px] shrink-0"
+          t={['إضافة ابن']}
+          a={[[go('45-parent-addchild-default', 'forward')]]}
+        />
         <div className="relative w-full h-[168px] shrink-0 overflow-hidden" />
       </div>
       <AssistantButton
@@ -52,6 +57,7 @@ export default function Screen63SharedProfileDependentsEmpty() {
               when([eq(ref('user/home'), 'graduate'), [go('39-graduate-home-default', 'fade')]], [true, []]),
               when([eq(ref('user/home'), 'exec'), [go('59-executive-home-default', 'fade')]], [true, []]),
               when([eq(ref('user/home'), 'applicant'), [go('20b-applicant-home-status', 'fade')]], [true, []]),
+              when([eq(ref('user/home'), 'new'), [go('23n-newuser-home-firstday', 'fade')]], [true, []]),
               when([eq(ref('user/home'), 'dependent'), [go('49-dependent-home-under18-assumption', 'fade')]], [true, []]),
             ],
           },

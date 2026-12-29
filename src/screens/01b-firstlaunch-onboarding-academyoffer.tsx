@@ -39,7 +39,7 @@ export default function Screen01bFirstlaunchOnboardingAcademyoffer() {
         </div>
       </div>
       <div className="absolute left-[21.5px] right-[21.5px] top-[calc(471px+var(--dt))] flex gap-[12px] justify-end items-start overflow-hidden">
-        <div className="relative w-[169px] shrink-0 flex flex-col gap-[10px] items-start pt-[16px] pb-[16px] pr-[16px] pl-[16px] bg-type-program rounded-[24px] overflow-hidden">
+        <div className="relative flex-1 min-w-0 max-w-[169px] flex flex-col gap-[10px] items-start pt-[16px] pb-[16px] pr-[16px] pl-[16px] bg-type-program rounded-[24px] overflow-hidden">
           <div
             className="relative w-[44px] h-[44px] shrink-0 flex justify-center items-center bg-surface-elevated rounded-[14px] overflow-hidden"
             style={{ boxShadow: '0px 12px 32px -8px var(--shadow-soft)' }}
@@ -47,11 +47,11 @@ export default function Screen01bFirstlaunchOnboardingAcademyoffer() {
             <Art name="book" className="relative text-icon-active" />
           </div>
           <p className="shrink-0 text-right whitespace-nowrap text-[16px] font-semibold leading-[24px] text-text-primary">البرامج</p>
-          <p className="w-[137px] shrink-0 text-right text-[12px] font-medium leading-[16px] text-text-secondary">
+          <p className="w-full shrink-0 text-right text-[12px] font-medium leading-[16px] text-text-secondary">
             من أسبوع إلى 3 أسابيع، لتطوير مهارة محددة.
           </p>
         </div>
-        <div className="relative w-[169px] shrink-0 flex flex-col gap-[10px] items-start pt-[16px] pb-[16px] pr-[16px] pl-[16px] bg-type-meet rounded-[24px] overflow-hidden">
+        <div className="relative flex-1 min-w-0 max-w-[169px] flex flex-col gap-[10px] items-start pt-[16px] pb-[16px] pr-[16px] pl-[16px] bg-type-meet rounded-[24px] overflow-hidden">
           <div
             className="relative w-[44px] h-[44px] shrink-0 flex justify-center items-center bg-surface-elevated rounded-[14px] overflow-hidden"
             style={{ boxShadow: '0px 12px 32px -8px var(--shadow-soft)' }}
@@ -59,7 +59,7 @@ export default function Screen01bFirstlaunchOnboardingAcademyoffer() {
             <Art name="users" className="relative text-icon-active" />
           </div>
           <p className="shrink-0 text-right whitespace-nowrap text-[16px] font-semibold leading-[24px] text-text-primary">اللقاءات</p>
-          <p className="w-[137px] shrink-0 text-right text-[12px] font-medium leading-[16px] text-text-secondary">
+          <p className="w-full shrink-0 text-right text-[12px] font-medium leading-[16px] text-text-secondary">
             جلسات معرفية مع جهات رائدة في التقنية.
           </p>
         </div>

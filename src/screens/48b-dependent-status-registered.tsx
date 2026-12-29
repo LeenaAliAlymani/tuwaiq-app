@@ -1,4 +1,5 @@
 /** 48b-Dependent-Status-Registered — Figma 306:7936 */
+import { say } from '../app/people';
 import { Art, Screen, StatusBarSpace } from '../ui';
 import { go } from '../lib/actions';
 import { Button, ListRow, TopBar, TrackerStep } from '../design-system/components';
@@ -51,7 +52,7 @@ export default function Screen48bDependentStatusRegistered() {
           </div>
         </div>
         <div className="relative w-full shrink-0 flex flex-col items-start pt-[20px] pb-[4px] pr-[16px] pl-[16px] bg-surface-sheet rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
-          <TrackerStep v="current-no" className="relative w-full shrink-0" t={['مسجّل', 'وصلنا تسجيلك من ولي أمرك عبدالله.']} />
+          <TrackerStep v="current-no" className="relative w-full shrink-0" t={['مسجّل', say('وصلنا تسجيلك من ولي أمرك عبدالله.')]} />
           <div className="relative w-full shrink-0 flex gap-[12px] justify-start items-start">
             <div className="relative w-[32px] shrink-0 self-stretch flex flex-col gap-[4px] items-center">
               <div className="relative w-[32px] h-[32px] shrink-0 flex justify-center items-center bg-surface-card rounded-full outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong">
@@ -80,7 +81,7 @@ export default function Screen48bDependentStatusRegistered() {
           <Button
             v="inverse-default-full"
             className="relative w-[150px] min-h-[48px] shrink-0"
-            t={['عرض التسجيل']}
+            t={[say('متابعة ملف نورة')]}
             a={[[go('48i-parent-registerchild-success', 'forward')]]}
           />
         </div>

@@ -1,5 +1,7 @@
 /** 63-Shared-Profile-RoleSwitcher — Figma 171:3997 */
-import { Art, Screen, StatusBarSpace, Show, Swap, TabBar, Tap, img } from '../ui';
+import { say } from '../app/people';
+import { PersonAvatar } from '../ui/PersonAvatar';
+import { Art, Screen, StatusBarSpace, Show, TabBar, Tap } from '../ui';
 import { go, open, set, when, ref, eq, neq, and } from '../lib/actions';
 import { AssistantButton, AvatarCharacter, Button, ListRow, SectionHeader } from '../design-system/components';
 import { openAssistant } from '../data/assistant';
@@ -36,8 +38,10 @@ export default function Screen63SharedProfileRoleswitcher() {
             a={[[go('63c-avatar-0-start', 'fade')]]}
           />
           <div className="relative flex-1 min-w-0 flex flex-col items-start">
-            <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">عبدالله العمري</p>
-            <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">abdullah@example.com</p>
+            <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">{say('عبدالله العمري')}</p>
+            <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
+              {say('abdullah@example.com')}
+            </p>
             <div className="relative w-[8px] h-[8px] shrink-0 overflow-hidden" />
             <Button
               v="soft-default-compact"
@@ -67,76 +71,10 @@ export default function Screen63SharedProfileRoleswitcher() {
                 on={[set('nav/child-from', 'profile'), go('46-parent-childprofile-progress', 'forward')]}
               >
                 <div className="relative w-[40px] h-[40px] shrink-0 bg-surface-motif rounded-full overflow-hidden">
-                  <Swap
-                    id={'63-shared-profile-roleswitcher/I673:19604;626:2462'}
-                    scale={[160, 160, 0.315, 0.315]}
-                    set="avatar-hair-male"
-                    init="الخيار=2"
-                    bind={{ الخيار: 'avatar2/hair-m' }}
-                    className="absolute left-[-5.2px] w-[50.4px] top-[-6.75px] h-[50.4px]"
-                  >
-                    <div className="absolute left-[-5.2px] w-[50.4px] top-[-6.75px] h-[50.4px]">
-                      <div
-                        className="absolute left-[0px] w-[50.4px] top-[0px] bottom-[0px]"
-                        style={{ background: `url(${img('hair-m-2')}) center / contain no-repeat` }}
-                      />
-                    </div>
-                  </Swap>
-                  <Swap
-                    id={'63-shared-profile-roleswitcher/I673:19604;675:3676'}
-                    scale={[160, 160, 0.315, 0.315]}
-                    set="avatar-eyes-plain"
-                    init="الخيار=5"
-                    bind={{ الخيار: 'avatar2/eyes' }}
-                    className="absolute left-[-5.2px] w-[50.4px] top-[-6.75px] h-[50.4px]"
-                  >
-                    <div className="absolute left-[-5.2px] w-[50.4px] top-[-6.75px] h-[50.4px]">
-                      <div className="absolute left-[0px] w-[50.4px] top-[0px] bottom-[0px]">
-                        <div className="absolute left-[27.5px] w-[3.31px] top-[30.8px] h-[1.84px] bg-[#ffffff] rounded-full" />
-                        <div className="absolute left-[20.11px] w-[2.98px] top-[30.8px] h-[1.84px] bg-[#ffffff] rounded-full" />
-                        <div
-                          className="absolute left-[16.38px] w-[17.64px] top-[26.41px] h-[7.2px]"
-                          style={{
-                            background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`,
-                          }}
-                        />
-                      </div>
-                    </div>
-                  </Swap>
-                  <Swap
-                    id={'63-shared-profile-roleswitcher/I673:19604;626:2466'}
-                    scale={[160, 160, 0.315, 0.315]}
-                    set="avatar-mouth"
-                    init="الخيار=1"
-                    bind={{ الخيار: 'avatar2/mouth' }}
-                    className="absolute left-[-5.2px] w-[50.4px] top-[-5.18px] h-[50.4px]"
-                  >
-                    <div className="absolute left-[-5.2px] w-[50.4px] top-[-5.18px] h-[50.4px]">
-                      <div className="absolute left-[0px] w-[50.4px] top-[0px] bottom-[0px]">
-                        <div
-                          className="absolute left-[19.85px] w-[10.71px] top-[32.04px] h-[3.97px]"
-                          style={{
-                            background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`,
-                          }}
-                        />
-                      </div>
-                    </div>
-                  </Swap>
-                  <Swap
-                    id={'63-shared-profile-roleswitcher/I673:19604;626:2468'}
-                    scale={[160, 160, 0.315, 0.315]}
-                    set="avatar-accessory"
-                    init="الخيار=0"
-                    bind={{ الخيار: 'avatar2/accessory' }}
-                    className="absolute left-[-5.2px] w-[50.4px] top-[-6.75px] h-[50.4px]"
-                  >
-                    <div className="absolute left-[-5.2px] w-[50.4px] top-[-6.75px] h-[50.4px]">
-                      <div className="absolute left-[0px] w-[50.4px] top-[0px] bottom-[0px]" />
-                    </div>
-                  </Swap>
+                  <PersonAvatar who="fahad" scale={0.315} x={-5.2} y={-6.75} mouth={1.57} />
                 </div>
                 <div className="relative w-full shrink-0 flex flex-col items-end overflow-hidden">
-                  <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">فهد</p>
+                  <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">{say('فهد')}</p>
                   <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">برمجة الألعاب</p>
                 </div>
                 <div className="relative w-full shrink-0 flex flex-col gap-[6px] items-end overflow-hidden">
@@ -153,76 +91,10 @@ export default function Screen63SharedProfileRoleswitcher() {
                 on={[set('nav/child-from', 'profile'), go('46b-parent-childprofile-noura', 'forward')]}
               >
                 <div className="relative w-[40px] h-[40px] shrink-0 bg-surface-motif rounded-full overflow-hidden">
-                  <Swap
-                    id={'63-shared-profile-roleswitcher/I673:19535;626:2451'}
-                    scale={[160, 160, 0.25, 0.25]}
-                    set="avatar-hair-female"
-                    init="الخيار=1"
-                    bind={{ الخيار: 'avatar2/hair-f' }}
-                    className="absolute left-[0px] w-[40px] top-[-1.75px] h-[40px]"
-                  >
-                    <div className="absolute left-[0px] w-[40px] top-[-1.75px] h-[40px]">
-                      <div
-                        className="absolute left-[0px] w-[40px] top-[0px] bottom-[0px]"
-                        style={{ background: `url(${img('hair-f-1')}) center / contain no-repeat` }}
-                      />
-                    </div>
-                  </Swap>
-                  <Swap
-                    id={'63-shared-profile-roleswitcher/I673:19535;626:2453'}
-                    scale={[160, 160, 0.25, 0.25]}
-                    set="avatar-eyes"
-                    init="الخيار=5"
-                    bind={{ الخيار: 'avatar2/eyes' }}
-                    className="absolute left-[0px] w-[40px] top-[-1.75px] h-[40px]"
-                  >
-                    <div className="absolute left-[0px] w-[40px] top-[-1.75px] h-[40px]">
-                      <div className="absolute left-[0px] w-[40px] top-[0px] bottom-[0px]">
-                        <div className="absolute left-[21.83px] w-[2.63px] top-[23.94px] h-[1.46px] bg-[#ffffff] rounded-full" />
-                        <div className="absolute left-[15.96px] w-[2.37px] top-[23.94px] h-[1.46px] bg-[#ffffff] rounded-full" />
-                        <div
-                          className="absolute left-[13px] w-[14px] top-[20.46px] h-[5.71px]"
-                          style={{
-                            background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`,
-                          }}
-                        />
-                      </div>
-                    </div>
-                  </Swap>
-                  <Swap
-                    id={'63-shared-profile-roleswitcher/I673:19535;626:2455'}
-                    scale={[160, 160, 0.25, 0.25]}
-                    set="avatar-mouth"
-                    init="الخيار=1"
-                    bind={{ الخيار: 'avatar2/mouth' }}
-                    className="absolute left-[0px] w-[40px] top-[-0.5px] h-[40px]"
-                  >
-                    <div className="absolute left-[0px] w-[40px] top-[-0.5px] h-[40px]">
-                      <div className="absolute left-[0px] w-[40px] top-[0px] bottom-[0px]">
-                        <div
-                          className="absolute left-[15.75px] w-[8.5px] top-[25.42px] h-[3.15px]"
-                          style={{
-                            background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`,
-                          }}
-                        />
-                      </div>
-                    </div>
-                  </Swap>
-                  <Swap
-                    id={'63-shared-profile-roleswitcher/I673:19535;626:2457'}
-                    scale={[160, 160, 0.25, 0.25]}
-                    set="avatar-accessory"
-                    init="الخيار=0"
-                    bind={{ الخيار: 'avatar2/accessory' }}
-                    className="absolute left-[0px] w-[40px] top-[-1.75px] h-[40px]"
-                  >
-                    <div className="absolute left-[0px] w-[40px] top-[-1.75px] h-[40px]">
-                      <div className="absolute left-[0px] w-[40px] top-[0px] bottom-[0px]" />
-                    </div>
-                  </Swap>
+                  <PersonAvatar who="noura" scale={0.25} y={-1.75} mouth={1.25} />
                 </div>
                 <div className="relative w-full shrink-0 flex flex-col items-end overflow-hidden">
-                  <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">نورة</p>
+                  <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">{say('نورة')}</p>
                   <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">الأمن السيبراني</p>
                 </div>
                 <div className="relative w-full shrink-0 flex flex-col gap-[6px] items-end overflow-hidden">
@@ -241,13 +113,7 @@ export default function Screen63SharedProfileRoleswitcher() {
             v="chevron-13"
             className="relative w-full shrink-0"
             t={['الإنجازات']}
-            a={[
-              [
-                set('profile/name-ar', 'عبدالله العمري'),
-                set('profile/name-en', 'Abdullah Alamri'),
-                go('63h-profile-achievements', 'forward'),
-              ],
-            ]}
+            a={[[go('63h-profile-achievements', 'forward')]]}
           />
           <div className="relative w-full h-[1px] shrink-0 bg-border-default" />
           <ListRow v="chevron-14" className="relative w-full shrink-0" t={['التحديثات']} a={[[go('63i-profile-updates', 'forward')]]} />
@@ -312,6 +178,7 @@ export default function Screen63SharedProfileRoleswitcher() {
               when([eq(ref('user/home'), 'graduate'), [go('39-graduate-home-default', 'fade')]], [true, []]),
               when([eq(ref('user/home'), 'exec'), [go('59-executive-home-default', 'fade')]], [true, []]),
               when([eq(ref('user/home'), 'applicant'), [go('20b-applicant-home-status', 'fade')]], [true, []]),
+              when([eq(ref('user/home'), 'new'), [go('23n-newuser-home-firstday', 'fade')]], [true, []]),
               when([eq(ref('user/home'), 'dependent'), [go('49-dependent-home-under18-assumption', 'fade')]], [true, []]),
             ],
           },

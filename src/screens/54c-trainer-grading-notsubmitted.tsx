@@ -1,7 +1,8 @@
 /** 54c-Trainer-Grading-NotSubmitted — Figma 493:27162 */
+import { GradingHead } from '../ui/Grading';
 import { Art, Screen, StatusBarSpace, Swap, Tap } from '../ui';
 import { change, go, ref, when, eq } from '../lib/actions';
-import { Avatar, Progress, TopBar } from '../design-system/components';
+import { Avatar, TopBar } from '../design-system/components';
 
 export default function Screen54cTrainerGradingNotsubmitted() {
   return (
@@ -22,13 +23,7 @@ export default function Screen54cTrainerGradingNotsubmitted() {
         ]}
       />
       <div className="relative w-full flex-1 min-h-0 flex flex-col gap-[16px] items-start pt-[4px] pb-[24px] pr-[20px] pl-[20px] overflow-y-auto overscroll-contain scrollbar-none">
-        <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
-          <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-center">
-            <p className="flex-1 min-w-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">قيّمت 2 من 12</p>
-            <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-normal leading-[20px] text-text-secondary">20 متدربًا</p>
-          </div>
-          <Progress v="15" className="relative w-full h-[8px] shrink-0" />
-        </div>
+        <GradingHead />
         <div className="relative w-full shrink-0 flex gap-[4px] justify-start items-center pt-[4px] pb-[4px] pr-[4px] pl-[4px] bg-surface-sheet rounded-full outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
           <Tap
             className="relative flex-1 min-w-0 min-h-[44px] flex justify-center items-center rounded-full"

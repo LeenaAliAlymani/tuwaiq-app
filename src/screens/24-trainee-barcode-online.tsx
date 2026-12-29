@@ -1,4 +1,5 @@
 /** 24-Trainee-Barcode-Online — Figma 166:2039 */
+import { say } from '../app/people';
 import { Art, After, Screen, Value, Swap, Tap } from '../ui';
 import { go, set, when, change, ref, eq } from '../lib/actions';
 
@@ -15,6 +16,7 @@ export default function Screen24TraineeBarcodeOnline() {
           className="relative w-[44px] shrink-0 h-[44px] flex justify-center items-center"
           on={[
             when([eq(ref('nav/qr-from'), 'trainee'), [go('23-trainee-home-default', 'back')]], [true, []]),
+            when([eq(ref('nav/qr-from'), 'new'), [go('23n-newuser-home-firstday', 'back')]], [true, []]),
             when([eq(ref('nav/qr-from'), 'trainer'), [go('50-trainer-home-default', 'back')]], [true, []]),
             when([eq(ref('nav/qr-from'), 'empty'), [go('23-trainee-home-empty', 'back')]], [true, []]),
             when([eq(ref('nav/qr-from'), 'timer'), [go('23b-trainee-home-sessiontimer', 'back')]], [true, []]),
@@ -30,7 +32,7 @@ export default function Screen24TraineeBarcodeOnline() {
       >
         <div className="absolute left-[calc(50%-28px)] w-[56px] top-[14px] h-[12px] bg-art-ridge-front rounded-full" />
         <div className="absolute left-[32px] right-[32px] top-[468px] flex flex-col gap-[2px] items-center">
-          <p className="w-full shrink-0 text-center text-[24px] font-bold leading-[32px] text-text-primary">شهد العتيبي</p>
+          <p className="w-full shrink-0 text-center text-[24px] font-bold leading-[32px] text-text-primary">{say('شهد العتيبي')}</p>
           <p className="w-full shrink-0 text-center text-[14px] font-normal leading-[20px] text-text-secondary">
             معسكر تصميم تجربة المستخدم
           </p>

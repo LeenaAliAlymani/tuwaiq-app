@@ -1,9 +1,21 @@
+import { mineKey } from '../app/activity';
 /** 34-Trainee-CareerGuidance-Booking — Figma 167:2550 */
-import { Art, Screen, StatusBarSpace, Swap, Tap } from '../ui';
-import { change, go } from '../lib/actions';
+import { useBooking } from '../app/booking';
+import { SegmentPick, TilePick } from '../ui/Form';
+import { ChipPick } from '../ui/Form';
+import { Art, Screen, StatusBarSpace } from '../ui';
+import { go, set } from '../lib/actions';
 import { Button, TopBar } from '../design-system/components';
 
+const days: [string, number, boolean?][] = [
+  ['الاثنين', 21],
+  ['الثلاثاء', 22],
+  ['الأربعاء', 23],
+  ['الخميس', 24, true],
+];
+
 export default function Screen34TraineeCareerguidanceBooking() {
+  const booking = useBooking();
   return (
     <Screen name="34-trainee-careerguidance-booking" minHeight={750} layout="flex flex-col items-start" className="bg-surface-base">
       <Art name="pixel-stairs" className="absolute left-[-24px] bottom-[calc(76px+var(--sab))] text-art-sky opacity-[0.7]" />
@@ -24,111 +36,46 @@ export default function Screen34TraineeCareerguidanceBooking() {
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
           <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">موضوع الجلسة</p>
-          <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-center">
-            <Swap
-              id={'34-trainee-careerguidance-booking/167:2498'}
-              set="filter-chip"
-              init="State=Selected"
-              t={{ label: 'السيرة الذاتية' }}
-              className="relative shrink-0 min-h-[44px]"
-              on={[change('filter-chip', 'State=Default')]}
-            >
-              <Tap
-                className="relative shrink-0 min-h-[44px] flex gap-[4px] justify-start items-center pr-[16px] pl-[16px] bg-action-primary rounded-full"
-                on={[change('filter-chip', 'State=Default')]}
-              >
-                <Art name="check-2" className="relative text-text-on-action" />
-                <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-on-action">
-                  السيرة الذاتية
-                </p>
-              </Tap>
-            </Swap>
-            <Swap
-              id={'34-trainee-careerguidance-booking/167:2502'}
-              set="filter-chip"
-              init="State=Default"
-              t={{ label: 'المقابلة' }}
-              className="relative shrink-0 min-h-[44px]"
-              on={[change('filter-chip', 'State=Selected')]}
-            >
-              <Tap
-                className="relative shrink-0 min-h-[44px] flex gap-[4px] justify-start items-center pr-[16px] pl-[16px] bg-surface-sheet rounded-full outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong"
-                on={[change('filter-chip', 'State=Selected')]}
-              >
-                <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-primary">المقابلة</p>
-              </Tap>
-            </Swap>
-            <Swap
-              id={'34-trainee-careerguidance-booking/167:2504'}
-              set="filter-chip"
-              init="State=Default"
-              t={{ label: 'أخرى' }}
-              className="relative shrink-0 min-h-[44px]"
-              on={[change('filter-chip', 'State=Selected')]}
-            >
-              <Tap
-                className="relative shrink-0 min-h-[44px] flex gap-[4px] justify-start items-center pr-[16px] pl-[16px] bg-surface-sheet rounded-full outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong"
-                on={[change('filter-chip', 'State=Selected')]}
-              >
-                <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-primary">أخرى</p>
-              </Tap>
-            </Swap>
-          </div>
+          <ChipPick id="34|موضوع الجلسة" options={['السيرة الذاتية', 'المقابلة', 'أخرى']} initial="السيرة الذاتية" />
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
           <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">اليوم</p>
-          <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-center">
-            <div className="relative flex-1 min-w-0 min-h-[64px] flex flex-col justify-center items-center bg-surface-sheet rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
-              <p className="w-full shrink-0 text-center text-[12px] font-medium leading-[16px] text-text-secondary">الاثنين</p>
-              <p className="w-full shrink-0 text-center text-[16px] font-semibold leading-[24px] text-text-primary">21</p>
-            </div>
-            <div className="relative flex-1 min-w-0 min-h-[64px] flex flex-col justify-center items-center bg-action-primary rounded-[12px]">
-              <p className="w-full shrink-0 text-center text-[12px] font-medium leading-[16px] text-text-on-action">الثلاثاء</p>
-              <p className="w-full shrink-0 text-center text-[16px] font-semibold leading-[24px] text-text-on-action">22</p>
-            </div>
-            <div className="relative flex-1 min-w-0 min-h-[64px] flex flex-col justify-center items-center bg-surface-sheet rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
-              <p className="w-full shrink-0 text-center text-[12px] font-medium leading-[16px] text-text-secondary">الأربعاء</p>
-              <p className="w-full shrink-0 text-center text-[16px] font-semibold leading-[24px] text-text-primary">23</p>
-            </div>
-            <div className="relative flex-1 min-w-0 min-h-[64px] flex flex-col justify-center items-center bg-surface-disabled rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-surface-disabled">
-              <p className="w-full shrink-0 text-center text-[12px] font-medium leading-[16px] text-text-secondary line-through">الخميس</p>
-              <p className="w-full shrink-0 text-center text-[16px] font-semibold leading-[24px] text-text-secondary line-through">24</p>
-            </div>
-          </div>
+          <TilePick
+            id="34|اليوم"
+            initial="الثلاثاء 22 ديسمبر"
+            tall
+            options={days.map(([name, n, off]) => ({
+              value: `${name} ${n} ديسمبر`,
+              off,
+              label: (
+                <>
+                  <span className="text-[12px] font-medium leading-[16px]">{name}</span>
+                  <span className="text-[16px] leading-[24px]">{n}</span>
+                </>
+              ),
+            }))}
+          />
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
           <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">الوقت</p>
-          <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-center">
-            <div className="relative flex-1 min-w-0 min-h-[44px] flex justify-center items-center bg-surface-sheet rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong">
-              <p className="shrink-0 text-center whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-primary">10:00 ص</p>
-            </div>
-            <div className="relative flex-1 min-w-0 min-h-[44px] flex justify-center items-center bg-action-primary rounded-[12px]">
-              <p className="shrink-0 text-center whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-on-action">11:30 ص</p>
-            </div>
-            <div className="relative flex-1 min-w-0 min-h-[44px] flex justify-center items-center bg-surface-disabled rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-surface-disabled">
-              <p className="shrink-0 text-center whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-secondary line-through">
-                2:00 م
-              </p>
-            </div>
-          </div>
+          <TilePick
+            id="34|الوقت"
+            initial="11:30 ص"
+            options={[
+              { value: '10:00 ص', label: '10:00 ص' },
+              { value: '11:30 ص', label: '11:30 ص' },
+              { value: '2:00 م', label: '2:00 م', off: true },
+            ]}
+          />
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
           <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">طريقة الجلسة</p>
-          <div className="relative w-full shrink-0 flex gap-[4px] justify-start items-center pt-[4px] pb-[4px] pr-[4px] pl-[4px] bg-surface-sheet rounded-full outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
-            <div className="relative flex-1 min-w-0 min-h-[44px] flex justify-center items-center rounded-full">
-              <p className="shrink-0 text-center whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-secondary">حضوري</p>
-            </div>
-            <div className="relative flex-1 min-w-0 min-h-[44px] flex justify-center items-center bg-action-primary rounded-full">
-              <p className="shrink-0 text-center whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-on-action">عن بعد</p>
-            </div>
-          </div>
+          <SegmentPick id="34|الطريقة" options={['حضوري', 'عن بعد']} initial="عن بعد" />
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start pt-[16px] pb-[16px] pr-[16px] pl-[16px] bg-surface-sheet rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
-          <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">
-            الثلاثاء 22 ديسمبر، 11:30 ص
-          </p>
+          <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">{booking.when}</p>
           <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
-            جلسة عن بعد. يصلك الرابط قبلها بساعة.
+            {booking.mode === 'عن بعد' ? 'جلسة عن بعد. يصلك الرابط قبلها بساعة.' : 'جلسة حضورية في مقر الأكاديمية. احضر قبلها بعشر دقائق.'}
           </p>
         </div>
       </div>
@@ -137,7 +84,7 @@ export default function Screen34TraineeCareerguidanceBooking() {
           v="primary-default-full"
           className="relative w-full min-h-[48px] shrink-0"
           t={['تأكيد الحجز']}
-          a={[[go('34b-trainee-careerguidance-confirmed', 'forward')]]}
+          a={[[set(mineKey('session'), true), go('34b-trainee-careerguidance-confirmed', 'forward')]]}
         />
       </div>
     </Screen>

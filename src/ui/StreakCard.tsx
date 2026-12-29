@@ -6,7 +6,7 @@ import { StreakDots, StreakText } from './Streak';
 import { Tap } from './Tap';
 
 /** بطاقة السلسلة اليومية: بعد إجابة سؤال اليوم يختفي السؤال ويبقى رصيد الأيام */
-export function StreakCard({ from }: { from: 'trainee' | 'visitor' }) {
+export function StreakCard({ from }: { from: 'trainee' | 'visitor' | 'new' }) {
   const { done } = useStreak();
   const pixel = 'absolute bg-surface-brand-soft opacity-[0.9]';
   return (

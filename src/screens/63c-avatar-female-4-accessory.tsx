@@ -1,6 +1,8 @@
 /** 63c-Avatar-Female-4-Accessory — Figma 627:28996 */
+import { saveLook } from '../app/people';
+import { savedLook } from '../ui/PhotoPick';
 import { Art, Screen, StatusBarSpace, Swap, Tap, img } from '../ui';
-import { go, set } from '../lib/actions';
+import { call, go, set } from '../lib/actions';
 import { AvatarAccessory, AvatarCharacter, Button, TopBar } from '../design-system/components';
 
 export default function Screen63cAvatarFemale4Accessory() {
@@ -102,7 +104,7 @@ export default function Screen63cAvatarFemale4Accessory() {
             v="primary-default-full"
             className="relative flex-1 min-w-0 min-h-[48px]"
             t={['حفظ']}
-            a={[[go('63a3-trainee-profile-avatarsaved', 'fade')]]}
+            a={[[call(() => saveLook(true)), ...savedLook]]}
           />
           <Button
             v="secondary-default-full"

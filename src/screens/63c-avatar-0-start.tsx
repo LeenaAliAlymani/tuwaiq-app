@@ -1,7 +1,9 @@
 /** 63c-Avatar-0-Start — Figma 627:29662 */
+import { startLook } from '../app/people';
+import { PhotoPick } from '../ui/PhotoPick';
 import { Art, Screen, StatusBarSpace, Tap } from '../ui';
-import { go, ref, when, eq } from '../lib/actions';
-import { AvatarCharacter, ListRow, TopBar } from '../design-system/components';
+import { call, eq, go, ref, when } from '../lib/actions';
+import { AvatarCharacter, TopBar } from '../design-system/components';
 
 export default function Screen63cAvatar0Start() {
   return (
@@ -27,7 +29,7 @@ export default function Screen63cAvatar0Start() {
         <div className="relative w-full shrink-0 flex gap-[12px] justify-end items-start overflow-hidden">
           <Tap
             className="relative flex-1 min-w-0 flex flex-col gap-[12px] items-center pt-[20px] pb-[16px] bg-surface-card rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
-            on={[go('63c-avatar-female-1-hair', 'fade')]}
+            on={[call(() => startLook(true)), go('63c-avatar-female-1-hair', 'fade')]}
           >
             <AvatarCharacter
               v="default-4"
@@ -43,7 +45,7 @@ export default function Screen63cAvatar0Start() {
           </Tap>
           <Tap
             className="relative flex-1 min-w-0 flex flex-col gap-[12px] items-center pt-[20px] pb-[16px] bg-surface-card rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
-            on={[go('63c-avatar-male-1-hair', 'fade')]}
+            on={[call(() => startLook(false)), go('63c-avatar-male-1-hair', 'fade')]}
           >
             <AvatarCharacter
               v="default-5"
@@ -58,12 +60,7 @@ export default function Screen63cAvatar0Start() {
             <p className="shrink-0 text-right whitespace-nowrap text-[16px] font-semibold leading-[24px] text-text-primary">ذكر</p>
           </Tap>
         </div>
-        <Tap
-          className="relative w-full shrink-0 flex flex-col items-end pt-[6px] pb-[6px] pr-[16px] pl-[16px] bg-surface-card rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
-          on={[go('63c-avatar-0-uploadmenu', 'fade')]}
-        >
-          <ListRow v="chevron-21" className="relative w-full shrink-0" t={['أو ارفع صورتك', 'من ألبومك أو صوّرها الآن']} />
-        </Tap>
+        <PhotoPick />
         <div className="relative w-full h-[24px] shrink-0 overflow-hidden" />
       </div>
     </Screen>

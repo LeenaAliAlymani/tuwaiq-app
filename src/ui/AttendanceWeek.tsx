@@ -97,8 +97,8 @@ export function AttendanceWeek({ excused = false }: { excused?: boolean }) {
           </div>
           {sent ? (
             <div className="w-full h-[48px] shrink-0 flex gap-[8px] justify-center items-center bg-surface-disabled rounded-[12px] text-text-secondary">
-              <Art name="check-16" className="relative" />
-              <p className="whitespace-nowrap text-[16px] font-semibold leading-[24px]">تم رفع العذر</p>
+              <Art name="clock-20" className="relative" />
+              <p className="whitespace-nowrap text-[16px] font-semibold leading-[24px]">العذر قيد المراجعة</p>
             </div>
           ) : (
             <Button

@@ -1,5 +1,6 @@
 /** 51-Trainer-TraineeRecord-Default — Figma 169:3484 */
-import { Art, MountainProgress, Screen, StatusBarSpace, Swap, Tap, img } from '../ui';
+import { PersonAvatar } from '../ui/PersonAvatar';
+import { Art, MountainProgress, Screen, StatusBarSpace, Tap } from '../ui';
 import { go, set } from '../lib/actions';
 import { Button, ListRow, SectionHeader, StatusTag, TopBar } from '../design-system/components';
 
@@ -18,69 +19,7 @@ export default function Screen51TrainerTraineerecordDefault() {
       <div className="relative w-full flex-1 min-h-0 flex flex-col gap-[20px] items-start pt-[4px] pr-[20px] pl-[20px] overflow-y-auto overscroll-contain scrollbar-none">
         <div className="relative w-full shrink-0 flex gap-[12px] justify-start items-center">
           <div className="relative w-[64px] shrink-0 h-[64px] bg-surface-motif rounded-full overflow-hidden">
-            <Swap
-              id={'51-trainer-traineerecord-default/I169:3405;626:2451'}
-              scale={[160, 160, 0.4, 0.4]}
-              set="avatar-hair-female"
-              init="الخيار=1"
-              bind={{ الخيار: 'avatar2/hair-f' }}
-              className="absolute left-[0px] w-[64px] top-[-2.8px] h-[64px]"
-            >
-              <div className="absolute left-[0px] w-[64px] top-[-2.8px] h-[64px]">
-                <div
-                  className="absolute left-[0px] w-[64px] top-[0px] bottom-[0px]"
-                  style={{ background: `url(${img('hair-f-1')}) center / contain no-repeat` }}
-                />
-              </div>
-            </Swap>
-            <Swap
-              id={'51-trainer-traineerecord-default/I169:3405;626:2453'}
-              scale={[160, 160, 0.4, 0.4]}
-              set="avatar-eyes"
-              init="الخيار=5"
-              bind={{ الخيار: 'avatar2/eyes' }}
-              className="absolute left-[0px] w-[64px] top-[-2.8px] h-[64px]"
-            >
-              <div className="absolute left-[0px] w-[64px] top-[-2.8px] h-[64px]">
-                <div className="absolute left-[0px] w-[64px] top-[0px] bottom-[0px]">
-                  <div className="absolute left-[34.93px] w-[4.21px] top-[38.31px] h-[2.33px] bg-[#ffffff] rounded-full" />
-                  <div className="absolute left-[25.54px] w-[3.79px] top-[38.31px] h-[2.33px] bg-[#ffffff] rounded-full" />
-                  <div
-                    className="absolute left-[20.8px] w-[22.4px] top-[32.73px] h-[9.14px]"
-                    style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
-                  />
-                </div>
-              </div>
-            </Swap>
-            <Swap
-              id={'51-trainer-traineerecord-default/I169:3405;626:2455'}
-              scale={[160, 160, 0.4, 0.4]}
-              set="avatar-mouth"
-              init="الخيار=1"
-              bind={{ الخيار: 'avatar2/mouth' }}
-              className="absolute left-[0px] w-[64px] top-[-0.8px] h-[64px]"
-            >
-              <div className="absolute left-[0px] w-[64px] top-[-0.8px] h-[64px]">
-                <div className="absolute left-[0px] w-[64px] top-[0px] bottom-[0px]">
-                  <div
-                    className="absolute left-[25.2px] w-[13.6px] top-[40.68px] h-[5.04px]"
-                    style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
-                  />
-                </div>
-              </div>
-            </Swap>
-            <Swap
-              id={'51-trainer-traineerecord-default/I169:3405;626:2457'}
-              scale={[160, 160, 0.4, 0.4]}
-              set="avatar-accessory"
-              init="الخيار=0"
-              bind={{ الخيار: 'avatar2/accessory' }}
-              className="absolute left-[0px] w-[64px] top-[-2.8px] h-[64px]"
-            >
-              <div className="absolute left-[0px] w-[64px] top-[-2.8px] h-[64px]">
-                <div className="absolute left-[0px] w-[64px] top-[0px] bottom-[0px]" />
-              </div>
-            </Swap>
+            <PersonAvatar who="shahad" scale={0.4} y={-2.8} mouth={2.0} />
           </div>
           <div className="relative flex-1 min-w-0 flex flex-col gap-[4px] items-start">
             <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">شهد العتيبي</p>

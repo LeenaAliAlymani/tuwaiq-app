@@ -1,13 +1,13 @@
-import { Favorite } from '../design-system/components';
-import { change, type Action } from '../lib/actions';
+import { toggleFavorite, useIsFavorite } from '../app/activity';
+import { call, go, set, type Action } from '../lib/actions';
 import { cx } from '../lib/cx';
 import { useVar } from '../lib/store';
 import { Art } from './Art';
 import { img } from './images';
-import { Swap } from './Swap';
 import { Tap } from './Tap';
 
 export interface Activity {
+  id: string;
   photo: string;
   kind: string;
   tone: 'camp' | 'program' | 'meet';
@@ -18,30 +18,34 @@ export interface Activity {
   date: string;
   /** التسجيل قرب يقفل: الحالة والموعد بلون التنبيه */
   closing?: boolean;
-  /** المفضلة مفعّلة من البداية */
-  saved?: boolean;
+  /** انتهى التسجيل */
+  closed?: boolean;
+  /** معرض أو فعالية: لها صفحة تفاصيل خاصة */
+  expo?: boolean;
+  soon?: boolean;
 }
 
 const toneClass = { camp: 'bg-type-camp', program: 'bg-type-program', meet: 'bg-type-meet' };
 
 /** بطاقة نشاط: الصورة والنوع والاسم والفئة وموعد البداية (إضافة / Activity Card) */
 export function ActivityCard({
-  id,
   item,
   on,
   onFavorite,
   className,
 }: {
-  id: string;
   item: Activity;
   on: Action[];
   /** للزائر: يفتح طلب تسجيل الدخول بدل الحفظ */
   onFavorite?: Action[];
   className?: string;
 }) {
-  const heart = 'absolute left-[12px] w-[44px] top-[12px] h-[44px]';
-  const signed = useVar('user/signed');
-  const next = [change('favorite', item.saved ? 'State=Off' : 'State=On')];
+  const signed = useVar('user/home') !== 'guest';
+  const liked = useIsFavorite(item.id);
+  const stay = on.filter((a) => a.type !== 'go');
+  const open = item.expo
+    ? [set('expo/current', item.id), ...stay, go('15b-shared-exhibition-details', 'forward')]
+    : [set('activity/current', item.id), ...(item.closed ? [...stay, go('13b-visitor-activitydetails-closed', 'forward')] : on)];
   return (
     <Tap
       className={cx(
@@ -49,7 +53,7 @@ export function ActivityCard({
         className,
       )}
       style={{ boxShadow: '0px 2px 8px 0px var(--shadow-brand-6)' }}
-      on={on}
+      on={open}
     >
       <div className="relative w-full h-[124px] shrink-0" style={{ background: `url(${img(item.photo)}) center / cover no-repeat` }} />
       <div className="relative w-full grow shrink-0 flex flex-col gap-[10px] items-start pt-[14px] pb-[14px] pr-[16px] pl-[16px]">
@@ -78,37 +82,36 @@ export function ActivityCard({
           <div
             className={cx(
               'shrink-0 h-[24px] flex items-center pr-[10px] pl-[10px] rounded-full',
-              item.closing ? 'bg-surface-warning text-text-warning' : 'bg-surface-success text-text-success',
+              item.closed
+                ? 'bg-surface-disabled text-text-primary'
+                : item.closing
+                  ? 'bg-surface-warning text-text-warning'
+                  : 'bg-surface-success text-text-success',
             )}
           >
             <p className="whitespace-nowrap text-[12px] font-medium leading-[16px]">
-              {item.closing ? 'يُغلق التسجيل قريبًا' : 'متاح التسجيل'}
+              {item.soon ? 'قريبًا' : item.closed ? 'مغلق' : item.closing ? 'يُغلق التسجيل قريبًا' : 'متاح التسجيل'}
             </p>
           </div>
         </div>
       </div>
-      {onFavorite && !signed ? (
-        <Favorite v="off" className={heart} a={[onFavorite]} />
-      ) : (
-        <Swap id={id} set="favorite" init={item.saved ? 'State=On' : 'State=Off'} className={heart} on={next}>
-          <Tap className={cx(heart, 'bg-surface-sheet rounded-full')} on={next} label="المفضلة">
-            <Art
-              name={item.saved ? 'shape-15' : 'shape-13'}
-              className={cx('absolute left-[12px] top-[13.98px]', item.saved && 'text-status-alert')}
-            />
-          </Tap>
-        </Swap>
-      )}
+      <Tap
+        className="absolute left-[12px] w-[44px] top-[12px] h-[44px] bg-surface-sheet rounded-full"
+        on={onFavorite && !signed ? onFavorite : [call(() => toggleFavorite(item.id))]}
+        label={liked ? 'إزالة من المفضلة' : 'المفضلة'}
+      >
+        <Art name={liked ? 'shape-15' : 'shape-13'} className={cx('absolute left-[12px] top-[13.98px]', liked && 'text-status-alert')} />
+      </Tap>
     </Tap>
   );
 }
 
 /** صف بطاقات الأنشطة بالسحب الأفقي */
-export function ActivityRail({ id, items, on, onFavorite }: { id: string; items: Activity[]; on: Action[]; onFavorite?: Action[] }) {
+export function ActivityRail({ items, on, onFavorite }: { items: Activity[]; on: Action[]; onFavorite?: Action[] }) {
   return (
     <div className="relative w-full shrink-0 flex gap-[12px] items-start pt-[4px] pb-[12px] pr-[20px] pl-[20px] overflow-x-auto overflow-y-hidden scrollbar-none snap-x">
-      {items.map((item, i) => (
-        <ActivityCard key={item.title + i} id={`${id}/${i}`} item={item} on={on} onFavorite={onFavorite} className="w-[300px]" />
+      {items.map((item) => (
+        <ActivityCard key={item.id} item={item} on={on} onFavorite={onFavorite} className="w-[300px]" />
       ))}
     </div>
   );

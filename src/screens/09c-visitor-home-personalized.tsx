@@ -65,7 +65,6 @@ export default function Screen09cVisitorHomePersonalized() {
             />
           </div>
           <ActivityRail
-            id="09c-visitor-home-personalized"
             items={suggested}
             on={[set('nav/details-from', 'personal'), set('user/home', 'guest'), go('13-visitor-activitydetails-open', 'forward')]}
             onFavorite={[set('nav/login-from', 'personal-home'), set('user/home', 'guest'), open('sheet-09f-guest-loginrequired', 'sheet')]}
@@ -109,7 +108,6 @@ export default function Screen09cVisitorHomePersonalized() {
               a={[[set('nav/guest-home', 'personalized'), set('user/home', 'guest'), go('10-visitor-activities-all', 'forward')]]}
             />
             <ActivityCard
-              id="09c-visitor-home-personalized/soon"
               item={agentsFull}
               className="w-full"
               on={[set('user/home', 'guest'), set('nav/details-from', 'personal'), go('13-visitor-activitydetails-open', 'forward')]}

@@ -1,4 +1,5 @@
 /** 09a-Forgot-Verify — Figma 449:25994 */
+import { Resend } from '../ui/Resend';
 import { Art, Screen } from '../ui';
 import { go, ref, set, when, eq } from '../lib/actions';
 import { MButton, MOTPCell, MTopBar } from '../design-system/components';
@@ -41,10 +42,7 @@ export default function Screen09aForgotVerify() {
         </div>
         <div className="relative w-full shrink-0 flex gap-[6px] justify-center items-start overflow-hidden">
           <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-normal leading-[20px] text-text-secondary">ما وصلك الرمز؟</p>
-          <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-secondary">
-            <span className="text-[14px] font-semibold leading-[20px] text-text-secondary">{'إعادة الإرسال بعد '}</span>
-            <span className="font-plex text-[14px] font-normal leading-[20px] text-text-secondary">0:45</span>
-          </p>
+          <Resend />
         </div>
       </div>
       <div className="absolute inset-x-0 bottom-0 bleed-bar flex flex-col gap-[10px] items-center pt-[12px] pb-[34px] pr-[22px] pl-[22px] bg-surface-canvas overflow-hidden">

@@ -15,6 +15,7 @@ export default function Screen31TraineeProgressMountain() {
         a={[
           [
             when([eq(ref('nav/progress-from'), 'trainee'), [go('23-trainee-home-default', 'back')]], [true, []]),
+            when([eq(ref('nav/progress-from'), 'new'), [go('23n-newuser-home-firstday', 'back')]], [true, []]),
             when([eq(ref('nav/progress-from'), 'camp'), [go('28-trainee-bootcamp-overview', 'back')]], [true, []]),
             when([eq(ref('nav/progress-from'), 'child'), [go('46b-parent-childprofile-noura', 'back')]], [true, []]),
             when([eq(ref('nav/progress-from'), 'timer'), [go('23b-trainee-home-sessiontimer', 'back')]], [true, []]),

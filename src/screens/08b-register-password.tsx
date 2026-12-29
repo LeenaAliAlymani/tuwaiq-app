@@ -1,9 +1,12 @@
+import { cx } from '../lib/cx';
 /** 08b-Register-Password — Figma 449:25955 */
-import { After, Screen, Swap, Tap } from '../ui';
-import { change, go, ref, set, when, eq } from '../lib/actions';
-import { MInput, MPasswordRule, MTopBar } from '../design-system/components';
+import { useNewPassword } from '../ui/Password';
+import { Screen, Swap, Tap } from '../ui';
+import { go, ref, set, when, eq } from '../lib/actions';
+import { MTopBar } from '../design-system/components';
 
 export default function Screen08bRegisterPassword() {
+  const pass = useNewPassword();
   return (
     <Screen name="08b-register-password" minHeight={641} className="bg-surface-canvas">
       <MTopBar
@@ -25,37 +28,7 @@ export default function Screen08bRegisterPassword() {
             تستخدمها مع رقم الهوية أو الإقامة لتسجيل الدخول.
           </p>
         </div>
-        <MInput
-          v="filled-3"
-          className="relative w-full shrink-0"
-          t={['كلمة المرور', '08|كلمة المرور|••••••••••', '••••••••••', 'كلمة المرور']}
-        />
-        <MInput
-          v="filled-3"
-          className="relative w-full shrink-0"
-          t={['تأكيد كلمة المرور', '08|تأكيد كلمة المرور|••••••••••', '••••••••••', 'تأكيد كلمة المرور']}
-        />
-        <div className="relative w-full shrink-0 flex flex-col gap-[10px] items-start pb-[14px] pr-[4px] pl-[14px] rounded-[16px] overflow-hidden">
-          <MPasswordRule v="met" className="relative shrink-0" t={['8 أحرف على الأقل']} />
-          <MPasswordRule v="met" className="relative shrink-0" t={['رقم واحد على الأقل']} />
-          <Swap
-            id={'08b-register-password/449:25969'}
-            set="modern-password-rule"
-            init="State=Unmet"
-            t={{ التسمية: 'حرف كبير وحرف صغير' }}
-            className="relative shrink-0"
-          >
-            <div className="relative shrink-0 flex gap-[8px] justify-end items-center">
-              <After seconds={1.5} on={[change('modern-password-rule', 'State=Met')]} />
-              <div className="relative w-[18px] shrink-0 h-[18px] flex justify-center items-center rounded-[5px] overflow-hidden">
-                <div className="relative w-[6px] shrink-0 h-[6px] bg-border-strong rounded-full" />
-              </div>
-              <p className="shrink-0 text-right whitespace-nowrap text-[12px] font-medium leading-[16px] text-text-secondary">
-                حرف كبير وحرف صغير
-              </p>
-            </div>
-          </Swap>
-        </div>
+        {pass.fields('كلمة المرور')}
         <Swap
           id={'08b-register-password/449:25970'}
           set="modern-checkbox"
@@ -93,12 +66,12 @@ export default function Screen08bRegisterPassword() {
           init="Type=Disabled"
           bind={{ Type: 'register/create-button' }}
           t={{ النص: 'إنشاء الحساب' }}
-          className="relative w-full min-h-[48px] shrink-0"
-          on={[when([eq(ref('register/agree'), 'On'), [go('08c-register-success', 'fade')]], [true, []])]}
+          className={cx('relative w-full min-h-[48px] shrink-0', !pass.ok && 'is-off')}
+          on={pass.ok ? [when([eq(ref('register/agree'), 'On'), [go('08c-register-success', 'fade')]], [true, []])] : []}
         >
           <Tap
             className="relative w-full min-h-[48px] shrink-0 flex gap-[8px] justify-center items-center bg-surface-disabled rounded-[16px]"
-            on={[when([eq(ref('register/agree'), 'On'), [go('08c-register-success', 'fade')]], [true, []])]}
+            on={pass.ok ? [when([eq(ref('register/agree'), 'On'), [go('08c-register-success', 'fade')]], [true, []])] : []}
           >
             <p className="shrink-0 text-center whitespace-nowrap text-[16px] font-semibold leading-[24px] text-text-secondary">
               إنشاء الحساب

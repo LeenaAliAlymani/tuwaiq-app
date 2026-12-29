@@ -1,4 +1,5 @@
 /** 41-Graduate-Certificate-Details — Figma 168:2859 */
+import { say } from '../app/people';
 import { Art, Screen, StatusBarSpace } from '../ui';
 import { go, open, ref, set, when, eq } from '../lib/actions';
 import { Button, TopBar } from '../design-system/components';
@@ -37,10 +38,10 @@ export default function Screen41GraduateCertificateDetails() {
             Tuwaiq Academy certifies that:
           </p>
           <p className="absolute right-[16px] w-[140px] top-[99px] h-[11px] text-right font-system text-[7.5px] font-medium leading-[11px] text-p-purple-600-s">
-            ريم القحطاني
+            {say('ريم القحطاني')}
           </p>
           <p className="absolute left-[16px] w-[150px] top-[99px] h-[9px] text-left font-system text-[6.5px] font-medium leading-[9px] text-p-purple-600-s">
-            Reem Alqahtani
+            {say('Reem Alqahtani')}
           </p>
           <p className="absolute right-[16px] w-[140px] top-[120px] h-[11px] text-right font-system text-[7.5px] font-semibold leading-[11px] text-p-slate-900-s">
             شهادة اجتياز معسكر:

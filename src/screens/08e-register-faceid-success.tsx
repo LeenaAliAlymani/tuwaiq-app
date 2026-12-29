@@ -5,7 +5,7 @@ import { go } from '../lib/actions';
 export default function Screen08eRegisterFaceidSuccess() {
   return (
     <Screen name="08e-register-faceid-success" minHeight={369} className="bg-surface-brand-soft">
-      <After seconds={1.4} on={[go('09c-visitor-home-personalized', 'fade')]} />
+      <After seconds={1.4} on={[go('23n-newuser-home-firstday', 'fade')]} />
       <Art name="modern-logo-pattern-celebrate" className="absolute left-[calc(50%-196.5px)] top-[calc(396px+var(--dt))]" />
       <div className="absolute left-[calc(50%-201px)] w-[402px] top-[calc(150px+var(--dt))] h-[190px] backdrop-blur-[4px]" dir="ltr">
         <div

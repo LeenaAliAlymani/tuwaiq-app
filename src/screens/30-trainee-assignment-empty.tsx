@@ -24,7 +24,12 @@ export default function Screen30TraineeAssignmentEmpty() {
             </p>
           </div>
         </div>
-        <Button v="primary-default-full-2" className="relative w-[310px] min-h-[48px] shrink-0" t={['العودة إلى المعسكر']} />
+        <Button
+          v="primary-default-full"
+          className="relative w-[310px] min-h-[48px] shrink-0"
+          t={['العودة إلى المعسكر']}
+          a={[[go('28-trainee-bootcamp-overview', 'back')]]}
+        />
       </div>
     </Screen>
   );

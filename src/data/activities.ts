@@ -1,112 +1,60 @@
 import type { Activity } from '../ui/ActivityCard';
+import type { Expo } from './expos';
+import { findActivity, type CatalogItem } from './catalog';
 
-/** الأنشطة المعروضة في الرئيسيات، ببيانات واجهات فيجما */
-const ai: Activity = {
-  photo: 'act-code',
-  kind: 'معسكر',
-  tone: 'camp',
-  title: 'معسكر هندسة الذكاء الاصطناعي',
-  meta: '21 أسبوعًا، حضوري في الرياض',
-  audience: 'الجميع',
-  date: 'يبدأ الأحد 14 مارس',
+const tones = { معسكر: 'camp', برنامج: 'program', لقاء: 'meet', ويبينار: 'meet' } as const;
+const place = (c: CatalogItem) => (c.mode === 'حضوري' ? 'حضوري في الرياض' : 'عن بُعد');
+
+/** بطاقة النشاط كما تظهر في صفحات القوائم */
+export const cardOf = (c: CatalogItem): Activity => ({
+  id: c.id,
+  photo: c.photo,
+  kind: c.kind,
+  tone: tones[c.kind],
+  title: c.title,
+  en: c.en,
+  meta: `${c.length}، ${place(c)}`,
+  audience: c.group,
+  date: c.closed ? `أُقيم ${c.date}` : c.weeks ? `يبدأ ${c.date}` : `${c.date}، ${c.time.split(' –')[0]}`,
+  closed: c.closed,
+  closing: c.closing,
+});
+/** بطاقة مختصرة لصفوف السحب في الرئيسيات */
+const short = (id: string, photo?: string): Activity => {
+  const card = cardOf(findActivity(id));
+  return { ...card, tone: 'camp', en: undefined, audience: 'الجميع', photo: photo ?? card.photo };
 };
-const cyber: Activity = {
-  photo: 'cover-cyber',
-  kind: 'برنامج',
-  tone: 'camp',
-  title: 'برنامج مقدمة في الأمن السيبراني',
-  meta: 'أسبوعان، حضوري في الرياض',
-  audience: 'الجميع',
-  date: 'يبدأ الأحد 14 مارس',
-};
-const aiWeb: Activity = {
-  photo: 'act-laptop',
-  kind: 'معسكر',
-  tone: 'camp',
-  title: 'معسكر استخدام الذكاء الاصطناعي في تطوير تطبيقات الويب',
-  meta: '14 أسبوعًا، حضوري في الرياض',
-  audience: 'الجميع',
-  date: 'يبدأ الأحد 14 فبراير',
-};
-const modern: Activity = {
-  photo: 'act-hall',
-  kind: 'معسكر',
-  tone: 'camp',
-  title: 'معسكر التقنيات الحديثة والعوالم الافتراضية',
-  meta: '7 أسابيع، حضوري في الرياض',
-  audience: 'الجميع',
-  date: 'يبدأ الأحد 10 يناير',
-};
-const agents: Activity = {
-  photo: 'act-code',
-  kind: 'لقاء',
-  tone: 'camp',
-  title: 'لقاء وكلاء الذكاء الاصطناعي: الجيل التنفيذي الجديد',
-  meta: 'يوم واحد، حضوري في الرياض',
-  audience: 'الجميع',
-  date: 'الأربعاء 6 يناير، 7:00 م',
+const related = (id: string, photo?: string): Activity => {
+  const c = findActivity(id);
+  const card = cardOf(c);
+  return { ...card, tone: 'camp', audience: c.level, photo: photo ?? card.photo, date: c.closing ? 'يُغلق التسجيل قريبًا' : card.date };
 };
 
-/** بطاقات العرض الكامل أسفل الرئيسيات */
-export const agentsFull: Activity = { ...agents, tone: 'meet', en: 'AI Agents', audience: 'كبار' };
-export const cyberFull: Activity = { ...cyber, tone: 'program', en: 'Introduction to Cybersecurity', audience: 'كبار' };
-export const cyberSaved: Activity = { ...cyberFull, saved: true };
+export const agentsFull: Activity = { ...cardOf(findActivity('agents')), photo: 'act-code' };
+export const cyberFull: Activity = cardOf(findActivity('cyber'));
 
-export const suggested = [ai, cyber, aiWeb, modern];
-export const suggestedForApplicant = [modern, agents];
+export const suggested = [short('ai', 'act-code'), short('cyber'), short('ai-web'), short('modern', 'act-hall')];
+export const suggestedForApplicant = [short('modern', 'act-hall'), short('agents')];
 
 /** معسكرات وبرامج تهم المتدربة شهد، قريبة من معسكرها */
 export const relatedToTrainee: Activity[] = [
-  {
-    photo: 'act-lesson',
-    kind: 'معسكر',
-    tone: 'camp',
-    title: 'معسكر تطوير الواجهات الأمامية',
-    en: 'Front-end Development',
-    meta: '12 أسبوعًا، حضوري في الرياض',
-    audience: 'متوسط',
-    date: 'يبدأ الأحد 14 فبراير',
-    saved: true,
-  },
-  {
-    photo: 'act-class',
-    kind: 'برنامج',
-    tone: 'camp',
-    title: 'برنامج أنظمة التصميم',
-    en: 'Design Systems',
-    meta: '3 أسابيع، عن بُعد',
-    audience: 'متوسط',
-    date: 'يبدأ الأحد 7 مارس',
-  },
-  {
-    photo: 'act-laptop',
-    kind: 'معسكر',
-    tone: 'camp',
-    title: 'معسكر بحث تجربة المستخدم',
-    en: 'UX Research',
-    meta: '8 أسابيع، حضوري في الرياض',
-    audience: 'متقدم',
-    date: 'يُغلق التسجيل قريبًا',
-    closing: true,
-  },
-  {
-    photo: 'cover-cyber',
-    kind: 'برنامج',
-    tone: 'camp',
-    title: 'برنامج تصميم التفاعل والحركة',
-    en: 'Interaction & Motion',
-    meta: 'أسبوعان، حضوري في الرياض',
-    audience: 'مبتدئ',
-    date: 'يبدأ الأحد 21 مارس',
-  },
-  {
-    photo: 'act-hall',
-    kind: 'معسكر',
-    tone: 'camp',
-    title: 'معسكر تصميم واجهات المستخدم',
-    en: 'UI Design',
-    meta: '10 أسابيع، حضوري في الرياض',
-    audience: 'مبتدئ',
-    date: 'يبدأ الأحد 28 فبراير',
-  },
+  related('frontend'),
+  related('design-systems'),
+  related('ux-research'),
+  related('interaction', 'cover-cyber'),
+  related('ui'),
 ];
+
+export const expoCard = (e: Expo): Activity => ({
+  id: e.id,
+  photo: e.photo,
+  kind: e.kind,
+  tone: 'camp',
+  title: e.title,
+  en: e.en,
+  meta: `${e.length}، حضوري في ${e.place}`,
+  audience: 'الكل',
+  date: e.soon ? 'الموعد يُعلن قريبًا' : `يبدأ ${e.start}`,
+  expo: true,
+  soon: e.soon,
+});

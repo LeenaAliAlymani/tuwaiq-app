@@ -84,6 +84,24 @@
   color: #262626;
   background: #ffe08a;
 }
+/* صف يُسحب أفقيًا ويمتد لحواف الشاشة، بدون أن يحرّك الصفحة نفسها */
+.bleed-rail {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(100% + 40px);
+  margin-inline: -20px;
+  padding-inline: 20px;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.bleed-rail::-webkit-scrollbar {
+  display: none;
+}
+/* التمرير العمودي ما يسمح بأي تحرك جانبي */
+.overflow-y-auto:not(.overflow-x-auto) {
+  overflow-x: hidden;
+}
 @utility scrollbar-none {
   scrollbar-width: none;
   &::-webkit-scrollbar {
@@ -334,4 +352,13 @@
   .app-shell {
     padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   }
+}
+
+/* زر ينتظر إكمال الحقول */
+.is-off {
+  background: var(--surface-disabled) !important;
+  box-shadow: none !important;
+}
+.is-off p {
+  color: var(--text-secondary) !important;
 }

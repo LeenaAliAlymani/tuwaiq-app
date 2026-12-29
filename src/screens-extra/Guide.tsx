@@ -57,7 +57,7 @@ export default function Guide() {
               type="button"
               onClick={() => {
                 setVar('user/home', r.id);
-                goTo(r.home, 'fade');
+                goTo(r.home, 'fade', true);
               }}
               className={cx(
                 'tap min-h-[84px] p-[14px] rounded-[16px] text-start outline-solid',
@@ -96,7 +96,7 @@ export default function Guide() {
           type="button"
           onClick={() => {
             resetSession();
-            goTo(HOME, 'fade');
+            goTo(HOME, 'fade', true);
           }}
           className="tap mt-[12px] w-full h-[48px] rounded-[12px] bg-surface-card text-text-action text-[16px] font-semibold outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong"
         >
@@ -126,7 +126,7 @@ export default function Guide() {
                     <button
                       type="button"
                       dir="ltr"
-                      onClick={() => goTo(slug, 'fade')}
+                      onClick={() => goTo(slug, 'fade', true)}
                       className="tap w-full min-h-[44px] py-[8px] text-left text-[14px] leading-[20px] text-text-secondary"
                     >
                       {e.title}

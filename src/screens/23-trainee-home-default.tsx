@@ -1,4 +1,5 @@
 /** 23-Trainee-Home-Default — Figma 166:1950 */
+import { say } from '../app/people';
 import { Art, Screen, TabBar, cx } from '../ui';
 import { go, open, set, change } from '../lib/actions';
 import { AssistantButton, Button, HomeHeader, SectionHeader } from '../design-system/components';
@@ -84,7 +85,6 @@ export default function Screen23TraineeHomeDefault() {
               />
             </div>
             <ActivityRail
-              id="23-trainee-home-default"
               items={relatedToTrainee}
               on={[set('nav/details-from', 'home'), set('user/home', 'trainee'), go('13-visitor-activitydetails-open', 'forward')]}
             />
@@ -100,7 +100,7 @@ export default function Screen23TraineeHomeDefault() {
           '23-trainee-home-default/I1021:50229;189:10213;626:2453',
           '23-trainee-home-default/I1021:50229;189:10213;626:2455',
           '23-trainee-home-default/I1021:50229;189:10213;626:2457',
-          'مرحبًا شهد',
+          say('مرحبًا شهد'),
           'الأحد 20 ديسمبر',
           '23-trainee-home-default/I1021:50229;278:1385',
         ]}

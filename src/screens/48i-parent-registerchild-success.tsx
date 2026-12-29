@@ -1,4 +1,5 @@
 /** 48i-Parent-RegisterChild-Success — Figma 778:19021 */
+import { say } from '../app/people';
 import { Art, After, Screen, StatusBarSpace, Swap } from '../ui';
 import { change, go } from '../lib/actions';
 import { Button } from '../design-system/components';
@@ -82,7 +83,7 @@ export default function Screen48iParentRegisterchildSuccess() {
           </div>
         </Swap>
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
-          <p className="w-full shrink-0 text-center text-[24px] font-bold leading-[32px] text-text-primary">وصلنا تسجيل نورة</p>
+          <p className="w-full shrink-0 text-center text-[24px] font-bold leading-[32px] text-text-primary">{say('وصلنا تسجيل نورة')}</p>
           <p className="w-full shrink-0 text-center text-[16px] font-normal leading-[24px] text-text-secondary">
             نراجعه الآن، ويصلك إشعار عند ترشيحها.
           </p>

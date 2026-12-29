@@ -1,4 +1,5 @@
 /** Overlay / 44c-Parent-UnlinkDependent-Confirm — Figma 852:36617 */
+import { say } from '../app/people';
 import { Art, Screen, Tap, Value } from '../ui';
 import { close, ref, set, swap, when, eq } from '../lib/actions';
 import { Button } from '../design-system/components';
@@ -43,7 +44,7 @@ export default function ScreenSheet44cParentUnlinkdependentConfirm() {
                       eq(ref('dependent/unlink-target'), 'fahad'),
                       [
                         set('dependent/fahad-linked', false),
-                        set('toast/title', 'تم فصل حساب فهد'),
+                        set('toast/title', say('تم فصل حساب فهد')),
                         set('toast/body', 'يمكنك إضافته من جديد في أي وقت.'),
                       ],
                     ],
@@ -51,7 +52,7 @@ export default function ScreenSheet44cParentUnlinkdependentConfirm() {
                       true,
                       [
                         set('dependent/noura-linked', false),
-                        set('toast/title', 'تم فصل حساب نورة'),
+                        set('toast/title', say('تم فصل حساب نورة')),
                         set('toast/body', 'يمكنك إضافتها من جديد في أي وقت.'),
                       ],
                     ],

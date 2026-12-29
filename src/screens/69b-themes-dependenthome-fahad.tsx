@@ -1,5 +1,7 @@
 /** 69b-Themes-DependentHome-Fahad — Figma 171:4543 */
-import { Art, MountainProgress, Screen, StatusBarSpace, Swap, Tap, img } from '../ui';
+import { say } from '../app/people';
+import { PersonAvatar } from '../ui/PersonAvatar';
+import { Art, MountainProgress, Screen, StatusBarSpace, Tap } from '../ui';
 import { go, open, set } from '../lib/actions';
 import { ListRow, SectionHeader } from '../design-system/components';
 
@@ -19,72 +21,10 @@ export default function Screen69bThemesDependenthomeFahad() {
             <Art name="chevron-right-24" className="relative text-icon-default" />
           </Tap>
           <div className="relative w-[40px] shrink-0 h-[40px] bg-surface-motif rounded-full overflow-hidden">
-            <Swap
-              id={'69b-themes-dependenthome-fahad/I733:22568;626:2462'}
-              scale={[160, 160, 0.315, 0.315]}
-              set="avatar-hair-male"
-              init="الخيار=2"
-              bind={{ الخيار: 'avatar2/hair-m' }}
-              className="absolute left-[-5.2px] w-[50.4px] top-[-6.75px] h-[50.4px]"
-            >
-              <div className="absolute left-[-5.2px] w-[50.4px] top-[-6.75px] h-[50.4px]">
-                <div
-                  className="absolute left-[0px] w-[50.4px] top-[0px] bottom-[0px]"
-                  style={{ background: `url(${img('hair-m-2')}) center / contain no-repeat` }}
-                />
-              </div>
-            </Swap>
-            <Swap
-              id={'69b-themes-dependenthome-fahad/I733:22568;675:3676'}
-              scale={[160, 160, 0.315, 0.315]}
-              set="avatar-eyes-plain"
-              init="الخيار=5"
-              bind={{ الخيار: 'avatar2/eyes' }}
-              className="absolute left-[-5.2px] w-[50.4px] top-[-6.75px] h-[50.4px]"
-            >
-              <div className="absolute left-[-5.2px] w-[50.4px] top-[-6.75px] h-[50.4px]">
-                <div className="absolute left-[0px] w-[50.4px] top-[0px] bottom-[0px]">
-                  <div className="absolute left-[27.5px] w-[3.31px] top-[30.8px] h-[1.84px] bg-[#ffffff] rounded-full" />
-                  <div className="absolute left-[20.11px] w-[2.98px] top-[30.8px] h-[1.84px] bg-[#ffffff] rounded-full" />
-                  <div
-                    className="absolute left-[16.38px] w-[17.64px] top-[26.41px] h-[7.2px]"
-                    style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
-                  />
-                </div>
-              </div>
-            </Swap>
-            <Swap
-              id={'69b-themes-dependenthome-fahad/I733:22568;626:2466'}
-              scale={[160, 160, 0.315, 0.315]}
-              set="avatar-mouth"
-              init="الخيار=1"
-              bind={{ الخيار: 'avatar2/mouth' }}
-              className="absolute left-[-5.2px] w-[50.4px] top-[-5.18px] h-[50.4px]"
-            >
-              <div className="absolute left-[-5.2px] w-[50.4px] top-[-5.18px] h-[50.4px]">
-                <div className="absolute left-[0px] w-[50.4px] top-[0px] bottom-[0px]">
-                  <div
-                    className="absolute left-[19.85px] w-[10.71px] top-[32.04px] h-[3.97px]"
-                    style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
-                  />
-                </div>
-              </div>
-            </Swap>
-            <Swap
-              id={'69b-themes-dependenthome-fahad/I733:22568;626:2468'}
-              scale={[160, 160, 0.315, 0.315]}
-              set="avatar-accessory"
-              init="الخيار=0"
-              bind={{ الخيار: 'avatar2/accessory' }}
-              className="absolute left-[-5.2px] w-[50.4px] top-[-6.75px] h-[50.4px]"
-            >
-              <div className="absolute left-[-5.2px] w-[50.4px] top-[-6.75px] h-[50.4px]">
-                <div className="absolute left-[0px] w-[50.4px] top-[0px] bottom-[0px]" />
-              </div>
-            </Swap>
+            <PersonAvatar who="fahad" scale={0.315} x={-5.2} y={-6.75} mouth={1.57} />
           </div>
           <div className="relative flex-1 min-w-0 flex flex-col items-start pr-[8px]">
-            <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">مرحبًا فهد</p>
+            <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">{say('مرحبًا فهد')}</p>
             <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">الأحد 20 ديسمبر</p>
           </div>
         </div>

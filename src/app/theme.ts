@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, type CSSProperties } from 'react';
 import { getState, update, useStore, useVar } from '../lib/store';
 
 const media = matchMedia('(prefers-color-scheme: dark)');
@@ -37,13 +37,18 @@ export function useTheme() {
 }
 
 const dependentColors = ['blue', 'pink', 'mint', 'cream', 'lavender'];
-/** لون بطاقات فهد: يتبع اللون المختار في إضافة تابع، ويظهر في صفحته وحسابي */
+/** متغيرات اللون لرقم الاختيار: تُستخدم للمعاينة وللون المحفوظ */
+export const dependentStyle = (choice: unknown) => {
+  const name = dependentColors[Number(choice) - 1] ?? 'blue';
+  return {
+    '--p-dependent-theme-color': `var(--dependent-${name})`,
+    '--p-dependent-theme-motif': `var(--dependent-${name}-motif)`,
+  } as CSSProperties;
+};
+/** اللون المحفوظ للتابع، ويظهر في صفحته وحسابي وتبديل الحساب */
 export function useDependentTheme() {
-  const choice = useVar('dependent/theme');
+  const saved = useVar('dependent/theme-saved');
   useEffect(() => {
-    const name = dependentColors[Number(choice) - 1] ?? 'blue';
-    const root = document.documentElement.style;
-    root.setProperty('--p-dependent-theme-color', `var(--dependent-${name})`);
-    root.setProperty('--p-dependent-theme-motif', `var(--dependent-${name}-motif)`);
-  }, [choice]);
+    for (const [k, v] of Object.entries(dependentStyle(saved))) document.documentElement.style.setProperty(k, String(v));
+  }, [saved]);
 }

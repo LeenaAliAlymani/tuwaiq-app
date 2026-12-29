@@ -17,7 +17,8 @@ export type Action =
   | { type: 'when'; branches: [Expr, Action[]][] }
   | { type: 'change'; set: string; variant: string }
   | { type: 'theme' }
-  | { type: 'url'; href: string };
+  | { type: 'url'; href: string }
+  | { type: 'call'; fn: () => void | false };
 
 export const go = (to: string, transition: Transition = 'fade'): Action => ({ type: 'go', to, transition });
 export const open = (to: string, transition: Transition = 'sheet'): Action => ({ type: 'open', to, transition });
@@ -29,6 +30,8 @@ export const mode = (group: string, value: string): Action => ({ type: 'mode', g
 export const when = (...branches: [Expr, Action[]][]): Action => ({ type: 'when', branches });
 export const change = (setKey: string, variant: string): Action => ({ type: 'change', set: setKey, variant });
 export const url = (href: string): Action => ({ type: 'url', href });
+/** ينفّذ دالة، وإذا رجعت false تتوقف بقية الأفعال */
+export const call = (fn: () => void | false): Action => ({ type: 'call', fn });
 export const theme = (): Action => ({ type: 'theme' });
 
 const fn =

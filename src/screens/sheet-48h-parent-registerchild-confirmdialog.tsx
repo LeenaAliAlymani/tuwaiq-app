@@ -1,4 +1,5 @@
 /** Overlay / 48h-Parent-RegisterChild-ConfirmDialog — Figma 852:36702 */
+import { say } from '../app/people';
 import { Art, Screen, Tap } from '../ui';
 import { close, go } from '../lib/actions';
 import { Button } from '../design-system/components';
@@ -14,7 +15,9 @@ export default function ScreenSheet48hParentRegisterchildConfirmdialog() {
       >
         <div className="relative w-[40px] h-[5px] shrink-0 bg-border-default rounded-full" />
         <div className="relative w-full shrink-0 flex justify-between items-center overflow-hidden">
-          <p className="shrink-0 text-right whitespace-nowrap text-[20px] font-bold leading-[28px] text-text-primary">إرسال طلب نورة؟</p>
+          <p className="shrink-0 text-right whitespace-nowrap text-[20px] font-bold leading-[28px] text-text-primary">
+            {say('إرسال طلب نورة؟')}
+          </p>
           <Tap
             className="relative w-[44px] shrink-0 h-[44px] flex justify-center items-center bg-surface-canvas rounded-[14px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong overflow-hidden"
             on={[close()]}
@@ -37,7 +40,7 @@ export default function ScreenSheet48hParentRegisterchildConfirmdialog() {
               </div>
             </div>
             <p className="w-full shrink-0 text-right text-[16px] font-normal leading-[24px] text-text-secondary">
-              لن تتمكن من تعديل بيانات نورة بعد الإرسال. يمكنك سحب التسجيل من صفحة تسجيلاتها.
+              {say('لن تتمكن من تعديل بيانات نورة بعد الإرسال. يمكنك سحب التسجيل من صفحة تسجيلاتها.')}
             </p>
           </div>
           <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-end overflow-hidden">

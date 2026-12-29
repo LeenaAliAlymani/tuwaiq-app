@@ -1,9 +1,13 @@
 /** 63d-Shared-PersonalData-Abdullah — Figma 619:28218 */
+import { me, usePerson } from '../app/people';
+import { clearPersonal, savePersonal } from '../app/personal';
 import { Art, Screen, StatusBarSpace, Swap, Tap, Value } from '../ui';
-import { change, go } from '../lib/actions';
+import { call, change, go } from '../lib/actions';
 import { Button, Input, TopBar } from '../design-system/components';
 
 export default function Screen63dSharedPersonaldataAbdullah() {
+  const id = me();
+  const p = usePerson(id);
   return (
     <Screen name="63d-shared-personaldata-abdullah" layout="flex flex-col items-start" className="bg-surface-base">
       <Art name="pixel-stairs" className="absolute right-[-11px] bottom-0 text-art-sky opacity-[0.7]" />
@@ -19,12 +23,12 @@ export default function Screen63dSharedPersonaldataAbdullah() {
         <Input
           v="filled"
           className="relative w-full shrink-0"
-          t={['الاسم الكامل بالعربية', '63|الاسم الكامل بالعربية|عبدالله العمري', 'عبدالله العمري', 'الاسم الكامل بالعربية']}
+          t={['الاسم الكامل بالعربية', `63|${id}|الاسم الكامل بالعربية`, p.name, 'الاسم الكامل بالعربية']}
         />
         <Input
           v="filled"
           className="relative w-full shrink-0"
-          t={['الاسم الكامل بالإنجليزية', '63|الاسم الكامل بالإنجليزية|Abdullah Alomari', 'Abdullah Alomari', 'الاسم الكامل بالإنجليزية']}
+          t={['الاسم الكامل بالإنجليزية', `63|${id}|الاسم الكامل بالإنجليزية`, p.en, 'الاسم الكامل بالإنجليزية']}
         />
         <Input
           v="disabled"
@@ -38,7 +42,7 @@ export default function Screen63dSharedPersonaldataAbdullah() {
           ]}
         />
         <div className="relative w-full shrink-0 flex gap-[8px] justify-end items-start">
-          <Input v="filled" className="relative flex-1 min-w-0" t={['رقم الجوال', '63|رقم الجوال|551234567', '551234567', 'رقم الجوال']} />
+          <Input v="filled" className="relative flex-1 min-w-0" t={['رقم الجوال', `63|${id}|رقم الجوال`, p.phone, 'رقم الجوال']} />
           <div className="relative shrink-0 flex flex-col items-end pt-[28px]">
             <Swap
               id={'63d-shared-personaldata-abdullah/619:28328'}
@@ -61,7 +65,7 @@ export default function Screen63dSharedPersonaldataAbdullah() {
         <Input
           v="filled"
           className="relative w-full shrink-0"
-          t={['البريد الإلكتروني', '63|البريد الإلكتروني|abdullah@example.com', 'abdullah@example.com', 'البريد الإلكتروني']}
+          t={['البريد الإلكتروني', `63|${id}|البريد الإلكتروني`, p.email, 'البريد الإلكتروني']}
         />
         <Input
           v="filled"
@@ -72,17 +76,12 @@ export default function Screen63dSharedPersonaldataAbdullah() {
       </div>
       <div className="relative w-full shrink-0 bleed-bar flex flex-col gap-[8px] items-start pt-[12px] pb-[24px] pr-[20px] pl-[20px] bg-surface-sheet outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
         <div className="relative w-full shrink-0 flex gap-[12px] justify-start items-center">
-          <Button
-            v="primary-default-full"
-            className="relative flex-1 min-w-0 min-h-[48px]"
-            t={['حفظ']}
-            a={[[go('63e-parent-profile-datasaved', 'forward')]]}
-          />
+          <Button v="primary-default-full" className="relative flex-1 min-w-0 min-h-[48px]" t={['حفظ']} a={[savePersonal(id)]} />
           <Button
             v="secondary-default-full"
             className="relative flex-1 min-w-0 min-h-[48px]"
             t={['إلغاء']}
-            a={[[go('63-shared-profile-roleswitcher', 'forward')]]}
+            a={[[call(() => clearPersonal(id)), go('63-shared-profile-roleswitcher', 'back')]]}
           />
         </div>
       </div>

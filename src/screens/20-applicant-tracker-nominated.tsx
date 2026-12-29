@@ -1,9 +1,12 @@
 /** 20-Applicant-Tracker-Nominated — Figma 165:1718 */
+import { useRegistered } from '../app/activity';
+import { examOf, theKind } from '../data/catalog';
 import { Art, Screen, StatusBarSpace, Tap } from '../ui';
-import { go } from '../lib/actions';
+import { open, go } from '../lib/actions';
 import { Button, ListRow, TopBar, TrackerStep } from '../design-system/components';
 
 export default function Screen20ApplicantTrackerNominated() {
+  const a = useRegistered();
   return (
     <Screen name="20-applicant-tracker-nominated" size="wide" layout="flex flex-col items-start" className="bg-surface-base">
       <Art name="pixel-stairs" className="absolute right-[59px] bottom-[calc(36px+var(--sab))] text-art-sky opacity-[0.7]" />
@@ -20,11 +23,9 @@ export default function Screen20ApplicantTrackerNominated() {
           <div className="relative w-full shrink-0 flex gap-[12px] justify-start items-center">
             <Art name="chart-48" className="relative text-icon-default" />
             <div className="relative flex-1 min-w-0 flex flex-col items-start">
-              <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">
-                معسكر هندسة الذكاء الاصطناعي
-              </p>
+              <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">{a.title}</p>
               <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
-                يبدأ الأحد 14 مارس، الرياض
+                يبدأ {a.date}، {a.mode === 'حضوري' ? 'الرياض' : 'عن بعد'}
               </p>
             </div>
           </div>
@@ -49,7 +50,7 @@ export default function Screen20ApplicantTrackerNominated() {
             <div className="relative flex-1 min-w-0 flex flex-col gap-[4px] items-start pt-[4px] pb-[20px]">
               <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-secondary">منضم</p>
               <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
-                انضمامك الرسمي إلى المعسكر.
+                انضمامك الرسمي إلى {theKind[a.kind]}.
               </p>
             </div>
           </Tap>
@@ -61,7 +62,7 @@ export default function Screen20ApplicantTrackerNominated() {
           <p className="w-full shrink-0 relative text-right text-[14px] font-semibold leading-[20px] text-text-primary">خطوتك التالية</p>
           <p className="w-full shrink-0 relative text-right text-[20px] font-bold leading-[28px] text-text-primary">اختبار القبول</p>
           <p className="w-full shrink-0 relative text-right text-[14px] font-normal leading-[20px] text-text-primary">
-            الأحد 10 يناير، 7:00 م، عن بعد لمدة 60 دقيقة
+            {examOf(a).date}، 7:00 م، عن بعد لمدة 60 دقيقة
           </p>
           <Button
             v="inverse-default-full"
@@ -75,7 +76,13 @@ export default function Screen20ApplicantTrackerNominated() {
           className="relative w-full shrink-0"
           t={['إشعارات التسجيل', 'ننبهك عند أي تغيير في الحالة', '20-applicant-tracker-nominated/I165:1707;189:9792']}
         />
-        <div className="relative w-full h-[112px] shrink-0 overflow-hidden" />
+        <Button
+          v="danger-default-full"
+          className="relative w-full min-h-[48px] shrink-0"
+          t={['سحب التسجيل']}
+          a={[[open('sheet-20d-applicant-withdraw-confirm', 'sheet')]]}
+        />
+        <div className="relative w-full h-[24px] shrink-0" />
       </div>
     </Screen>
   );

@@ -1,4 +1,5 @@
 /** 63k2-Profile-CV-Abdullah — Figma 650:31476 */
+import { say } from '../app/people';
 import { Art, Screen, StatusBarSpace, Tap } from '../ui';
 import { go, when, url, ref, eq } from '../lib/actions';
 import { AvatarCharacter, StatusTag, TopBar } from '../design-system/components';
@@ -35,7 +36,7 @@ export default function Screen63k2ProfileCvAbdullah() {
             ]}
           />
           <div className="relative flex-1 min-w-0 flex flex-col items-start">
-            <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">عبدالله العمري</p>
+            <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">{say('عبدالله العمري')}</p>
             <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">مدرب تجربة المستخدم</p>
           </div>
         </div>

@@ -1,5 +1,7 @@
 /** 07-Login-Default — Figma 449:25827 */
-import { Art, Screen, DemoNote, Tap, TextField, img } from '../ui';
+import { BoxField } from '../ui/BoxField';
+import { SecretField } from '../ui/Password';
+import { Art, Screen, DemoNote, Tap, img } from '../ui';
 import { go, when, filled } from '../lib/actions';
 import { MButton, MCheckbox, MDivider, MIconButton } from '../design-system/components';
 
@@ -23,30 +25,17 @@ export default function Screen07LoginDefault() {
         سجّل دخولك وكمّل رحلتك من حيث وقفت.
       </p>
       <div className="absolute inset-x-0 top-[calc(286px+var(--dt))] bottom-0 flex flex-col gap-[16px] items-start pt-[26px] pb-[34px] pr-[22px] pl-[22px] bg-surface-elevated rounded-t-[32px] overflow-hidden">
-        <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
-          <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-primary">
-            رقم الهوية أو الإقامة أو البريد
-          </p>
-          <div className="relative w-full min-h-[56px] shrink-0 flex gap-[10px] justify-end items-center pr-[16px] pl-[16px] bg-surface-elevated rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden">
-            <Art name="users-20" className="relative text-icon-default" />
-            <TextField
-              id={'07|رقم الهوية أو الإقامة أو البريد'}
-              placeholder={'أدخل رقمك أو بريدك'}
-              label={'رقم الهوية أو الإقامة أو البريد'}
-              className="text-right text-[16px] font-normal leading-[24px]"
-            />
-          </div>
-        </div>
+        <BoxField
+          id="07|رقم الهوية أو الإقامة أو البريد"
+          label="رقم الهوية أو الإقامة أو البريد"
+          icon="users-20"
+          placeholder="أدخل رقمك أو بريدك"
+          sample="1098765432"
+        />
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
           <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-primary">كلمة المرور</p>
           <div className="relative w-full min-h-[56px] shrink-0 flex gap-[10px] justify-end items-center pr-[16px] pl-[16px] bg-surface-elevated rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden">
-            <Art name="eye" className="relative text-icon-default" />
-            <TextField
-              id={'07|كلمة المرور'}
-              placeholder={'أدخل كلمة المرور'}
-              label={'كلمة المرور'}
-              className="text-right text-[16px] font-normal leading-[24px]"
-            />
+            <SecretField label="كلمة المرور" tone="text-icon-default" value="" placeholder="أدخل كلمة المرور" />
           </div>
         </div>
         <div className="relative w-full shrink-0 flex justify-between items-center overflow-hidden">

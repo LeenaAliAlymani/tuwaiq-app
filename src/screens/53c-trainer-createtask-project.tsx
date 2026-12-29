@@ -1,9 +1,14 @@
 /** 53c-Trainer-CreateTask-Project — Figma 493:26954 */
+import { setVar, useVar } from '../lib/store';
+import { field } from '../ui/Form';
+import { UploadBox } from '../ui/Form';
+import { TextArea } from '../ui/Form';
 import { Art, Screen, StatusBarSpace, Toggle } from '../ui';
-import { go, open, ref, set, when, eq } from '../lib/actions';
+import { call, eq, go, open, ref, set, when } from '../lib/actions';
 import { Button, Input, ListRow, TopBar } from '../design-system/components';
 
 export default function Screen53cTrainerCreatetaskProject() {
+  const due = String(useVar('due/label'));
   return (
     <Screen name="53c-trainer-createtask-project" layout="flex flex-col items-start" className="bg-surface-base">
       <Art name="pixel-stairs" className="absolute right-[-11px] bottom-0 text-art-sky opacity-[0.7]" />
@@ -24,17 +29,20 @@ export default function Screen53cTrainerCreatetaskProject() {
         <Input v="filled" className="relative w-full shrink-0" t={['العنوان', '53|العنوان|النموذج الأولي', 'النموذج الأولي', 'العنوان']} />
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
           <p className="w-full shrink-0 text-right text-[14px] font-semibold leading-[20px] text-text-primary">الوصف</p>
-          <div className="relative w-full min-h-[76px] shrink-0 flex flex-col items-start pt-[12px] pb-[12px] pr-[12px] pl-[12px] bg-surface-sheet rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong">
-            <p className="w-full shrink-0 text-right text-[16px] font-normal leading-[24px] text-text-primary">
-              ابنِ نموذجًا تفاعليًا لرحلة واحدة، واختبره مع 3 مستخدمين.
-            </p>
-          </div>
+          <TextArea id="53c|وصف" label="الوصف" initial="ابنِ نموذجًا تفاعليًا لرحلة واحدة، واختبره مع 3 مستخدمين." count={false} />
         </div>
         <Input
           v="filled-5"
           className="relative w-full shrink-0"
-          t={['موعد التسليم', 'الأحد 27 ديسمبر، 11:59 م']}
-          a={[[set('task/type', 'مشروع'), set('task/title', 'النموذج الأولي'), open('sheet-53b-trainer-assignment-datetime', 'sheet')]]}
+          t={['موعد التسليم', due]}
+          a={[
+            [
+              set('task/type', 'مشروع'),
+              call(() => setVar('task/grade', field('53|الدرجة الكاملة|100', '100') || '100')),
+              call(() => setVar('task/title', field('53|العنوان|النموذج الأولي', 'النموذج الأولي').trim() || 'النموذج الأولي')),
+              open('sheet-53b-trainer-assignment-datetime', 'sheet'),
+            ],
+          ]}
         />
         <Input v="filled" className="relative w-full shrink-0" t={['الدرجة الكاملة', '53|الدرجة الكاملة|100', '100', 'الدرجة الكاملة']} />
         <div className="relative w-full shrink-0 flex flex-col items-end overflow-hidden">
@@ -80,13 +88,7 @@ export default function Screen53cTrainerCreatetaskProject() {
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
           <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">المرفقات</p>
-          <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-center pt-[12px] pb-[12px] pr-[20px] pl-[20px] bg-surface-sheet rounded-[16px] outline-[1px] outline-dashed -outline-offset-[1px] outline-border-strong">
-            <Art name="upload" className="relative text-icon-default" />
-            <p className="w-full shrink-0 text-center text-[16px] font-semibold leading-[24px] text-text-primary">أضف ملف تفاصيل المشروع</p>
-            <p className="w-full shrink-0 text-center text-[14px] font-normal leading-[20px] text-text-secondary">
-              صورة أو PDF، حتى 50 ميجابايت
-            </p>
-          </div>
+          <UploadBox id="53c|مرفق" icon="upload" title="أضف ملف تفاصيل المشروع" hint="صورة أو PDF، حتى 50 ميجابايت" maxMb={50} />
         </div>
         <ListRow
           v="toggle-off"
@@ -105,7 +107,8 @@ export default function Screen53cTrainerCreatetaskProject() {
               [
                 set('task/review-title', 'تأكيد المشروع'),
                 set('task/type', 'مشروع'),
-                set('task/title', 'النموذج الأولي'),
+                call(() => setVar('task/grade', field('53|الدرجة الكاملة|100', '100') || '100')),
+                call(() => setVar('task/title', field('53|العنوان|النموذج الأولي', 'النموذج الأولي').trim() || 'النموذج الأولي')),
                 go('53d-trainer-createtask-review', 'forward'),
               ],
             ]}

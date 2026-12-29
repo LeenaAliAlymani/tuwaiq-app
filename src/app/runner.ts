@@ -8,8 +8,10 @@ export type ChangeVariant = (set: string, variant: string) => void;
 /** ينفّذ الأفعال بالترتيب، وينتقل مرة واحدة فقط حتى لو تحقق أكثر من شرط */
 export function run(actions: Action[], change?: ChangeVariant): void {
   let moved = false;
+  let stopped = false;
   const exec = (list: Action[]) => {
     for (const [i, a] of list.entries()) {
+      if (stopped) return;
       switch (a.type) {
         case 'set':
           setVar(a.name, evaluate(a.value));
@@ -22,6 +24,9 @@ export function run(actions: Action[], change?: ChangeVariant): void {
           break;
         case 'theme':
           toggleTheme();
+          break;
+        case 'call':
+          if (a.fn() === false) stopped = true;
           break;
         case 'url':
           window.open(a.href, '_blank', 'noopener');

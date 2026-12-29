@@ -1,209 +1,24 @@
+import { PersonAvatar } from '../../ui/PersonAvatar';
 import { Swap, Tap, img, cx } from '../../ui';
 import { variants } from '../variants';
 
 export const AvatarCharacter = variants('AvatarCharacter', {
   // إضافة / شخصية مبسطة — الجنس=ذكر
-  default: ({ className, t }) => (
+  default: ({ className }) => (
     <div className={cx(className, 'bg-surface-motif rounded-full overflow-hidden')}>
-      <Swap
-        id={t[0]}
-        scale={[160, 160, 0.7559999999999999, 0.7559999999999999]}
-        set="avatar-hair-male"
-        init="الخيار=2"
-        bind={{ الخيار: 'avatar2/hair-m' }}
-        className="absolute left-[-12.48px] w-[120.96px] top-[-16.2px] h-[120.96px]"
-      >
-        <div className="absolute left-[-12.48px] w-[120.96px] top-[-16.2px] h-[120.96px]">
-          <div
-            className="absolute left-[0px] w-[120.96px] top-[0px] bottom-[0px]"
-            style={{ background: `url(${img('hair-m-2')}) center / contain no-repeat` }}
-          />
-        </div>
-      </Swap>
-      <Swap
-        id={t[1]}
-        scale={[160, 160, 0.7559999999999999, 0.7559999999999999]}
-        set="avatar-eyes-plain"
-        init="الخيار=5"
-        bind={{ الخيار: 'avatar2/eyes' }}
-        className="absolute left-[-12.48px] w-[120.96px] top-[-16.2px] h-[120.96px]"
-      >
-        <div className="absolute left-[-12.48px] w-[120.96px] top-[-16.2px] h-[120.96px]">
-          <div className="absolute left-[0px] w-[120.96px] top-[0px] bottom-[0px]">
-            <div className="absolute left-[66.01px] w-[7.95px] top-[73.92px] h-[4.41px] bg-[#ffffff] rounded-full" />
-            <div className="absolute left-[48.26px] w-[7.15px] top-[73.92px] h-[4.41px] bg-[#ffffff] rounded-full" />
-            <div
-              className="absolute left-[39.31px] w-[42.34px] top-[63.37px] h-[17.28px]"
-              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
-            />
-          </div>
-        </div>
-      </Swap>
-      <Swap
-        id={t[2]}
-        scale={[160, 160, 0.7559999999999999, 0.7559999999999999]}
-        set="avatar-mouth"
-        init="الخيار=1"
-        bind={{ الخيار: 'avatar2/mouth' }}
-        className="absolute left-[-12.48px] w-[120.96px] top-[-12.42px] h-[120.96px]"
-      >
-        <div className="absolute left-[-12.48px] w-[120.96px] top-[-12.42px] h-[120.96px]">
-          <div className="absolute left-[0px] w-[120.96px] top-[0px] bottom-[0px]">
-            <div
-              className="absolute left-[47.63px] w-[25.7px] top-[76.89px] h-[9.53px]"
-              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
-            />
-          </div>
-        </div>
-      </Swap>
-      <Swap
-        id={t[3]}
-        scale={[160, 160, 0.7559999999999999, 0.7559999999999999]}
-        set="avatar-accessory"
-        init="الخيار=0"
-        bind={{ الخيار: 'avatar2/accessory' }}
-        className="absolute left-[-12.48px] w-[120.96px] top-[-16.2px] h-[120.96px]"
-      >
-        <div className="absolute left-[-12.48px] w-[120.96px] top-[-16.2px] h-[120.96px]">
-          <div className="absolute left-[0px] w-[120.96px] top-[0px] bottom-[0px]" />
-        </div>
-      </Swap>
+      <PersonAvatar who="me" scale={0.756} x={-12.48} y={-16.2} mouth={3.78} />
     </div>
   ),
   // إضافة / شخصية مبسطة — الجنس=ذكر
-  'default-2': ({ className, t, a }) => (
+  'default-2': ({ className, a }) => (
     <Tap className={cx(className, 'bg-surface-motif rounded-full overflow-hidden')} on={a[0]} label="شخصيتي">
-      <Swap
-        id={t[0]}
-        scale={[160, 160, 0.7559999999999999, 0.7559999999999999]}
-        set="avatar-hair-male"
-        init="الخيار=2"
-        bind={{ الخيار: 'avatar2/hair-m' }}
-        className="absolute left-[-12.48px] w-[120.96px] top-[-16.2px] h-[120.96px]"
-      >
-        <div className="absolute left-[-12.48px] w-[120.96px] top-[-16.2px] h-[120.96px]">
-          <div
-            className="absolute left-[0px] w-[120.96px] top-[0px] bottom-[0px]"
-            style={{ background: `url(${img('hair-m-2')}) center / contain no-repeat` }}
-          />
-        </div>
-      </Swap>
-      <Swap
-        id={t[1]}
-        scale={[160, 160, 0.7559999999999999, 0.7559999999999999]}
-        set="avatar-eyes-plain"
-        init="الخيار=5"
-        bind={{ الخيار: 'avatar2/eyes' }}
-        className="absolute left-[-12.48px] w-[120.96px] top-[-16.2px] h-[120.96px]"
-      >
-        <div className="absolute left-[-12.48px] w-[120.96px] top-[-16.2px] h-[120.96px]">
-          <div className="absolute left-[0px] w-[120.96px] top-[0px] bottom-[0px]">
-            <div className="absolute left-[66.01px] w-[7.95px] top-[73.92px] h-[4.41px] bg-[#ffffff] rounded-full" />
-            <div className="absolute left-[48.26px] w-[7.15px] top-[73.92px] h-[4.41px] bg-[#ffffff] rounded-full" />
-            <div
-              className="absolute left-[39.31px] w-[42.34px] top-[63.37px] h-[17.28px]"
-              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
-            />
-          </div>
-        </div>
-      </Swap>
-      <Swap
-        id={t[2]}
-        scale={[160, 160, 0.7559999999999999, 0.7559999999999999]}
-        set="avatar-mouth"
-        init="الخيار=1"
-        bind={{ الخيار: 'avatar2/mouth' }}
-        className="absolute left-[-12.48px] w-[120.96px] top-[-12.42px] h-[120.96px]"
-      >
-        <div className="absolute left-[-12.48px] w-[120.96px] top-[-12.42px] h-[120.96px]">
-          <div className="absolute left-[0px] w-[120.96px] top-[0px] bottom-[0px]">
-            <div
-              className="absolute left-[47.63px] w-[25.7px] top-[76.89px] h-[9.53px]"
-              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
-            />
-          </div>
-        </div>
-      </Swap>
-      <Swap
-        id={t[3]}
-        scale={[160, 160, 0.7559999999999999, 0.7559999999999999]}
-        set="avatar-accessory"
-        init="الخيار=0"
-        bind={{ الخيار: 'avatar2/accessory' }}
-        className="absolute left-[-12.48px] w-[120.96px] top-[-16.2px] h-[120.96px]"
-      >
-        <div className="absolute left-[-12.48px] w-[120.96px] top-[-16.2px] h-[120.96px]">
-          <div className="absolute left-[0px] w-[120.96px] top-[0px] bottom-[0px]" />
-        </div>
-      </Swap>
+      <PersonAvatar who="me" scale={0.756} x={-12.48} y={-16.2} mouth={3.78} />
     </Tap>
   ),
   // إضافة / شخصية مبسطة — الجنس=أنثى
-  'default-3': ({ className, t, a }) => (
+  'default-3': ({ className, a }) => (
     <Tap className={cx(className, 'bg-surface-motif rounded-full overflow-hidden')} on={a[0]} label="شخصيتي">
-      <Swap
-        id={t[0]}
-        scale={[160, 160, 0.6, 0.6]}
-        set="avatar-hair-female"
-        init="الخيار=1"
-        bind={{ الخيار: 'avatar2/hair-f' }}
-        className="absolute left-[0px] w-[96px] top-[-4.2px] h-[96px]"
-      >
-        <div className="absolute left-[0px] w-[96px] top-[-4.2px] h-[96px]">
-          <div
-            className="absolute left-[0px] w-[96px] top-[0px] bottom-[0px]"
-            style={{ background: `url(${img('hair-f-1')}) center / contain no-repeat` }}
-          />
-        </div>
-      </Swap>
-      <Swap
-        id={t[1]}
-        scale={[160, 160, 0.6, 0.6]}
-        set="avatar-eyes"
-        init="الخيار=5"
-        bind={{ الخيار: 'avatar2/eyes' }}
-        className="absolute left-[0px] w-[96px] top-[-4.2px] h-[96px]"
-      >
-        <div className="absolute left-[0px] w-[96px] top-[-4.2px] h-[96px]">
-          <div className="absolute left-[0px] w-[96px] top-[0px] bottom-[0px]">
-            <div className="absolute left-[52.39px] w-[6.31px] top-[57.46px] h-[3.5px] bg-[#ffffff] rounded-full" />
-            <div className="absolute left-[38.3px] w-[5.68px] top-[57.46px] h-[3.5px] bg-[#ffffff] rounded-full" />
-            <div
-              className="absolute left-[31.2px] w-[33.6px] top-[49.1px] h-[13.71px]"
-              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
-            />
-          </div>
-        </div>
-      </Swap>
-      <Swap
-        id={t[2]}
-        scale={[160, 160, 0.6, 0.6]}
-        set="avatar-mouth"
-        init="الخيار=1"
-        bind={{ الخيار: 'avatar2/mouth' }}
-        className="absolute left-[0px] w-[96px] top-[-1.2px] h-[96px]"
-      >
-        <div className="absolute left-[0px] w-[96px] top-[-1.2px] h-[96px]">
-          <div className="absolute left-[0px] w-[96px] top-[0px] bottom-[0px]">
-            <div
-              className="absolute left-[37.8px] w-[20.4px] top-[61.02px] h-[7.56px]"
-              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
-            />
-          </div>
-        </div>
-      </Swap>
-      <Swap
-        id={t[3]}
-        scale={[160, 160, 0.6, 0.6]}
-        set="avatar-accessory"
-        init="الخيار=0"
-        bind={{ الخيار: 'avatar2/accessory' }}
-        className="absolute left-[0px] w-[96px] top-[-4.2px] h-[96px]"
-      >
-        <div className="absolute left-[0px] w-[96px] top-[-4.2px] h-[96px]">
-          <div className="absolute left-[0px] w-[96px] top-[0px] bottom-[0px]" />
-        </div>
-      </Swap>
+      <PersonAvatar who="me" scale={0.6} y={-4.2} mouth={3.0} />
     </Tap>
   ),
   // إضافة / شخصية مبسطة — الجنس=أنثى
@@ -479,71 +294,9 @@ export const AvatarCharacter = variants('AvatarCharacter', {
     </div>
   ),
   // إضافة / شخصية مبسطة — الجنس=أنثى
-  'default-8': ({ className, t }) => (
+  'default-8': ({ className }) => (
     <div className={cx(className, 'bg-surface-motif rounded-full overflow-hidden')}>
-      <Swap
-        id={t[0]}
-        scale={[160, 160, 0.6, 0.6]}
-        set="avatar-hair-female"
-        init="الخيار=1"
-        bind={{ الخيار: 'avatar2/hair-f' }}
-        className="absolute left-[0px] w-[96px] top-[-4.2px] h-[96px]"
-      >
-        <div className="absolute left-[0px] w-[96px] top-[-4.2px] h-[96px]">
-          <div
-            className="absolute left-[0px] w-[96px] top-[0px] bottom-[0px]"
-            style={{ background: `url(${img('hair-f-1')}) center / contain no-repeat` }}
-          />
-        </div>
-      </Swap>
-      <Swap
-        id={t[1]}
-        scale={[160, 160, 0.6, 0.6]}
-        set="avatar-eyes"
-        init="الخيار=5"
-        bind={{ الخيار: 'avatar2/eyes' }}
-        className="absolute left-[0px] w-[96px] top-[-4.2px] h-[96px]"
-      >
-        <div className="absolute left-[0px] w-[96px] top-[-4.2px] h-[96px]">
-          <div className="absolute left-[0px] w-[96px] top-[0px] bottom-[0px]">
-            <div className="absolute left-[52.39px] w-[6.31px] top-[57.46px] h-[3.5px] bg-[#ffffff] rounded-full" />
-            <div className="absolute left-[38.3px] w-[5.68px] top-[57.46px] h-[3.5px] bg-[#ffffff] rounded-full" />
-            <div
-              className="absolute left-[31.2px] w-[33.6px] top-[49.1px] h-[13.71px]"
-              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
-            />
-          </div>
-        </div>
-      </Swap>
-      <Swap
-        id={t[2]}
-        scale={[160, 160, 0.6, 0.6]}
-        set="avatar-mouth"
-        init="الخيار=1"
-        bind={{ الخيار: 'avatar2/mouth' }}
-        className="absolute left-[0px] w-[96px] top-[-1.2px] h-[96px]"
-      >
-        <div className="absolute left-[0px] w-[96px] top-[-1.2px] h-[96px]">
-          <div className="absolute left-[0px] w-[96px] top-[0px] bottom-[0px]">
-            <div
-              className="absolute left-[37.8px] w-[20.4px] top-[61.02px] h-[7.56px]"
-              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
-            />
-          </div>
-        </div>
-      </Swap>
-      <Swap
-        id={t[3]}
-        scale={[160, 160, 0.6, 0.6]}
-        set="avatar-accessory"
-        init="الخيار=0"
-        bind={{ الخيار: 'avatar2/accessory' }}
-        className="absolute left-[0px] w-[96px] top-[-4.2px] h-[96px]"
-      >
-        <div className="absolute left-[0px] w-[96px] top-[-4.2px] h-[96px]">
-          <div className="absolute left-[0px] w-[96px] top-[0px] bottom-[0px]" />
-        </div>
-      </Swap>
+      <PersonAvatar who="me" scale={0.6} y={-4.2} mouth={3.0} />
     </div>
   ),
 });

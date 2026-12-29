@@ -1,9 +1,21 @@
 /** 08-Register-Details — Figma 449:25917 */
-import { Art, Screen, Swap, Tap, TextField, Value } from '../ui';
-import { change, go } from '../lib/actions';
-import { MButton, MInput, MTopBar } from '../design-system/components';
+import { useState } from 'react';
+import { cx } from '../lib/cx';
+import { BoxField } from '../ui/BoxField';
+import { registerField, saveRegister, useRegisterErrors, type RegisterKey } from '../app/personal';
+import { Art, Screen, Swap, Tap, Value } from '../ui';
+import { call, change, go } from '../lib/actions';
+import { MButton, MTopBar } from '../design-system/components';
 
 export default function Screen08RegisterDetails() {
+  const [touched, setTouched] = useState<RegisterKey[]>([]);
+  const errors = useRegisterErrors();
+  const ready = !Object.values(errors).some(Boolean);
+  const f = (k: RegisterKey) => ({
+    id: registerField(k),
+    error: touched.includes(k) ? errors[k] : undefined,
+    onBlur: () => setTouched((t) => [...t, k]),
+  });
   return (
     <Screen name="08-register-details" minHeight={707} className="bg-surface-canvas">
       <MTopBar
@@ -13,7 +25,14 @@ export default function Screen08RegisterDetails() {
         a={[[go('07-login-default', 'back')]]}
       />
       <div className="absolute inset-x-0 bottom-0 bleed-bar flex flex-col gap-[10px] items-center pt-[12px] pb-[34px] pr-[22px] pl-[22px] bg-surface-canvas overflow-hidden">
-        <MButton v="primary" className="relative w-full min-h-[48px] shrink-0" t={['متابعة']} a={[[go('08a-register-verify', 'fade')]]} />
+        <MButton
+          v="primary"
+          className={cx('relative w-full min-h-[48px] shrink-0', !ready && 'is-off')}
+          t={['متابعة']}
+          a={[
+            ready ? [call(saveRegister), go('08a-register-verify', 'fade')] : [call(() => setTouched(['name', 'nid', 'phone', 'email']))],
+          ]}
+        />
         <Tap
           className="relative min-h-[44px] shrink-0 flex gap-[6px] justify-end items-center overflow-hidden"
           on={[go('07-login-default', 'fade')]}
@@ -36,37 +55,20 @@ export default function Screen08RegisterDetails() {
             <span className="font-plex text-[14px] font-normal leading-[20px] text-text-secondary">.</span>
           </p>
         </div>
-        <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
-          <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-primary">الاسم الكامل</p>
-          <div className="relative w-full min-h-[56px] shrink-0 flex gap-[10px] justify-end items-center pr-[16px] pl-[16px] bg-surface-elevated rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden">
-            <Art name="users-20" className="relative text-icon-default" />
-            <TextField
-              id={'08|الاسم الكامل|شهد العتيبي'}
-              value={'شهد العتيبي'}
-              label={'الاسم الكامل'}
-              className="text-right text-[16px] font-normal leading-[24px]"
-            />
-          </div>
-        </div>
-        <MInput
-          v="filled-2"
-          className="relative w-full shrink-0"
-          t={['رقم الهوية / الإقامة', '08|رقم الهوية / الإقامة|1098765432', '1098765432', 'رقم الهوية / الإقامة']}
+        <BoxField {...f('name')} label="الاسم الكامل" icon="users-20" placeholder="اكتب اسمك الكامل" sample="ديما الحربي" />
+        <BoxField
+          {...f('nid')}
+          label="رقم الهوية / الإقامة"
+          icon="id-card"
+          placeholder="أدخل رقم الهوية أو الإقامة"
+          sample="1098765432"
+          mode="numeric"
         />
-        <div className="relative w-full shrink-0 flex gap-[8px] justify-end items-start">
-          <div className="relative flex-1 min-w-0 flex flex-col gap-[8px] items-start">
-            <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-primary">رقم الجوال</p>
-            <div className="relative w-full min-h-[56px] shrink-0 flex gap-[10px] justify-end items-center pr-[16px] pl-[16px] bg-surface-elevated rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden">
-              <Art name="phone" className="relative text-icon-default" />
-              <TextField
-                id={'08|رقم الجوال|550123456'}
-                value={'550123456'}
-                label={'رقم الجوال'}
-                className="text-right font-plex text-[16px] font-normal leading-[24px]"
-              />
-            </div>
+        <div className="relative z-10 w-full shrink-0 flex gap-[8px] items-start">
+          <div className="flex-1 min-w-0">
+            <BoxField {...f('phone')} label="رقم الجوال" icon="phone" placeholder="5XXXXXXXX" sample="550123456" mode="numeric" />
           </div>
-          <div className="relative shrink-0 flex flex-col items-end pt-[28px]">
+          <div className="relative shrink-0 pt-[28px]">
             <Swap
               id={'08-register-details/598:29440'}
               set="country-code-large"
@@ -85,20 +87,14 @@ export default function Screen08RegisterDetails() {
             </Swap>
           </div>
         </div>
-        <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
-          <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-primary">
-            البريد الإلكتروني
-          </p>
-          <div className="relative w-full min-h-[56px] shrink-0 flex gap-[10px] justify-end items-center pr-[16px] pl-[16px] bg-surface-elevated rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden">
-            <Art name="mail" className="relative text-icon-default" />
-            <TextField
-              id={'08|البريد الإلكتروني|shahad@example.com'}
-              value={'shahad@example.com'}
-              label={'البريد الإلكتروني'}
-              className="text-right font-plex text-[16px] font-normal leading-[24px]"
-            />
-          </div>
-        </div>
+        <BoxField
+          {...f('email')}
+          label="البريد الإلكتروني"
+          icon="mail"
+          placeholder="name@example.com"
+          sample="dima@example.com"
+          mode="email"
+        />
       </div>
     </Screen>
   );

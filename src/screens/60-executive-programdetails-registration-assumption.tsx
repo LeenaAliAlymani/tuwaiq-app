@@ -111,7 +111,7 @@ export default function Screen60ExecutiveProgramdetailsRegistrationAssumption() 
           <div className="relative w-full shrink-0 flex flex-col items-start pt-[8px] pb-[8px] pr-[16px] pl-[16px] bg-surface-sheet rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
             <div className="relative w-full shrink-0 min-h-[40px] flex gap-[12px] justify-start items-center">
               <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-normal leading-[20px] text-text-secondary">الاسم</p>
-              <p className="flex-1 min-w-0 text-left text-[14px] font-semibold leading-[20px] text-text-primary">نواف السالم</p>
+              <p className="flex-1 min-w-0 text-left text-[14px] font-semibold leading-[20px] text-text-primary">سلطان السالم</p>
             </div>
             <div className="relative w-full h-[1px] shrink-0 bg-border-default" />
             <div className="relative w-full shrink-0 min-h-[40px] flex gap-[12px] justify-start items-center">
@@ -136,7 +136,7 @@ export default function Screen60ExecutiveProgramdetailsRegistrationAssumption() 
           v="primary-default-full"
           className="relative w-full min-h-[48px] shrink-0"
           t={['ابدأ التسجيل']}
-          a={[[set('nav/form-from', 'exec'), go('18-applicant-review-default', 'forward')]]}
+          a={[[set('nav/form-from', 'exec'), set('activity/current', 'exec-ai'), go('18-applicant-review-default', 'forward')]]}
         />
       </div>
     </Screen>

@@ -17,6 +17,7 @@ export default function Screen61SharedNotificationsDefault() {
           [
             when([eq(ref('nav/notifications-from'), 'applicant'), [go('20b-applicant-home-status', 'back')]], [true, []]),
             when([eq(ref('nav/notifications-from'), 'trainee'), [go('23-trainee-home-default', 'back')]], [true, []]),
+            when([eq(ref('nav/notifications-from'), 'new'), [go('23n-newuser-home-firstday', 'back')]], [true, []]),
             when([eq(ref('nav/notifications-from'), 'trainee-camp'), [go('28-trainee-bootcamp-overview', 'back')]], [true, []]),
             when([eq(ref('nav/notifications-from'), 'trainee-empty'), [go('23-trainee-home-empty', 'back')]], [true, []]),
             when([eq(ref('nav/notifications-from'), 'graduate'), [go('39-graduate-home-default', 'back')]], [true, []]),
@@ -30,7 +31,7 @@ export default function Screen61SharedNotificationsDefault() {
         ]}
       />
       <div className="relative w-full flex-1 min-h-0 flex flex-col gap-[16px] items-start pt-[4px] pb-[24px] pr-[20px] pl-[20px] overflow-y-auto overscroll-contain scrollbar-none">
-        <div className="relative w-[373px] wide-row shrink-0 flex gap-[8px] items-center overflow-x-auto overflow-y-hidden scrollbar-none snap-x">
+        <div className="bleed-rail flex gap-[8px] items-center">
           <Swap
             id={'61-shared-notifications-default/171:3773'}
             set="filter-chip"

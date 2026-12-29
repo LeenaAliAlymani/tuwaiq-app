@@ -1,4 +1,5 @@
 /** 47b-Parent-WeeklySummary-LinkCopied — Figma 611:27993 */
+import { say } from '../app/people';
 import { Art, After, MountainProgress, Screen, StatusBarSpace } from '../ui';
 import { go, open, set, when, ref, eq } from '../lib/actions';
 import { Avatar, ConfirmationToast, TopBar } from '../design-system/components';
@@ -19,7 +20,7 @@ export default function Screen47bParentWeeklysummaryLinkcopied() {
       <TopBar
         v="icon"
         className="relative w-full min-h-[56px] shrink-0"
-        t={['ملخص فهد الأسبوعي']}
+        t={[say('ملخص فهد الأسبوعي')]}
         a={[
           [
             when([eq(ref('nav/weekly-from'), 'fahad'), [go('46-parent-childprofile-progress', 'back')]], [true, []]),
@@ -73,7 +74,7 @@ export default function Screen47bParentWeeklysummaryLinkcopied() {
               </div>
             </div>
             <p className="w-full shrink-0 text-right text-[16px] font-normal leading-[24px] text-text-primary">
-              فهد متفاعل ويطرح أفكارًا جيدة. يحتاج وقتًا إضافيًا لإكمال رسم الشخصية.
+              {say('فهد متفاعل ويطرح أفكارًا جيدة. يحتاج وقتًا إضافيًا لإكمال رسم الشخصية.')}
             </p>
           </div>
         </div>
@@ -89,7 +90,7 @@ export default function Screen47bParentWeeklysummaryLinkcopied() {
             <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-start">
               <Art name="flag" className="relative text-icon-default" />
               <p className="flex-1 min-w-0 text-right text-[14px] font-normal leading-[20px] text-text-primary">
-                مراجعة قواعد اللعبة مع فهد
+                {say('مراجعة قواعد اللعبة مع فهد')}
               </p>
             </div>
           </div>

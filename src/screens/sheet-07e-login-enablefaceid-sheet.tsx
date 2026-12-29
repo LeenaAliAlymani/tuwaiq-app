@@ -51,7 +51,7 @@ export default function ScreenSheet07eLoginEnablefaceidSheet() {
             a={[
               [
                 when(
-                  [eq(ref('nav/faceid-from'), 'register'), [go('09c-visitor-home-personalized', 'fade')]],
+                  [eq(ref('nav/faceid-from'), 'register'), [go('23n-newuser-home-firstday', 'fade')]],
                   [true, [go('23-trainee-home-default', 'none')]],
                 ),
               ],

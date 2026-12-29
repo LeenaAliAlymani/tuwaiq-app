@@ -1,7 +1,9 @@
 /** 45b-Parent-AddChild-Relation — Figma 271:6877 */
+import { saveChild } from '../app/personal';
+import { RadioPick } from '../ui/Form';
 import { Art, Screen, Show, StatusBarSpace, Swap, Tap, Value } from '../ui';
-import { change, go, open, ref, set, when, eq } from '../lib/actions';
-import { Button, Input, Selector, TopBar } from '../design-system/components';
+import { change, go, ref, set, when, eq } from '../lib/actions';
+import { Button, Input, TopBar } from '../design-system/components';
 
 export default function Screen45bParentAddchildRelation() {
   return (
@@ -76,7 +78,7 @@ export default function Screen45bParentAddchildRelation() {
           </div>
         </div>
         <Show when="form/relation-other">
-          <Input v="filled-4" className="relative w-full shrink-0" />
+          <Input v="filled" className="relative w-full shrink-0" t={['صلة القرابة الأخرى', '45|صلة أخرى', '', 'صلة القرابة الأخرى']} />
         </Show>
         <div className="relative w-full shrink-0 flex gap-[8px] justify-end items-start">
           <Input v="filled" className="relative flex-1 min-w-0" t={['رقم الجوال', '45|رقم الجوال|551234567', '551234567', 'رقم الجوال']} />
@@ -102,26 +104,12 @@ export default function Screen45bParentAddchildRelation() {
         <div className="relative w-full shrink-0 flex gap-[12px] justify-start items-start overflow-hidden">
           <div className="relative flex-1 min-w-0 flex flex-col gap-[8px] items-start overflow-hidden">
             <p className="w-full shrink-0 text-right text-[14px] font-semibold leading-[20px] text-text-primary">الجنس</p>
-            <div className="relative w-full shrink-0 flex gap-[16px] justify-start items-center overflow-hidden">
-              <div className="relative shrink-0 min-h-[44px] flex gap-[8px] justify-start items-center overflow-hidden">
-                <Selector v="radio-on" className="relative w-[24px] shrink-0 h-[24px]" />
-                <p className="shrink-0 text-right whitespace-nowrap text-[16px] font-normal leading-[24px] text-text-primary">ذكر</p>
-              </div>
-              <div className="relative shrink-0 min-h-[44px] flex gap-[8px] justify-start items-center overflow-hidden">
-                <Selector v="radio-off" className="relative w-[24px] shrink-0 h-[24px]" />
-                <p className="shrink-0 text-right whitespace-nowrap text-[16px] font-normal leading-[24px] text-text-primary">أنثى</p>
-              </div>
-            </div>
+            <RadioPick id="45|الجنس" options={['ذكر', 'أنثى']} initial="ذكر" />
           </div>
         </div>
         <Tap
           className="relative w-full min-h-[44px] shrink-0 flex gap-[12px] justify-start items-center overflow-hidden"
-          on={[
-            when(
-              [eq(ref('form/health-issues'), 'On'), [set('form/health-issues', 'Off'), set('form/submit-state', 'Disabled')]],
-              [true, [set('form/health-issues', 'On'), set('form/submit-state', 'Default')]],
-            ),
-          ]}
+          on={[when([eq(ref('form/health-issues'), 'On'), [set('form/health-issues', 'Off')]], [true, [set('form/health-issues', 'On')]])]}
         >
           <Swap
             id={'45b-parent-addchild-relation/271:6910'}
@@ -140,20 +128,7 @@ export default function Screen45bParentAddchildRelation() {
       </div>
       <div className="relative w-full shrink-0 bleed-bar flex flex-col gap-[8px] items-start pt-[12px] pb-[24px] pr-[20px] pl-[20px] bg-surface-sheet outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
         <div className="relative w-full shrink-0 flex gap-[12px] justify-start items-center overflow-hidden">
-          <Button
-            v="primary-default-full"
-            className="relative flex-1 min-w-0 min-h-[48px]"
-            t={['حفظ']}
-            a={[
-              [
-                set('toast/title', 'أُضيف التابع'),
-                set('toast/body', 'حفظنا بيانات فهد، وتقدر تسجّله في برنامج الحين.'),
-                set('dependent/fahad-linked', true),
-                go('46a-parent-childprofile-new', 'forward'),
-                open('00c-shared-toastoverlay', 'fade'),
-              ],
-            ]}
-          />
+          <Button v="primary-default-full" className="relative flex-1 min-w-0 min-h-[48px]" t={['حفظ']} a={[saveChild]} />
           <Button
             v="secondary-default-full"
             className="relative flex-1 min-w-0 min-h-[48px]"

@@ -1,7 +1,8 @@
 /** 65d-Streak-Celebration — Figma 881:37321 */
+import { StreakWeek } from '../ui/Streak';
 import { After, Art, Screen, StatusBarSpace, StreakText, Swap } from '../ui';
 import { change, go, ref, when, eq } from '../lib/actions';
-import { Button, StreakDay } from '../design-system/components';
+import { Button } from '../design-system/components';
 
 export default function Screen65dStreakCelebration() {
   return (
@@ -36,15 +37,7 @@ export default function Screen65dStreakCelebration() {
         <p className="w-full shrink-0 text-center whitespace-pre-line text-[16px] font-medium leading-[26px] text-text-on-brand-muted">
           <StreakText part="celebrate" />
         </p>
-        <div className="relative w-full shrink-0 flex justify-between items-start pt-[16px] pb-[16px] pr-[16px] pl-[16px] bg-surface-motif-on-brand rounded-[16px] overflow-hidden">
-          <StreakDay v="done" className="relative w-[38px] shrink-0" t={['ن']} />
-          <StreakDay v="done" className="relative w-[38px] shrink-0" t={['ث']} />
-          <StreakDay v="done" className="relative w-[38px] shrink-0" t={['ر']} />
-          <StreakDay v="done" className="relative w-[38px] shrink-0" t={['خ']} />
-          <StreakDay v="done" className="relative w-[38px] shrink-0" t={['ج']} />
-          <StreakDay v="done" className="relative w-[38px] shrink-0" t={['س']} />
-          <StreakDay v="done" className="relative w-[38px] shrink-0" t={['اليوم']} />
-        </div>
+        <StreakWeek />
       </div>
       <div className="relative w-full shrink-0 flex flex-col items-end pt-[12px] pb-[32px] pr-[20px] pl-[20px] overflow-hidden">
         <Button
@@ -54,6 +47,7 @@ export default function Screen65dStreakCelebration() {
           a={[
             [
               when([eq(ref('nav/streak-from'), 'trainee'), [go('23-trainee-home-default', 'back')]], [true, []]),
+              when([eq(ref('nav/streak-from'), 'new'), [go('23n-newuser-home-firstday', 'back')]], [true, []]),
               when([eq(ref('nav/streak-from'), 'timer'), [go('23b-trainee-home-sessiontimer', 'back')]], [true, []]),
               when([eq(ref('nav/streak-from'), 'visitor'), [go('44-shared-home-default', 'back')]], [true, []]),
             ],

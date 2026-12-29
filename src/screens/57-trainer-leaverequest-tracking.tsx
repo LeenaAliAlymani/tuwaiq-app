@@ -1,9 +1,12 @@
 /** 57-Trainer-LeaveRequest-Tracking — Figma 169:4021 */
+import { useVar } from '../lib/store';
+import { PendingLeave } from '../ui/LeaveRequest';
 import { Art, Screen, StatusBarSpace, Tap } from '../ui';
 import { go, when, ref, eq } from '../lib/actions';
 import { Button, SectionHeader, StatusTag, TrackerStep } from '../design-system/components';
 
 export default function Screen57TrainerLeaverequestTracking() {
+  const sent = useVar('leave/sent') === true;
   return (
     <Screen name="57-trainer-leaverequest-tracking" size="wide" layout="flex flex-col items-start" className="bg-surface-base">
       <Art name="pixel-wave" className="absolute left-[-60px] bottom-[calc(104px+var(--sab))] text-art-sky opacity-[0.7]" />
@@ -34,6 +37,7 @@ export default function Screen57TrainerLeaverequestTracking() {
         </div>
       </div>
       <div className="relative w-full flex-1 min-h-0 flex flex-col gap-[20px] items-start pt-[4px] pr-[20px] pl-[20px] overflow-y-auto overscroll-contain scrollbar-none">
+        {sent && <PendingLeave />}
         <div className="relative w-full shrink-0 flex flex-col gap-[12px] items-start pt-[16px] pb-[16px] pr-[16px] pl-[16px] bg-surface-sheet rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
           <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-center">
             <p className="flex-1 min-w-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">إجازة اعتيادية</p>

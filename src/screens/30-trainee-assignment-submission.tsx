@@ -1,6 +1,10 @@
 /** 30-Trainee-Assignment-Submission — Figma 166:2665 */
+import { required } from '../app/personal';
+import { UploadBox } from '../ui/Form';
+import { TextArea } from '../ui/Form';
+import { say } from '../app/people';
 import { Art, Screen, StatusBarSpace, Tap, TextField } from '../ui';
-import { go, open, ref, when, eq } from '../lib/actions';
+import { open, go, ref, when, eq } from '../lib/actions';
 import { Button, Input, StatusTag, TopBar } from '../design-system/components';
 
 export default function Screen30TraineeAssignmentSubmission() {
@@ -16,6 +20,7 @@ export default function Screen30TraineeAssignmentSubmission() {
         a={[
           [
             when([eq(ref('nav/assignment-from'), 'trainee'), [go('23-trainee-home-default', 'back')]], [true, []]),
+            when([eq(ref('nav/assignment-from'), 'new'), [go('23n-newuser-home-firstday', 'back')]], [true, []]),
             when([eq(ref('nav/assignment-from'), 'camp'), [go('28-trainee-bootcamp-overview', 'back')]], [true, []]),
             when([eq(ref('nav/assignment-from'), 'dependent'), [go('49-dependent-home-under18-assumption', 'back')]], [true, []]),
             when([eq(ref('nav/assignment-from'), 'noura'), [go('69a-themes-dependenthome-noura', 'back')]], [true, []]),
@@ -64,11 +69,7 @@ export default function Screen30TraineeAssignmentSubmission() {
           />
           <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
             <p className="w-full shrink-0 text-right text-[14px] font-semibold leading-[20px] text-text-primary">وصف المشروع *</p>
-            <div className="relative w-full min-h-[76px] shrink-0 flex flex-col items-start pt-[12px] pb-[12px] pr-[12px] pl-[12px] bg-surface-sheet rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong">
-              <p className="w-full shrink-0 text-right text-[16px] font-normal leading-[24px] text-text-primary">
-                نموذج يساعد المراجع يحجز موعده ويعدّله من شاشة واحدة.
-              </p>
-            </div>
+            <TextArea id="30|وصف" label="وصف المشروع" initial="نموذج يساعد المراجع يحجز موعده ويعدّله من شاشة واحدة." count={false} />
           </div>
           <Input
             v="filled"
@@ -92,7 +93,7 @@ export default function Screen30TraineeAssignmentSubmission() {
               </div>
               <div className="relative flex-1 min-w-0 flex flex-col items-start">
                 <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">
-                  النموذج الأولي - شهد.pdf
+                  {say('النموذج الأولي - شهد.pdf')}
                 </p>
                 <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
                   4.2 ميجابايت، تم الرفع
@@ -100,16 +101,7 @@ export default function Screen30TraineeAssignmentSubmission() {
               </div>
             </div>
           </div>
-          <Tap
-            className="relative w-full shrink-0 flex flex-col gap-[8px] items-center pt-[24px] pb-[24px] pr-[24px] pl-[24px] bg-surface-sheet rounded-[16px] outline-[1px] outline-dashed -outline-offset-[1px] outline-border-strong"
-            on={[open('30c-trainee-assignment-attachmenu-overlay', 'fade')]}
-          >
-            <Art name="camera" className="relative text-icon-default" />
-            <p className="w-full shrink-0 text-center text-[16px] font-semibold leading-[24px] text-text-primary">أضف ملفًا آخر</p>
-            <p className="w-full shrink-0 text-center text-[14px] font-normal leading-[20px] text-text-secondary">
-              رابط أو PDF، حتى 50 ميجابايت
-            </p>
-          </Tap>
+          <UploadBox id="30|مرفق" icon="camera" title="أضف ملفًا آخر" hint="رابط أو PDF، حتى 50 ميجابايت" maxMb={50} />
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
           <p className="w-full shrink-0 text-right text-[14px] font-semibold leading-[20px] text-text-primary">ملاحظة للمدرب (اختياري)</p>
@@ -129,7 +121,20 @@ export default function Screen30TraineeAssignmentSubmission() {
           v="primary-default-full"
           className="relative w-full min-h-[48px] shrink-0"
           t={['تسليم المشروع']}
-          a={[[go('30d-trainee-assignment-submitted', 'forward')]]}
+          a={[
+            [
+              required(
+                [
+                  ['30|اسم المشروع *|تطبيق مواعيد العيادة', 'تطبيق مواعيد العيادة', 'اكتب اسم المشروع'],
+                  ['30|وصف', 'نموذج يساعد المراجع يحجز موعده ويعدّله من شاشة واحدة.', 'اكتب وصف المشروع'],
+                  ['30|رابط GitHub *|github.com/shahad/clinic-app', 'github.com/shahad/clinic-app', 'أضف رابط GitHub'],
+                  ['30|رابط المشروع *|clinic-app.example.com', 'clinic-app.example.com', 'أضف رابط المشروع'],
+                ],
+                'هذا الحقل مطلوب للتسليم.',
+              ),
+              open('sheet-30e-trainee-assignment-confirm', 'sheet'),
+            ],
+          ]}
         />
         <p className="w-full shrink-0 text-center text-[14px] font-normal leading-[20px] text-text-secondary">
           يمكنك التعديل حتى موعد التسليم.

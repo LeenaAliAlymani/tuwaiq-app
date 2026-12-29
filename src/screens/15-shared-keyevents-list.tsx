@@ -33,6 +33,7 @@ export default function Screen15SharedKeyeventsList() {
             when([eq(ref('nav/events-from'), 'guest-personalized'), [go('09c-visitor-home-personalized', 'back')]], [true, []]),
             when([eq(ref('nav/events-from'), 'applicant'), [go('20b-applicant-home-status', 'back')]], [true, []]),
             when([eq(ref('nav/events-from'), 'trainee'), [go('23-trainee-home-default', 'back')]], [true, []]),
+            when([eq(ref('nav/events-from'), 'new'), [go('23n-newuser-home-firstday', 'back')]], [true, []]),
             when([eq(ref('nav/events-from'), 'trainee-camp'), [go('28-trainee-bootcamp-overview', 'back')]], [true, []]),
             when([eq(ref('nav/events-from'), 'graduate'), [go('39-graduate-home-default', 'back')]], [true, []]),
             when([eq(ref('nav/events-from'), 'parent'), [go('44-shared-home-default', 'back')]], [true, []]),
@@ -69,7 +70,11 @@ export default function Screen15SharedKeyeventsList() {
               {shows('event') && (
                 <Tap
                   className="relative w-full shrink-0 flex gap-[12px] justify-end items-center pt-[6px] pb-[6px] pr-[16px] pl-[16px] bg-surface-card rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
-                  on={[set('nav/details-from', 'events'), go('13-visitor-activitydetails-open', 'forward')]}
+                  on={[
+                    set('nav/details-from', 'events'),
+                    set('activity/current', 'value'),
+                    go('13-visitor-activitydetails-open', 'forward'),
+                  ]}
                 >
                   <div className="relative w-[56px] shrink-0 min-h-[44px] flex flex-col justify-center items-center bg-surface-brand-soft rounded-[10px] overflow-hidden">
                     <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-action">27</p>
@@ -88,7 +93,11 @@ export default function Screen15SharedKeyeventsList() {
               {shows('meet') && (
                 <Tap
                   className="relative w-full shrink-0 flex gap-[12px] justify-end items-center pt-[6px] pb-[6px] pr-[16px] pl-[16px] bg-surface-card rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
-                  on={[set('nav/details-from', 'events'), go('13-visitor-activitydetails-open', 'forward')]}
+                  on={[
+                    set('nav/details-from', 'events'),
+                    set('activity/current', 'agents'),
+                    go('13-visitor-activitydetails-open', 'forward'),
+                  ]}
                 >
                   <div className="relative w-[56px] shrink-0 min-h-[44px] flex flex-col justify-center items-center bg-surface-brand-soft rounded-[10px] overflow-hidden">
                     <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-action">6</p>
@@ -107,7 +116,7 @@ export default function Screen15SharedKeyeventsList() {
               {shows('expo') && (
                 <Tap
                   className="relative w-full shrink-0 flex gap-[12px] justify-end items-center pt-[6px] pb-[6px] pr-[16px] pl-[16px] bg-surface-card rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
-                  on={[set('nav/details-from', 'events'), go('15b-shared-exhibition-details', 'forward')]}
+                  on={[set('nav/details-from', 'events'), set('expo/current', 'saif'), go('15b-shared-exhibition-details', 'forward')]}
                 >
                   <div className="relative w-[56px] shrink-0 min-h-[44px] flex flex-col justify-center items-center bg-surface-brand-soft rounded-[10px] overflow-hidden">
                     <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-action">24</p>

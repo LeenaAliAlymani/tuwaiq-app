@@ -1,9 +1,12 @@
 /** 21-Applicant-Status-Accepted — Figma 165:1930 */
+import { useRegistered } from '../app/activity';
+import { examOf } from '../data/catalog';
 import { Art, After, Screen, Swap, Tap } from '../ui';
 import { change, go, open, set } from '../lib/actions';
 import { Button, ListRow } from '../design-system/components';
 
 export default function Screen21ApplicantStatusAccepted() {
+  const a = useRegistered();
   return (
     <Screen name="21-applicant-status-accepted" layout="flex flex-col items-start" className="bg-surface-base">
       <div className="relative w-full h-[416px] shrink-0 bleed-bar bg-art-ridge-mid overflow-hidden">
@@ -92,9 +95,11 @@ export default function Screen21ApplicantStatusAccepted() {
       </div>
       <div className="relative w-full flex-1 min-h-0 flex flex-col gap-[20px] items-start pt-[24px] pr-[20px] pl-[20px] overflow-y-auto overscroll-contain scrollbar-none">
         <div className="relative w-full shrink-0 flex flex-col gap-[4px] items-start">
-          <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">أكّد انضمامك قبل 12 يناير</p>
+          <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">
+            أكّد انضمامك قبل {examOf(a).confirm}
+          </p>
           <p className="w-full shrink-0 text-right text-[16px] font-normal leading-[24px] text-text-secondary">
-            معسكر هندسة الذكاء الاصطناعي يبدأ الأحد 14 مارس.
+            {a.title}، يبدأ {a.date}.
           </p>
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[4px] items-start pt-[8px] pb-[8px] pr-[16px] pl-[16px] bg-surface-sheet rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">

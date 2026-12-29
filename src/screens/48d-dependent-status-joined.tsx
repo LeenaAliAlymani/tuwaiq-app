@@ -1,4 +1,5 @@
 /** 48d-Dependent-Status-Joined — Figma 306:7751 */
+import { say } from '../app/people';
 import { Art, After, Screen, Swap, Tap } from '../ui';
 import { change, go, open, set } from '../lib/actions';
 import { Button, ListRow } from '../design-system/components';
@@ -98,7 +99,7 @@ export default function Screen48dDependentStatusJoined() {
           </p>
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[4px] items-start pt-[8px] pb-[8px] pr-[16px] pl-[16px] bg-surface-sheet rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
-          <ListRow v="none" className="relative w-full shrink-0" t={['موافقة ولي الأمر', 'وافق عليها عبدالله']} />
+          <ListRow v="none" className="relative w-full shrink-0" t={['موافقة ولي الأمر', say('وافق عليها عبدالله')]} />
           <div className="relative w-full h-[1px] shrink-0 bg-border-default" />
           <ListRow
             v="chevron-3"

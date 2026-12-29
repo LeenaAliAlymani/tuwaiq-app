@@ -16,6 +16,7 @@ export default function Screen62SharedNotificationsEmpty() {
           [
             when([eq(ref('nav/notifications-from'), 'applicant'), [go('20b-applicant-home-status', 'back')]], [true, []]),
             when([eq(ref('nav/notifications-from'), 'trainee'), [go('23-trainee-home-default', 'back')]], [true, []]),
+            when([eq(ref('nav/notifications-from'), 'new'), [go('23n-newuser-home-firstday', 'back')]], [true, []]),
             when([eq(ref('nav/notifications-from'), 'trainee-camp'), [go('28-trainee-bootcamp-overview', 'back')]], [true, []]),
             when([eq(ref('nav/notifications-from'), 'trainee-empty'), [go('23-trainee-home-empty', 'back')]], [true, []]),
             when([eq(ref('nav/notifications-from'), 'graduate'), [go('39-graduate-home-default', 'back')]], [true, []]),

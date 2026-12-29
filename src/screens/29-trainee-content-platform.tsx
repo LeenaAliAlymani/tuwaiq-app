@@ -16,6 +16,7 @@ export default function Screen29TraineeContentPlatform() {
         a={[
           [
             when([eq(ref('nav/content-from'), 'trainee'), [go('23-trainee-home-default', 'back')]], [true, []]),
+            when([eq(ref('nav/content-from'), 'new'), [go('23n-newuser-home-firstday', 'back')]], [true, []]),
             when([eq(ref('nav/content-from'), 'camp'), [go('28-trainee-bootcamp-overview', 'back')]], [true, []]),
             when([eq(ref('nav/content-from'), 'noura'), [go('69a-themes-dependenthome-noura', 'back')]], [true, []]),
             when([eq(ref('nav/content-from'), 'fahad'), [go('69b-themes-dependenthome-fahad', 'back')]], [true, []]),

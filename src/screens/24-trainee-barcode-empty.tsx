@@ -18,7 +18,12 @@ export default function Screen24TraineeBarcodeEmpty() {
             </p>
           </div>
         </div>
-        <Button v="primary-default-full-2" className="relative w-[310px] min-h-[48px] shrink-0" t={['متابعة الطلب']} />
+        <Button
+          v="primary-default-full"
+          className="relative w-[310px] min-h-[48px] shrink-0"
+          t={['متابعة الطلب']}
+          a={[[go('20-applicant-tracker-nominated', 'forward')]]}
+        />
         <div className="relative w-full h-[112px] shrink-0 overflow-hidden" />
       </div>
     </Screen>

@@ -1,4 +1,5 @@
 /** 07c-Login-Error — Figma 449:25893 */
+import { SecretField } from '../ui/Password';
 import { Art, Screen, Tap, TextField, img } from '../ui';
 import { go } from '../lib/actions';
 import { MButton, MCheckbox, MDivider, MIconButton } from '../design-system/components';
@@ -29,7 +30,7 @@ export default function Screen07cLoginError() {
             <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-error">
               لم نتمكن من تسجيل دخولك
             </p>
-            <p className="wide-row shrink-0 text-right whitespace-nowrap text-[12px] font-medium leading-[16px] text-text-secondary">
+            <p className="w-full shrink-0 text-right text-[12px] font-medium leading-[16px] text-text-secondary">
               البيانات غير صحيحة. حاول مجددًا أو استعد كلمة المرور.
             </p>
           </div>
@@ -51,13 +52,7 @@ export default function Screen07cLoginError() {
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
           <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-error">كلمة المرور</p>
           <div className="relative w-full min-h-[56px] shrink-0 flex gap-[10px] justify-end items-center pr-[16px] pl-[16px] bg-surface-elevated rounded-[16px] outline-[1.5px] outline-solid -outline-offset-[1.5px] outline-status-alert overflow-hidden">
-            <Art name="eye" className="relative text-status-alert" />
-            <TextField
-              id={'07|كلمة المرور'}
-              value={'••••••••••'}
-              label={'كلمة المرور'}
-              className="text-right text-[16px] font-normal leading-[24px]"
-            />
+            <SecretField label="كلمة المرور" tone="text-status-alert" value="Tuwaiq2026" />
           </div>
         </div>
         <div className="relative w-full shrink-0 flex justify-between items-center overflow-hidden">

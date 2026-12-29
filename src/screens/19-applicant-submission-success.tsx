@@ -1,9 +1,11 @@
 /** 19-Applicant-Submission-Success — Figma 165:1642 */
+import { useRegistered } from '../app/activity';
 import { Art, After, Screen, StatusBarSpace, Swap } from '../ui';
 import { change, go, set } from '../lib/actions';
 import { Button } from '../design-system/components';
 
 export default function Screen19ApplicantSubmissionSuccess() {
+  const a = useRegistered();
   return (
     <Screen name="19-applicant-submission-success" minHeight={721} layout="flex flex-col items-start" className="bg-surface-base">
       <Art name="pixel-wave" className="absolute left-[-50px] bottom-[calc(124px+var(--sab))] text-art-sky opacity-[0.7]" />
@@ -91,11 +93,9 @@ export default function Screen19ApplicantSubmissionSuccess() {
           <div className="relative w-full shrink-0 flex gap-[12px] justify-start items-center">
             <Art name="chart-48" className="relative text-icon-default" />
             <div className="relative flex-1 min-w-0 flex flex-col items-start">
-              <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">
-                معسكر هندسة الذكاء الاصطناعي
-              </p>
+              <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">{a.title}</p>
               <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
-                يبدأ الأحد 14 مارس، الرياض
+                يبدأ {a.date}، {a.mode === 'حضوري' ? 'الرياض' : 'عن بعد'}
               </p>
             </div>
           </div>

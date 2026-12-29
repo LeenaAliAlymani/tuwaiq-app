@@ -1,9 +1,12 @@
+import { cx } from '../lib/cx';
 /** 09c-Forgot-NewPassword — Figma 449:26028 */
+import { useNewPassword } from '../ui/Password';
 import { Screen } from '../ui';
 import { go } from '../lib/actions';
-import { MButton, MInput, MPasswordRule, MTopBar } from '../design-system/components';
+import { MButton, MTopBar } from '../design-system/components';
 
 export default function Screen09cForgotNewpassword() {
+  const pass = useNewPassword();
   return (
     <Screen name="09c-forgot-newpassword" minHeight={537} className="bg-surface-canvas">
       <MTopBar
@@ -22,28 +25,14 @@ export default function Screen09cForgotNewpassword() {
             <span className="font-plex text-[14px] font-normal leading-[20px] text-text-secondary">.</span>
           </p>
         </div>
-        <MInput
-          v="filled-3"
-          className="relative w-full shrink-0"
-          t={['كلمة المرور الجديدة', '09|كلمة المرور الجديدة', '••••••••••', 'كلمة المرور الجديدة']}
-        />
-        <MInput
-          v="filled-3"
-          className="relative w-full shrink-0"
-          t={['تأكيد كلمة المرور', '09|تأكيد كلمة المرور', '••••••••••', 'تأكيد كلمة المرور']}
-        />
-        <div className="relative w-full shrink-0 flex flex-col gap-[10px] items-start pb-[14px] pr-[4px] pl-[14px] rounded-[16px] overflow-hidden">
-          <MPasswordRule v="met" className="relative shrink-0" t={['8 أحرف على الأقل']} />
-          <MPasswordRule v="met" className="relative shrink-0" t={['رقم واحد على الأقل']} />
-          <MPasswordRule v="met" className="relative shrink-0" t={['حرف كبير وحرف صغير']} />
-        </div>
+        {pass.fields('كلمة المرور الجديدة')}
       </div>
       <div className="absolute inset-x-0 bottom-0 bleed-bar flex flex-col gap-[10px] items-center pt-[12px] pb-[34px] pr-[22px] pl-[22px] bg-surface-canvas overflow-hidden">
         <MButton
           v="primary"
-          className="relative w-full min-h-[48px] shrink-0"
+          className={cx('relative w-full min-h-[48px] shrink-0', !pass.ok && 'is-off')}
           t={['حفظ كلمة المرور']}
-          a={[[go('09d-forgot-success', 'fade')]]}
+          a={[pass.ok ? [go('09d-forgot-success', 'fade')] : []]}
         />
       </div>
     </Screen>

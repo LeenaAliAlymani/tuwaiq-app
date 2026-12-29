@@ -10,7 +10,8 @@ export interface Role {
 
 export const roles: Role[] = [
   { id: 'guest', name: 'زائر', hint: 'يتصفح الأنشطة بدون حساب', home: '09-guest-home' },
-  { id: 'applicant', name: 'متقدمة', hint: 'شهد تتابع حالة تسجيلها', home: '20b-applicant-home-status' },
+  { id: 'new', name: 'مستخدمة جديدة', hint: 'ديما في أول يوم بعد إنشاء حسابها', home: '23n-newuser-home-firstday' },
+  { id: 'applicant', name: 'متقدمة', hint: 'ديما تتابع حالة تسجيلها', home: '20b-applicant-home-status' },
   { id: 'trainee', name: 'متدربة', hint: 'الباركود والحضور والتقدم والشارات', home: '23-trainee-home-default' },
   { id: 'graduate', name: 'خريجة', hint: 'ريم وشهاداتها وملف مشاريعها', home: '39-graduate-home-default' },
   { id: 'parent', name: 'ولي أمر', hint: 'عبدالله يتابع فهد ونورة', home: '44-shared-home-default' },

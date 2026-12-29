@@ -1,9 +1,18 @@
 /** 13b-Visitor-ActivityDetails-Closed — Figma 164:1462 */
-import { Art, Screen, StatusBarSpace, Swap, Tap, img } from '../ui';
-import { go, open, ref, set, when, eq } from '../lib/actions';
-import { CoverAi, CoverData, Favorite, SectionHeader, StatusTag } from '../design-system/components';
+import { run } from '../app/runner';
+import { cardOf } from '../data/activities';
+import { findActivity } from '../data/catalog';
+import { useVar } from '../lib/store';
+import { ActivityCard } from '../ui/ActivityCard';
+import { HeartButton } from '../ui/Details';
+import { Art, Screen, StatusBarSpace, Tap, img } from '../ui';
+import { go, open, set } from '../lib/actions';
+import { SectionHeader, StatusTag } from '../design-system/components';
+
+const askLogin = () => run([set('nav/login-from', 'details-closed'), open('sheet-09f-guest-loginrequired', 'sheet')]);
 
 export default function Screen13bVisitorActivitydetailsClosed() {
+  const signed = useVar('user/home') !== 'guest';
   return (
     <Screen name="13b-visitor-activitydetails-closed" layout="flex flex-col items-start" className="bg-surface-base">
       <Art name="pixel-wave" className="absolute left-[-50px] bottom-[calc(124px+var(--sab))] text-art-sky opacity-[0.7]" />
@@ -18,23 +27,7 @@ export default function Screen13bVisitorActivitydetailsClosed() {
           <Art name="chevron-right-24" className="relative text-text-primary" />
         </Tap>
         <p className="flex-1 min-w-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">تفاصيل اللقاء</p>
-        <Tap
-          className="relative w-[44px] shrink-0 h-[44px] flex justify-center items-center"
-          on={[when([eq(ref('favourite/meet'), 'On'), [set('favourite/meet', 'Off')]], [true, [set('favourite/meet', 'On')]])]}
-          label="حفظ في المفضلة"
-        >
-          <Swap
-            id={'13b-visitor-activitydetails-closed/I164:1386;189:9747'}
-            set="favorite-heart"
-            init="State=Off"
-            bind={{ State: 'favourite/meet' }}
-            className="relative w-[24px] shrink-0 h-[24px]"
-          >
-            <div className="relative w-[24px] shrink-0 h-[24px]">
-              <Art name="vector-4" className="absolute left-[2px] top-[3.98px] text-text-primary" />
-            </div>
-          </Swap>
-        </Tap>
+        <HeartButton id="innovation" guest={signed ? undefined : askLogin} />
       </div>
       <div className="relative w-full flex-1 min-h-0 flex flex-col gap-[20px] items-start pt-[4px] pr-[20px] pl-[20px] overflow-y-auto overscroll-contain scrollbar-none">
         <div
@@ -139,93 +132,18 @@ export default function Screen13bVisitorActivitydetailsClosed() {
             t={['أنشطة مشابهة متاحة الآن', 'عرض المزيد']}
             a={[[go('10-visitor-activities-all', 'forward')]]}
           />
-          <Tap
-            className="relative w-full shrink-0 min-h-[364px] flex flex-col items-start bg-surface-sheet rounded-[20px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
-            style={{ boxShadow: '0px 2px 8px 0px var(--shadow-brand-6)' }}
-            on={[set('nav/details-from', 'closed'), go('13-visitor-activitydetails-open', 'forward')]}
-          >
-            <CoverData v="default" className="relative w-full h-[124px] shrink-0" />
-            <div className="relative w-full grow shrink-0 flex flex-col gap-[10px] items-start pt-[14px] pb-[14px] pr-[16px] pl-[16px] overflow-hidden">
-              <div className="relative h-[24px] shrink-0 flex justify-end items-center pr-[12px] pl-[12px] bg-type-camp rounded-full overflow-hidden">
-                <p className="shrink-0 text-right whitespace-nowrap text-[12px] font-medium leading-[16px] text-text-primary">معسكر</p>
-              </div>
-              <div className="relative w-full shrink-0 flex gap-[12px] justify-start items-start">
-                <div className="relative flex-1 min-w-0 flex flex-col items-start">
-                  <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">
-                    معسكر التقنيات الحديثة والعوالم الافتراضية
-                  </p>
-                  <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
-                    Modern Technologies and Virtual Worlds Bootcamp
-                  </p>
-                </div>
-              </div>
-              <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
-                7 أسابيع، حضوري في الرياض
-              </p>
-              <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-center">
-                <Art name="users-16" className="relative text-icon-default" />
-                <p className="flex-1 min-w-0 text-right text-[14px] font-normal leading-[20px] text-text-primary">الفئة: كبار</p>
-              </div>
-              <div className="relative w-full mt-auto h-[1px] shrink-0 bg-border-default" />
-              <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-center">
-                <p className="flex-1 min-w-0 text-right text-[14px] font-semibold leading-[20px] text-text-primary">يبدأ الأحد 10 يناير</p>
-                <div className="relative shrink-0 h-[24px] flex justify-start items-center pr-[10px] pl-[10px] bg-surface-success rounded-full">
-                  <p className="shrink-0 text-right whitespace-nowrap text-[12px] font-medium leading-[16px] text-text-success">
-                    متاح التسجيل
-                  </p>
-                </div>
-              </div>
-            </div>
-            <Favorite
-              v="off"
-              className="absolute left-[12px] w-[44px] top-[12px] h-[44px]"
-              a={[[set('nav/login-from', 'details-closed'), open('sheet-09f-guest-loginrequired', 'sheet')]]}
-            />
-          </Tap>
-        </div>
-        <Tap
-          className="relative w-full shrink-0 min-h-[364px] flex flex-col items-start bg-surface-sheet rounded-[20px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
-          style={{ boxShadow: '0px 2px 8px 0px var(--shadow-brand-6)' }}
-          on={[set('nav/details-from', 'closed'), go('13-visitor-activitydetails-open', 'forward')]}
-        >
-          <CoverAi v="default" className="relative w-full h-[124px] shrink-0" />
-          <div className="relative w-full grow shrink-0 flex flex-col gap-[10px] items-start pt-[14px] pb-[14px] pr-[16px] pl-[16px] overflow-hidden">
-            <div className="relative h-[24px] shrink-0 flex justify-end items-center pr-[12px] pl-[12px] bg-type-meet rounded-full overflow-hidden">
-              <p className="shrink-0 text-right whitespace-nowrap text-[12px] font-medium leading-[16px] text-text-primary">لقاء</p>
-            </div>
-            <div className="relative w-full shrink-0 flex gap-[12px] justify-start items-start">
-              <div className="relative flex-1 min-w-0 flex flex-col items-start">
-                <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">
-                  لقاء وكلاء الذكاء الاصطناعي: الجيل التنفيذي الجديد
-                </p>
-                <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">AI Agents</p>
-              </div>
-            </div>
-            <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
-              يوم واحد، حضوري في الرياض
-            </p>
-            <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-center">
-              <Art name="users-16" className="relative text-icon-default" />
-              <p className="flex-1 min-w-0 text-right text-[14px] font-normal leading-[20px] text-text-primary">الفئة: كبار</p>
-            </div>
-            <div className="relative w-full mt-auto h-[1px] shrink-0 bg-border-default" />
-            <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-center">
-              <p className="flex-1 min-w-0 text-right text-[14px] font-semibold leading-[20px] text-text-primary">
-                الأربعاء 6 يناير، 7:00 م
-              </p>
-              <div className="relative shrink-0 h-[24px] flex justify-start items-center pr-[10px] pl-[10px] bg-surface-success rounded-full">
-                <p className="shrink-0 text-right whitespace-nowrap text-[12px] font-medium leading-[16px] text-text-success">
-                  متاح التسجيل
-                </p>
-              </div>
-            </div>
+          <div className="relative w-full flex flex-col gap-[16px]">
+            {['modern', 'agents'].map((id) => (
+              <ActivityCard
+                key={id}
+                item={cardOf(findActivity(id))}
+                className="w-full"
+                on={[set('nav/details-from', 'closed'), go('13-visitor-activitydetails-open', 'forward')]}
+                onFavorite={[set('nav/login-from', 'details-closed'), open('sheet-09f-guest-loginrequired', 'sheet')]}
+              />
+            ))}
           </div>
-          <Favorite
-            v="off"
-            className="absolute left-[12px] w-[44px] top-[12px] h-[44px]"
-            a={[[set('nav/login-from', 'details-closed'), open('sheet-09f-guest-loginrequired', 'sheet')]]}
-          />
-        </Tap>
+        </div>
         <div className="relative w-full h-[24px] shrink-0 overflow-hidden" />
       </div>
       <div className="relative w-full shrink-0 bleed-bar flex flex-col gap-[8px] items-start pt-[12px] pb-[24px] pr-[20px] pl-[20px] bg-surface-sheet outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">

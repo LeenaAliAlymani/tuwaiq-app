@@ -15,10 +15,41 @@ export interface State {
   variants: Record<string, string>;
   fields: Record<string, string>;
   lastScreen: string;
+  /** تعديلات المستخدم على بيانات كل شخص: الاسم والبريد والشخصية */
+  people: Record<string, PersonEdit>;
+  /** مفضلة كل حساب، بأرقام الأنشطة */
+  favorites: Record<string, string[]>;
+}
+export interface Look {
+  hair: string;
+  eyes: string;
+  mouth: string;
+  accessory: string;
+  female: boolean;
+  /** صورة رفعها المستخدم بدل الشخصية */
+  photo?: string;
+}
+export interface PersonEdit {
+  name?: string;
+  en?: string;
+  email?: string;
+  phone?: string;
+  look?: Look;
 }
 
 const KEY = 'tuwaiq-app';
-const defaults = (): State => ({ v: 2, theme: 'light', lang: 'ar', vars: {}, modes: {}, variants: {}, fields: {}, lastScreen: '' });
+const defaults = (): State => ({
+  v: 2,
+  theme: 'light',
+  lang: 'ar',
+  vars: {},
+  modes: {},
+  variants: {},
+  fields: {},
+  lastScreen: '',
+  people: {},
+  favorites: {},
+});
 
 function load(): State {
   try {

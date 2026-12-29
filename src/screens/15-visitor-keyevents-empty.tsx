@@ -18,6 +18,7 @@ export default function Screen15VisitorKeyeventsEmpty() {
             when([eq(ref('nav/events-from'), 'guest-personalized'), [go('09c-visitor-home-personalized', 'back')]], [true, []]),
             when([eq(ref('nav/events-from'), 'applicant'), [go('20b-applicant-home-status', 'back')]], [true, []]),
             when([eq(ref('nav/events-from'), 'trainee'), [go('23-trainee-home-default', 'back')]], [true, []]),
+            when([eq(ref('nav/events-from'), 'new'), [go('23n-newuser-home-firstday', 'back')]], [true, []]),
             when([eq(ref('nav/events-from'), 'trainee-camp'), [go('28-trainee-bootcamp-overview', 'back')]], [true, []]),
             when([eq(ref('nav/events-from'), 'graduate'), [go('39-graduate-home-default', 'back')]], [true, []]),
             when([eq(ref('nav/events-from'), 'parent'), [go('44-shared-home-default', 'back')]], [true, []]),
@@ -40,7 +41,12 @@ export default function Screen15VisitorKeyeventsEmpty() {
             </p>
           </div>
         </div>
-        <Button v="primary-default-full-2" className="relative w-[310px] min-h-[48px] shrink-0" t={['استكشاف الأنشطة']} />
+        <Button
+          v="primary-default-full"
+          className="relative w-[310px] min-h-[48px] shrink-0"
+          t={['استكشاف الأنشطة']}
+          a={[[go('10-visitor-activities-all', 'fade')]]}
+        />
         <div className="relative w-full h-[112px] shrink-0 overflow-hidden" />
       </div>
     </Screen>

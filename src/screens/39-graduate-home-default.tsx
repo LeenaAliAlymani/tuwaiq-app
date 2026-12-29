@@ -1,4 +1,5 @@
 /** 39-Graduate-Home-Default — Figma 168:2679 */
+import { say } from '../app/people';
 import { Art, Screen, TabBar } from '../ui';
 import { go, open, set, change } from '../lib/actions';
 import { AssistantButton, Button, HomeHeader, ListRow, SectionHeader } from '../design-system/components';
@@ -20,7 +21,7 @@ export default function Screen39GraduateHomeDefault() {
           '39-graduate-home-default/I1021:50801;189:10213;626:2453',
           '39-graduate-home-default/I1021:50801;189:10213;626:2455',
           '39-graduate-home-default/I1021:50801;189:10213;626:2457',
-          'مرحبًا ريم',
+          say('مرحبًا ريم'),
           'خريجة معسكر الحوسبة السحابية',
           '39-graduate-home-default/I1021:50801;278:1385',
         ]}
@@ -127,7 +128,6 @@ export default function Screen39GraduateHomeDefault() {
               a={[[set('user/home', 'graduate'), go('10-visitor-activities-all', 'forward')]]}
             />
             <ActivityCard
-              id="39-graduate-home-default/soon"
               item={cyberFull}
               className="w-full"
               on={[set('user/home', 'graduate'), set('nav/details-from', 'home'), go('13-visitor-activitydetails-open', 'forward')]}

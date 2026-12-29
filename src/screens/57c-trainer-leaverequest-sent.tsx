@@ -1,7 +1,8 @@
 /** 57c-Trainer-LeaveRequest-Sent — Figma 524:27625 */
+import { PendingLeave } from '../ui/LeaveRequest';
 import { Art, After, Screen, StatusBarSpace, Tap } from '../ui';
 import { go } from '../lib/actions';
-import { Button, ConfirmationToast, SectionHeader, StatusTag, TrackerStep } from '../design-system/components';
+import { Button, ConfirmationToast, SectionHeader, StatusTag } from '../design-system/components';
 
 export default function Screen57cTrainerLeaverequestSent() {
   return (
@@ -30,20 +31,7 @@ export default function Screen57cTrainerLeaverequestSent() {
         </div>
       </div>
       <div className="relative w-full flex-1 min-h-0 flex flex-col gap-[20px] items-start pt-[4px] pr-[20px] pl-[20px] overflow-y-auto overscroll-contain scrollbar-none">
-        <div className="relative w-full shrink-0 flex flex-col gap-[12px] items-start pt-[16px] pb-[16px] pr-[16px] pl-[16px] bg-surface-sheet rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
-          <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-center">
-            <p className="flex-1 min-w-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">إجازة اعتيادية</p>
-            <StatusTag v="warning" className="relative shrink-0 h-[24px]" t={['قيد المراجعة']} />
-          </div>
-          <p className="w-full shrink-0 text-right text-[16px] font-normal leading-[24px] text-text-secondary">
-            الخميس 31 ديسمبر، يوم واحد
-          </p>
-          <div className="relative w-full shrink-0 flex flex-col items-start pt-[12px]">
-            <TrackerStep v="done-no" className="relative w-full shrink-0" t={['أرسلت الطلب', 'الأحد 20 ديسمبر، 9:41 ص']} />
-            <TrackerStep v="current-no" className="relative w-full shrink-0" t={['مراجعة المشرف', 'يوصلك إشعار لما يراجعه المشرف.']} />
-            <TrackerStep v="upcoming-yes" className="relative w-full shrink-0" t={['القرار', 'يطلع لك هنا وفي الإشعارات.']} />
-          </div>
-        </div>
+        <PendingLeave />
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
           <SectionHeader v="off" className="relative w-full min-h-[44px] shrink-0" t={['طلبات سابقة']} />
           <div className="relative w-full shrink-0 min-h-[56px] flex gap-[12px] justify-start items-center pt-[10px] pb-[10px] pr-[12px] pl-[12px] bg-surface-sheet rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">

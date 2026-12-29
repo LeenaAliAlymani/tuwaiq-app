@@ -15,7 +15,7 @@ export default function ScreenEn63bPrograms() {
         </div>
       </div>
       <div className="relative w-full flex-1 min-h-0 flex flex-col gap-[20px] items-start pt-[8px] pr-[20px] pl-[20px] overflow-y-auto overscroll-contain scrollbar-none">
-        <div className="relative w-full shrink-0 flex gap-[8px] items-center">
+        <div className="bleed-rail flex gap-[8px] items-center">
           <div className="relative shrink-0 min-h-[44px] flex gap-[4px] items-center pr-[16px] pl-[16px] bg-action-primary rounded-full">
             <Art name="check-2" className="relative text-text-on-action" />
             <p className="shrink-0 text-left whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-on-action">All</p>

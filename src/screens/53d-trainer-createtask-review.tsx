@@ -49,7 +49,9 @@ export default function Screen53dTrainerCreatetaskReview() {
             <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-normal leading-[20px] text-text-secondary">
               الدرجة الكاملة
             </p>
-            <p className="flex-1 min-w-0 text-left text-[14px] font-semibold leading-[20px] text-text-primary">100</p>
+            <p className="flex-1 min-w-0 text-left text-[14px] font-semibold leading-[20px] text-text-primary">
+              <Value of="task/grade" />
+            </p>
           </div>
           <div className="relative w-full h-[1px] shrink-0 bg-border-default" />
           <div className="relative w-full shrink-0 min-h-[40px] flex gap-[12px] justify-start items-center">

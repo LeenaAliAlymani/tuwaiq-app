@@ -35,7 +35,7 @@ export default function ScreenEn10Discover() {
           </div>
           <Art name="filter-48" className="relative" />
         </div>
-        <div className="relative w-[373px] wide-row shrink-0 flex gap-[10px] items-start pr-[20px] overflow-x-auto overflow-y-hidden scrollbar-none snap-x">
+        <div className="bleed-rail wide-row flex gap-[10px] items-start snap-x">
           <div className="relative w-[104px] shrink-0 min-h-[104px] flex flex-col gap-[4px] justify-center items-center pr-[8px] pl-[8px] bg-surface-sheet rounded-[20px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden">
             <FieldApps v="default" className="relative w-[46px] h-[46px] shrink-0" />
             <p className="w-full shrink-0 text-center text-[12px] font-medium leading-[16px] text-text-primary">Software and Apps</p>

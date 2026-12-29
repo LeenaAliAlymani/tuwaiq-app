@@ -1,11 +1,14 @@
 /** 37-Trainee-Support-NewRequest — Figma 167:2790 */
+import { run } from '../app/runner';
+import { UploadBox, field } from '../ui/Form';
+import { TextArea } from '../ui/Form';
 import { Art, Screen, StatusBarSpace, Swap, Tap } from '../ui';
-import { go, ref, set, when, eq } from '../lib/actions';
+import { call, eq, go, open, ref, set, when } from '../lib/actions';
 import { Button, Selector, TopBar } from '../design-system/components';
 
 export default function Screen37TraineeSupportNewrequest() {
   return (
-    <Screen name="37-trainee-support-newrequest" minHeight={757} layout="flex flex-col items-start" className="bg-surface-base">
+    <Screen name="37-trainee-support-newrequest" layout="flex flex-col items-start" className="bg-surface-base">
       <Art name="pixel-stairs" className="absolute right-[59px] bottom-[calc(36px+var(--sab))] text-art-sky opacity-[0.7]" />
       <Art name="pixel-wave" className="absolute left-[-44px] top-[calc(60px+var(--dt))] text-art-sky opacity-[0.7]" />
       <StatusBarSpace />
@@ -22,7 +25,7 @@ export default function Screen37TraineeSupportNewrequest() {
           ],
         ]}
       />
-      <div className="relative w-full flex-1 min-h-0 flex flex-col gap-[20px] items-start pt-[4px] pb-[24px] pr-[20px] pl-[20px] overflow-hidden">
+      <div className="relative w-full flex-1 min-h-0 flex flex-col gap-[20px] items-start pt-[4px] pb-[24px] pr-[20px] pl-[20px] overflow-y-auto overscroll-contain scrollbar-none">
         <div className="relative w-full shrink-0 flex flex-col gap-[4px] items-start">
           <p className="w-full shrink-0 text-right text-[24px] font-bold leading-[32px] text-text-primary">كيف نساعدك؟</p>
           <p className="w-full shrink-0 text-right text-[16px] font-normal leading-[24px] text-text-secondary">
@@ -168,26 +171,30 @@ export default function Screen37TraineeSupportNewrequest() {
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
           <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">تفاصيل الطلب</p>
-          <div className="relative w-full min-h-[120px] shrink-0 flex flex-col items-start pt-[12px] pb-[12px] pr-[12px] pl-[12px] bg-surface-sheet rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong">
-            <p className="w-full shrink-0 text-right text-[16px] font-normal leading-[24px] text-text-primary">
-              أحتاج خطاب تدريب موجهًا إلى جامعتي يوضح عدد الساعات.
-            </p>
-          </div>
-          <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">54 من 500 حرف</p>
+          <TextArea id="37|تفاصيل" label="تفاصيل الطلب" initial="أحتاج خطاب تدريب موجهًا إلى جامعتي يوضح عدد الساعات." />
         </div>
-        <div className="relative w-full min-h-[44px] shrink-0 flex gap-[8px] justify-start items-center">
-          <Art name="clip-20" className="relative text-icon-default" />
-          <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-primary">
-            إرفاق ملف (اختياري)
-          </p>
-        </div>
+        <UploadBox id="37|مرفق" icon="clip-20" title="إرفاق ملف (اختياري)" hint="صورة أو PDF، حتى 10 ميجابايت" maxMb={10} />
       </div>
       <div className="relative w-full shrink-0 bleed-bar flex flex-col gap-[8px] items-start pt-[12px] pb-[24px] pr-[20px] pl-[20px] bg-surface-sheet outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
         <Button
           v="primary-default-full"
           className="relative w-full min-h-[48px] shrink-0"
           t={['إرسال الطلب']}
-          a={[[go('38-trainee-support-ticketreplied', 'forward')]]}
+          a={[
+            [
+              call(() => {
+                if (field('37|تفاصيل', 'أحتاج').trim()) return;
+                run([
+                  set('toast/title', 'اكتب تفاصيل طلبك'),
+                  set('toast/body', 'سطر واحد يكفي ليوصل للفريق المختص.'),
+                  open('00d-shared-toastoverlay-warning', 'fade'),
+                ]);
+                return false;
+              }),
+              set('support/closed', false),
+              go('38-trainee-support-ticketreplied', 'forward'),
+            ],
+          ]}
         />
       </div>
     </Screen>

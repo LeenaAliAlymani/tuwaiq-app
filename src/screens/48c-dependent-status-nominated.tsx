@@ -1,4 +1,5 @@
 /** 48c-Dependent-Status-Nominated — Figma 306:7852 */
+import { say } from '../app/people';
 import { Art, Screen, StatusBarSpace } from '../ui';
 import { go, open, set } from '../lib/actions';
 import { Button, ListRow, TopBar, TrackerStep } from '../design-system/components';
@@ -51,7 +52,7 @@ export default function Screen48cDependentStatusNominated() {
           </div>
         </div>
         <div className="relative w-full shrink-0 flex flex-col items-start pt-[20px] pb-[4px] pr-[16px] pl-[16px] bg-surface-sheet rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
-          <TrackerStep v="done-no" className="relative w-full shrink-0" t={['مسجّل', 'وصلنا تسجيلك من ولي أمرك عبدالله.']} />
+          <TrackerStep v="done-no" className="relative w-full shrink-0" t={['مسجّل', say('وصلنا تسجيلك من ولي أمرك عبدالله.')]} />
           <TrackerStep v="current-no" className="relative w-full shrink-0" t={['مرشّح', 'أنتِ مؤهلة للاختبار. الاختيار يعتمد على نتيجته.']} />
           <TrackerStep v="upcoming-yes" className="relative w-full shrink-0" t={['منضم', 'انضمامك الرسمي إلى المعسكر.']} />
         </div>

@@ -1,9 +1,13 @@
 /** 09-Forgot-Request — Figma 449:25981 */
+import { cx } from '../lib/cx';
+import { BoxField } from '../ui/BoxField';
+import { useField } from '../ui/Form';
 import { Screen, Tap } from '../ui';
 import { go } from '../lib/actions';
-import { MButton, MInput, MTopBar } from '../design-system/components';
+import { MButton, MTopBar } from '../design-system/components';
 
 export default function Screen09ForgotRequest() {
+  const ready = !!useField('09|رقم الهوية أو الإقامة أو البريد').trim();
   return (
     <Screen name="09-forgot-request" minHeight={367} className="bg-surface-canvas">
       <MTopBar
@@ -19,18 +23,20 @@ export default function Screen09ForgotRequest() {
             أدخل رقم الهوية أو الإقامة أو بريدك، ونرسل لك رمز التحقق.
           </p>
         </div>
-        <MInput
-          v="filled-2"
-          className="relative w-full shrink-0"
-          t={['رقم الهوية أو الإقامة أو البريد', '09|رقم الهوية أو الإقامة أو البريد', '1098765432', 'رقم الهوية أو الإقامة أو البريد']}
+        <BoxField
+          id="09|رقم الهوية أو الإقامة أو البريد"
+          label="رقم الهوية أو الإقامة أو البريد"
+          icon="id-card"
+          placeholder="أدخل رقمك أو بريدك"
+          sample="1098765432"
         />
       </div>
       <div className="absolute inset-x-0 bottom-0 bleed-bar flex flex-col gap-[10px] items-center pt-[12px] pb-[34px] pr-[22px] pl-[22px] bg-surface-canvas overflow-hidden">
         <MButton
           v="primary"
-          className="relative w-full min-h-[48px] shrink-0"
+          className={cx('relative w-full min-h-[48px] shrink-0', !ready && 'is-off')}
           t={['إرسال رمز التحقق']}
-          a={[[go('09a-forgot-verify', 'fade')]]}
+          a={[ready ? [go('09a-forgot-verify', 'fade')] : []]}
         />
         <Tap
           className="relative min-h-[44px] shrink-0 flex gap-[6px] justify-end items-center overflow-hidden"

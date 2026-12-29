@@ -2789,7 +2789,7 @@ export const ChildPickerSet: VariantSet = {
           <div className="relative flex-1 min-w-0 flex flex-col items-start">
             <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">{t('فهد', 'فهد')}</p>
             <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
-              {t('14 عامًا، العمر المطلوب من 15 إلى 17', '14 عامًا، العمر المطلوب من 15 إلى 17')}
+              {t('غير متاح، العمر المطلوب من 15 إلى 17', 'غير متاح، العمر المطلوب من 15 إلى 17')}
             </p>
           </div>
           <div className="relative w-[24px] shrink-0 h-[24px] overflow-hidden">
@@ -2952,7 +2952,7 @@ export const ChildPickerSet: VariantSet = {
           <div className="relative flex-1 min-w-0 flex flex-col items-start">
             <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">{t('فهد', 'فهد')}</p>
             <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-error">
-              {t('14 عامًا، العمر المطلوب من 15 إلى 17', '14 عامًا، العمر المطلوب من 15 إلى 17')}
+              {t('غير متاح، العمر المطلوب من 15 إلى 17', 'غير متاح، العمر المطلوب من 15 إلى 17')}
             </p>
           </div>
           <div className="relative w-[24px] shrink-0 h-[24px] overflow-hidden">

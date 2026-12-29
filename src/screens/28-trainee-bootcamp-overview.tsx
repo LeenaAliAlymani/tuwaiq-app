@@ -16,6 +16,7 @@ export default function Screen28TraineeBootcampOverview() {
         a={[
           [
             when([eq(ref('nav/camp-from'), 'trainee'), [go('23-trainee-home-default', 'back')]], [true, []]),
+            when([eq(ref('nav/camp-from'), 'new'), [go('23n-newuser-home-firstday', 'back')]], [true, []]),
             when([eq(ref('nav/camp-from'), 'timer'), [go('23b-trainee-home-sessiontimer', 'back')]], [true, []]),
             when([eq(ref('nav/camp-from'), 'initiatives'), [go('63f-profile-initiatives', 'back')]], [true, []]),
             when([eq(ref('nav/camp-from'), 'journeys'), [go('63b2-trainee-journeys-shahad', 'back')]], [true, []]),

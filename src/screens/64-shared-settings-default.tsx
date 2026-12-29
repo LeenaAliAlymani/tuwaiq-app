@@ -1,7 +1,7 @@
 /** 64-Shared-Settings-Default — Figma 171:4116 */
 import { Art, Screen, GuideRow, Show, StatusBarSpace, Tap, Toggle, Value } from '../ui';
 import { go, mode, open, ref, set, theme, when, eq } from '../lib/actions';
-import { TopBar } from '../design-system/components';
+import { Button, TopBar } from '../design-system/components';
 
 export default function Screen64SharedSettingsDefault() {
   return (
@@ -190,6 +190,12 @@ export default function Screen64SharedSettingsDefault() {
           <Art name="log-out-20" className="relative text-text-error" />
           <p className="shrink-0 text-right whitespace-nowrap text-[16px] font-semibold leading-[24px] text-text-error">تسجيل الخروج</p>
         </Tap>
+        <Button
+          v="danger-default-full"
+          className="relative w-full min-h-[48px] shrink-0"
+          t={['حذف الحساب']}
+          a={[[open('sheet-64e-shared-deleteaccount-confirm', 'sheet')]]}
+        />
         <p className="w-full shrink-0 text-center text-[12px] font-medium leading-[16px] text-text-secondary">الإصدار 1.0</p>
         <div className="relative w-full wide-row h-[40px] shrink-0 overflow-hidden" />
         <GuideRow />

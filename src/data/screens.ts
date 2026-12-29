@@ -1270,4 +1270,52 @@ export const screens: Record<string, ScreenEntry> = {
     overlay: true,
     component: preloadable(() => import('../screens/sheet-64c-shared-settings-bustime')),
   },
+  '23n-newuser-home-firstday': {
+    title: '23n-NewUser-Home-FirstDay',
+    figma: '1834:40072',
+    overlay: false,
+    component: preloadable(() => import('../screens/23n-newuser-home-firstday')),
+  },
+  '63b3-newuser-journeys-empty': {
+    title: '63b3-NewUser-Journeys-Empty',
+    figma: '1834:40474',
+    overlay: false,
+    component: preloadable(() => import('../screens/63b3-newuser-journeys-empty')),
+  },
+  '63b4-newuser-journeys-applied': {
+    title: '63b4-NewUser-Journeys-Applied',
+    figma: '1922:41747',
+    overlay: false,
+    component: preloadable(() => import('../screens/63b4-newuser-journeys-applied')),
+  },
+  'sheet-27d-trainee-absenceexcuse-confirm': {
+    title: 'Overlay / 27d-Trainee-AbsenceExcuse-Confirm',
+    figma: '1838:40674',
+    overlay: true,
+    component: preloadable(() => import('../screens/sheet-27d-trainee-absenceexcuse-confirm')),
+  },
+  'sheet-57d-trainer-leaverequest-confirm': {
+    title: 'Overlay / 57d-Trainer-LeaveRequest-Confirm',
+    figma: '1838:40716',
+    overlay: true,
+    component: preloadable(() => import('../screens/sheet-57d-trainer-leaverequest-confirm')),
+  },
+  'sheet-30e-trainee-assignment-confirm': {
+    title: 'Overlay / 30e-Trainee-Assignment-Confirm',
+    figma: '1838:40757',
+    overlay: true,
+    component: preloadable(() => import('../screens/sheet-30e-trainee-assignment-confirm')),
+  },
+  'sheet-20d-applicant-withdraw-confirm': {
+    title: 'Overlay / 20d-Applicant-Withdraw-Confirm',
+    figma: '1838:40798',
+    overlay: true,
+    component: preloadable(() => import('../screens/sheet-20d-applicant-withdraw-confirm')),
+  },
+  'sheet-64e-shared-deleteaccount-confirm': {
+    title: 'Overlay / 64e-Shared-DeleteAccount-Confirm',
+    figma: '1838:40833',
+    overlay: true,
+    component: preloadable(() => import('../screens/sheet-64e-shared-deleteaccount-confirm')),
+  },
 };

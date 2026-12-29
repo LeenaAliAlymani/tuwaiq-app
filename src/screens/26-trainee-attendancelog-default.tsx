@@ -17,6 +17,8 @@ export default function Screen26TraineeAttendancelogDefault() {
         a={[
           [
             when([eq(ref('nav/attendance-from'), 'trainee'), [go('23-trainee-home-default', 'back')]], [true, []]),
+            when([eq(ref('nav/attendance-from'), 'new'), [go('23n-newuser-home-firstday', 'back')]], [true, []]),
+            when([eq(ref('nav/attendance-from'), 'journeys'), [go('63b-shared-journeys-default', 'back')]], [true, []]),
             when([eq(ref('nav/attendance-from'), 'camp'), [go('28-trainee-bootcamp-overview', 'back')]], [true, []]),
             when([eq(ref('nav/attendance-from'), 'noura'), [go('69a-themes-dependenthome-noura', 'back')]], [true, []]),
             when([eq(ref('nav/attendance-from'), 'fahad'), [go('69b-themes-dependenthome-fahad', 'back')]], [true, []]),

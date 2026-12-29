@@ -1,4 +1,5 @@
 /** 65a-Streak-DailyQuestion — Figma 881:37318 */
+import { StreakText } from '../ui';
 import { Art, After, Screen, StatusBarSpace, Swap } from '../ui';
 import { change, go, ref, set, when, eq } from '../lib/actions';
 import { AnswerOption, TopBar } from '../design-system/components';
@@ -16,6 +17,7 @@ export default function Screen65aStreakDailyquestion() {
         a={[
           [
             when([eq(ref('nav/streak-from'), 'trainee'), [go('23-trainee-home-default', 'back')]], [true, []]),
+            when([eq(ref('nav/streak-from'), 'new'), [go('23n-newuser-home-firstday', 'back')]], [true, []]),
             when([eq(ref('nav/streak-from'), 'timer'), [go('23b-trainee-home-sessiontimer', 'back')]], [true, []]),
             when([eq(ref('nav/streak-from'), 'visitor'), [go('44-shared-home-default', 'back')]], [true, []]),
           ],
@@ -38,7 +40,7 @@ export default function Screen65aStreakDailyquestion() {
             </div>
           </Swap>
           <p className="flex-1 min-w-0 text-right text-[14px] font-semibold leading-[20px] text-text-on-action">
-            أجب عن السؤال لتصل سلسلتك إلى 7 أيام
+            <StreakText part="ask" />
           </p>
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start overflow-hidden">

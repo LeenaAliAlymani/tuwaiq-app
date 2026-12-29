@@ -1,9 +1,14 @@
 /** 53-Trainer-CreateTask-Homework — Figma 169:3680 */
+import { setVar, useVar } from '../lib/store';
+import { field } from '../ui/Form';
+import { UploadBox } from '../ui/Form';
+import { TextArea } from '../ui/Form';
 import { Art, Screen, StatusBarSpace } from '../ui';
-import { go, open, ref, set, when, eq } from '../lib/actions';
+import { call, eq, go, open, ref, set, when } from '../lib/actions';
 import { Button, FilterChip, Input, ListRow, TopBar } from '../design-system/components';
 
 export default function Screen53TrainerCreatetaskHomework() {
+  const due = String(useVar('due/label'));
   return (
     <Screen name="53-trainer-createtask-homework" layout="flex flex-col items-start" className="bg-surface-base">
       <Art name="pixel-stairs" className="absolute right-[-11px] bottom-0 text-art-sky opacity-[0.7]" />
@@ -40,30 +45,27 @@ export default function Screen53TrainerCreatetaskHomework() {
         />
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
           <p className="w-full shrink-0 text-right text-[14px] font-semibold leading-[20px] text-text-primary">الوصف</p>
-          <div className="relative w-full min-h-[76px] shrink-0 flex flex-col items-start pt-[12px] pb-[12px] pr-[12px] pl-[12px] bg-surface-sheet rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong">
-            <p className="w-full shrink-0 text-right text-[16px] font-normal leading-[24px] text-text-primary">
-              لخّص نتائج 3 جلسات اختبار، واقترح أهم 3 تحسينات على النموذج.
-            </p>
-          </div>
+          <TextArea id="53|وصف" label="الوصف" initial="لخّص نتائج 3 جلسات اختبار، واقترح أهم 3 تحسينات على النموذج." count={false} />
         </div>
         <Input
           v="filled-5"
           className="relative w-full shrink-0"
-          t={['موعد التسليم', 'الأحد 27 ديسمبر، 11:59 م']}
+          t={['موعد التسليم', due]}
           a={[
-            [set('task/type', 'واجب'), set('task/title', 'تقرير اختبار المستخدم'), open('sheet-53b-trainer-assignment-datetime', 'sheet')],
+            [
+              set('task/type', 'واجب'),
+              call(() => setVar('task/grade', field('53|الدرجة الكاملة|100', '100') || '100')),
+              call(() =>
+                setVar('task/title', field('53|العنوان|تقرير اختبار المستخدم', 'تقرير اختبار المستخدم').trim() || 'تقرير اختبار المستخدم'),
+              ),
+              open('sheet-53b-trainer-assignment-datetime', 'sheet'),
+            ],
           ]}
         />
         <Input v="filled" className="relative w-full shrink-0" t={['الدرجة الكاملة', '53|الدرجة الكاملة|100', '100', 'الدرجة الكاملة']} />
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-start">
           <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">المرفقات</p>
-          <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-center pt-[12px] pb-[12px] pr-[20px] pl-[20px] bg-surface-sheet rounded-[16px] outline-[1px] outline-dashed -outline-offset-[1px] outline-border-strong">
-            <Art name="upload" className="relative text-icon-default" />
-            <p className="w-full shrink-0 text-center text-[16px] font-semibold leading-[24px] text-text-primary">أضف ملفًا أو رابطًا</p>
-            <p className="w-full shrink-0 text-center text-[14px] font-normal leading-[20px] text-text-secondary">
-              صورة أو PDF، حتى 50 ميجابايت
-            </p>
-          </div>
+          <UploadBox id="53|مرفق" icon="upload" title="أضف ملفًا أو رابطًا" hint="صورة أو PDF، حتى 50 ميجابايت" maxMb={50} />
         </div>
         <ListRow
           v="toggle-off"
@@ -82,7 +84,13 @@ export default function Screen53TrainerCreatetaskHomework() {
               [
                 set('task/review-title', 'تأكيد المهمة'),
                 set('task/type', 'واجب'),
-                set('task/title', 'تقرير اختبار المستخدم'),
+                call(() => setVar('task/grade', field('53|الدرجة الكاملة|100', '100') || '100')),
+                call(() =>
+                  setVar(
+                    'task/title',
+                    field('53|العنوان|تقرير اختبار المستخدم', 'تقرير اختبار المستخدم').trim() || 'تقرير اختبار المستخدم',
+                  ),
+                ),
                 go('53d-trainer-createtask-review', 'forward'),
               ],
             ]}

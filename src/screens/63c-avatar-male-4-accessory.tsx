@@ -1,6 +1,8 @@
 /** 63c-Avatar-Male-4-Accessory — Figma 627:29537 */
+import { saveLook } from '../app/people';
+import { savedLook } from '../ui/PhotoPick';
 import { Art, Screen, StatusBarSpace, Swap, Tap } from '../ui';
-import { go, set } from '../lib/actions';
+import { call, go, set } from '../lib/actions';
 import { AvatarAccessory, AvatarCharacter, Button, TopBar } from '../design-system/components';
 
 export default function Screen63cAvatarMale4Accessory() {
@@ -78,7 +80,7 @@ export default function Screen63cAvatarMale4Accessory() {
             v="primary-default-full"
             className="relative flex-1 min-w-0 min-h-[48px]"
             t={['حفظ']}
-            a={[[go('63e2-parent-profile-avatarsaved', 'fade')]]}
+            a={[[call(() => saveLook(false)), ...savedLook]]}
           />
           <Button
             v="secondary-default-full"

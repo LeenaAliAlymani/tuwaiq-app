@@ -1,4 +1,5 @@
 /** 23b-Trainee-Home-SessionTimer — Figma 786:19241 */
+import { say } from '../app/people';
 import { Art, After, Screen, Value, Swap, TabBar, cx } from '../ui';
 import { go, open, set, when, change, ref, eq, sub, lt } from '../lib/actions';
 import { AssistantButton, Button, HomeHeader, SectionHeader } from '../design-system/components';
@@ -108,7 +109,6 @@ export default function Screen23bTraineeHomeSessiontimer() {
               />
             </div>
             <ActivityRail
-              id="23b-trainee-home-sessiontimer"
               items={relatedToTrainee}
               on={[set('nav/details-from', 'timer'), set('user/home', 'trainee'), go('13-visitor-activitydetails-open', 'forward')]}
             />
@@ -124,7 +124,7 @@ export default function Screen23bTraineeHomeSessiontimer() {
           '23b-trainee-home-sessiontimer/I1021:50458;189:10213;626:2453',
           '23b-trainee-home-sessiontimer/I1021:50458;189:10213;626:2455',
           '23b-trainee-home-sessiontimer/I1021:50458;189:10213;626:2457',
-          'مرحبًا شهد',
+          say('مرحبًا شهد'),
           'الأحد 20 ديسمبر',
           '23b-trainee-home-sessiontimer/I1021:50458;278:1385',
         ]}
