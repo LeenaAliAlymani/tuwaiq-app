@@ -116,7 +116,7 @@ export default function Screen48ParentRegisterchildDefault() {
                 <Selector v="radio-on" className="relative w-[24px] shrink-0 h-[24px]" />
               </div>
               <Tap
-                className="relative w-full shrink-0 flex gap-[12px] justify-start items-center pt-[12px] pb-[12px] pr-[12px] pl-[12px] bg-dependent-blue rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default"
+                className="relative w-full shrink-0 flex gap-[12px] justify-start items-center pt-[12px] pb-[12px] pr-[12px] pl-[12px] bg-p-dependent-theme-color rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default"
                 data-camp="tuwaiq"
                 on={[
                   set('child/pick', 'فهد'),

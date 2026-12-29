@@ -42,55 +42,35 @@ export default function Screen45ParentAddchildDefault() {
             </Swap>
             <Tap
               className="absolute right-[0px] w-[48px] top-[0px] bottom-[0px] overflow-hidden"
-              on={[
-                set('dependent/theme', '1'),
-                set('dependent/theme-color', ref('color/dependent/blue')),
-                set('dependent/theme-motif', ref('color/dependent/blue-motif')),
-              ]}
+              on={[set('dependent/theme', '1')]}
               label="أزرق"
             >
               <div className="absolute right-[6px] w-[36px] top-[6px] h-[36px] bg-dependent-blue rounded-full outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong" />
             </Tap>
             <Tap
               className="absolute right-[61px] w-[48px] top-[0px] bottom-[0px] overflow-hidden"
-              on={[
-                set('dependent/theme', '2'),
-                set('dependent/theme-color', ref('color/dependent/pink')),
-                set('dependent/theme-motif', ref('color/dependent/pink-motif')),
-              ]}
+              on={[set('dependent/theme', '2')]}
               label="وردي"
             >
               <div className="absolute right-[6px] w-[36px] top-[6px] h-[36px] bg-dependent-pink rounded-full outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong" />
             </Tap>
             <Tap
               className="absolute right-[122px] w-[48px] top-[0px] bottom-[0px] overflow-hidden"
-              on={[
-                set('dependent/theme', '3'),
-                set('dependent/theme-color', ref('color/dependent/mint')),
-                set('dependent/theme-motif', ref('color/dependent/mint-motif')),
-              ]}
+              on={[set('dependent/theme', '3')]}
               label="نعناعي"
             >
               <div className="absolute right-[6px] w-[36px] top-[6px] h-[36px] bg-dependent-mint rounded-full outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong" />
             </Tap>
             <Tap
               className="absolute right-[183px] w-[48px] top-[0px] bottom-[0px] overflow-hidden"
-              on={[
-                set('dependent/theme', '4'),
-                set('dependent/theme-color', ref('color/dependent/cream')),
-                set('dependent/theme-motif', ref('color/dependent/cream-motif')),
-              ]}
+              on={[set('dependent/theme', '4')]}
               label="كريمي"
             >
               <div className="absolute right-[6px] w-[36px] top-[6px] h-[36px] bg-dependent-cream rounded-full outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong" />
             </Tap>
             <Tap
               className="absolute right-[244px] w-[48px] top-[0px] bottom-[0px] overflow-hidden"
-              on={[
-                set('dependent/theme', '5'),
-                set('dependent/theme-color', ref('color/dependent/lavender')),
-                set('dependent/theme-motif', ref('color/dependent/lavender-motif')),
-              ]}
+              on={[set('dependent/theme', '5')]}
               label="بنفسجي"
             >
               <div className="absolute right-[6px] w-[36px] top-[6px] h-[36px] bg-dependent-lavender rounded-full outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong" />
@@ -227,11 +207,11 @@ export default function Screen45ParentAddchildDefault() {
               id={'45-parent-addchild-default/616:28151'}
               set="relation-menu"
               init="الحالة=مغلق"
-              className="relative w-[171px] h-[48px] shrink-0"
+              className="relative w-full h-[48px] shrink-0"
               on={[change('relation-menu', 'الحالة=مفتوح')]}
             >
-              <Tap className="relative w-[171px] h-[48px] shrink-0" on={[change('relation-menu', 'الحالة=مفتوح')]}>
-                <div className="absolute left-[0px] w-[171px] top-[0px] h-[48px] flex justify-between items-center pr-[12px] pl-[12px] bg-surface-card rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong overflow-hidden">
+              <Tap className="relative w-full h-[48px] shrink-0" on={[change('relation-menu', 'الحالة=مفتوح')]}>
+                <div className="absolute left-[0px] w-full top-[0px] h-[48px] flex justify-between items-center pr-[12px] pl-[12px] bg-surface-card rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong overflow-hidden">
                   <p className="shrink-0 text-right whitespace-nowrap text-[16px] font-normal leading-[24px] text-text-primary">
                     <Value of="child/relation" />
                   </p>

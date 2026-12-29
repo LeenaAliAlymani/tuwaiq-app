@@ -63,7 +63,7 @@ export default function Screen63eParentProfileDatasaved() {
           <div className="relative w-full shrink-0 flex gap-[12px] justify-end items-start overflow-hidden">
             <Show when="dependent/fahad-linked">
               <Tap
-                className="relative flex-1 min-w-0 flex flex-col gap-[12px] items-start pt-[16px] pb-[16px] pr-[16px] pl-[16px] bg-dependent-blue rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-dependent-blue-motif overflow-hidden"
+                className="relative flex-1 min-w-0 flex flex-col gap-[12px] items-start pt-[16px] pb-[16px] pr-[16px] pl-[16px] bg-p-dependent-theme-color rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-p-dependent-theme-motif overflow-hidden"
                 on={[set('nav/child-from', 'profile'), go('46-parent-childprofile-progress', 'forward')]}
               >
                 <div className="relative w-[40px] h-[40px] shrink-0 bg-surface-motif rounded-full overflow-hidden">

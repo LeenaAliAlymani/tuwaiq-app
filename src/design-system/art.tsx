@@ -5594,11 +5594,14 @@ export const art: Record<string, ArtDef> = {
     h: 48,
     body: (
       <>
-        <path d="M12 0H36A12 12 0 0 1 48 12V36A12 12 0 0 1 36 48H12A12 12 0 0 1 0 36V12A12 12 0 0 1 12 0Z" fill="var(--dependent-blue)" />
+        <path
+          d="M12 0H36A12 12 0 0 1 48 12V36A12 12 0 0 1 36 48H12A12 12 0 0 1 0 36V12A12 12 0 0 1 12 0Z"
+          fill="var(--p-dependent-theme-color)"
+        />
         <path
           d="M11.5 0H35.5A11.5 11.5 0 0 1 47 11.5V35.5A11.5 11.5 0 0 1 35.5 47H11.5A11.5 11.5 0 0 1 0 35.5V11.5A11.5 11.5 0 0 1 11.5 0Z"
           fill="none"
-          stroke="var(--dependent-blue-motif)"
+          stroke="var(--p-dependent-theme-motif)"
           strokeWidth="1"
           transform="translate(0.5 0.5)"
         />
@@ -5615,11 +5618,14 @@ export const art: Record<string, ArtDef> = {
     h: 48,
     body: (
       <>
-        <path d="M12 0H36A12 12 0 0 1 48 12V36A12 12 0 0 1 36 48H12A12 12 0 0 1 0 36V12A12 12 0 0 1 12 0Z" fill="var(--dependent-blue)" />
+        <path
+          d="M12 0H36A12 12 0 0 1 48 12V36A12 12 0 0 1 36 48H12A12 12 0 0 1 0 36V12A12 12 0 0 1 12 0Z"
+          fill="var(--p-dependent-theme-color)"
+        />
         <path
           d="M11.5 0H35.5A11.5 11.5 0 0 1 47 11.5V35.5A11.5 11.5 0 0 1 35.5 47H11.5A11.5 11.5 0 0 1 0 35.5V11.5A11.5 11.5 0 0 1 11.5 0Z"
           fill="none"
-          stroke="var(--dependent-blue-motif)"
+          stroke="var(--p-dependent-theme-motif)"
           strokeWidth="1"
           transform="translate(0.5 0.5)"
         />
@@ -5636,11 +5642,14 @@ export const art: Record<string, ArtDef> = {
     h: 48,
     body: (
       <>
-        <path d="M12 0H36A12 12 0 0 1 48 12V36A12 12 0 0 1 36 48H12A12 12 0 0 1 0 36V12A12 12 0 0 1 12 0Z" fill="var(--dependent-blue)" />
+        <path
+          d="M12 0H36A12 12 0 0 1 48 12V36A12 12 0 0 1 36 48H12A12 12 0 0 1 0 36V12A12 12 0 0 1 12 0Z"
+          fill="var(--p-dependent-theme-color)"
+        />
         <path
           d="M11.5 0H35.5A11.5 11.5 0 0 1 47 11.5V35.5A11.5 11.5 0 0 1 35.5 47H11.5A11.5 11.5 0 0 1 0 35.5V11.5A11.5 11.5 0 0 1 11.5 0Z"
           fill="none"
-          stroke="var(--dependent-blue-motif)"
+          stroke="var(--p-dependent-theme-motif)"
           strokeWidth="1"
           transform="translate(0.5 0.5)"
         />

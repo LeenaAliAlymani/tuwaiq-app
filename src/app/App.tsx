@@ -4,7 +4,7 @@ import { screens } from '../data/screens';
 import type { Transition } from '../lib/actions';
 import { DemoNotice } from './DemoNotice';
 import { closeOverlay, useNav } from './navigation';
-import { paintStatusBar, useTheme } from './theme';
+import { paintStatusBar, useDependentTheme, useTheme } from './theme';
 
 const ease = [0.32, 0.72, 0, 1] as const; // منحنى تنقّل iOS
 const page: Variants = {
@@ -27,6 +27,7 @@ export function App() {
   const { stack, overlays, transition } = useNav();
   const still = useReducedMotion();
   useTheme();
+  useDependentTheme();
   const top = stack[stack.length - 1];
   useEffect(() => {
     paintStatusBar();

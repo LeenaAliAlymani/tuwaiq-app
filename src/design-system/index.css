@@ -62,17 +62,15 @@
 :root.demo-strip {
   --sat: calc(env(safe-area-inset-top) + 28px);
 }
-/* شارة الاستضافة على الجوال: التطبيق ينتهي فوقها، والشريط تحته بلون الأزرار السفلية */
-@media (max-width: 699px) {
-  :root.host-badge {
-    --sab: 0px;
-  }
-  :root.host-badge body {
-    background: var(--surface-sheet);
-  }
-  :root.host-badge .app-shell {
-    bottom: 64px;
-  }
+/* شارة الاستضافة: التطبيق ينتهي فوقها، والشريط تحته بلون الأزرار السفلية */
+:root.host-badge {
+  --sab: 0px;
+}
+:root.host-badge body {
+  background: var(--surface-sheet);
+}
+:root.host-badge .app-shell {
+  bottom: 64px;
 }
 .demo-bar {
   position: absolute;

@@ -36,11 +36,11 @@ export default function Screen45bParentAddchildRelation() {
               id={'45b-parent-addchild-relation/616:28168'}
               set="relation-menu"
               init="الحالة=مفتوح"
-              className="relative w-[171px] h-[48px] shrink-0"
+              className="relative w-full h-[48px] shrink-0"
             >
-              <div className="relative w-[171px] h-[48px] shrink-0">
+              <div className="relative w-full h-[48px] shrink-0 z-30">
                 <Tap
-                  className="absolute left-[0px] w-[171px] top-[0px] h-[48px] flex justify-between items-center pr-[12px] pl-[12px] bg-surface-card rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-focus overflow-hidden"
+                  className="absolute left-[0px] w-full top-[0px] h-[48px] flex justify-between items-center pr-[12px] pl-[12px] bg-surface-card rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-focus overflow-hidden"
                   on={[change('relation-menu', 'الحالة=مغلق')]}
                 >
                   <p className="shrink-0 text-right whitespace-nowrap text-[16px] font-normal leading-[24px] text-text-primary">
@@ -49,7 +49,7 @@ export default function Screen45bParentAddchildRelation() {
                   <Art name="chevron-down" className="relative text-icon-default" />
                 </Tap>
                 <div
-                  className="absolute left-[0px] w-[171px] top-[52px] flex flex-col items-end pt-[4px] pb-[4px] pr-[4px] pl-[4px] bg-surface-card rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
+                  className="absolute left-[0px] w-full top-[52px] flex flex-col items-end pt-[4px] pb-[4px] pr-[4px] pl-[4px] bg-surface-card rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
                   style={{ boxShadow: '0px 8px 24px 0px var(--shadow-brand-14)' }}
                 >
                   <Tap

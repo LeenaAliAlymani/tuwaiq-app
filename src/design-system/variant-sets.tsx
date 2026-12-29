@@ -59,7 +59,7 @@ export const CountryCodeLargeSet: VariantSet = {
   ),
   'الحالة=مفتوح': ({ className, on, t, ic }) => (
     <>
-      <Tap on={on} className={cx(className, '')}>
+      <Tap on={on} className={cx(className, 'z-30')}>
         <Tap
           className="absolute left-[0px] w-[92px] top-[0px] h-[56px] flex justify-between items-center pr-[12px] pl-[12px] bg-surface-card rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-focus overflow-hidden"
           on={[change('country-code-large', 'الحالة=مغلق')]}
@@ -1273,7 +1273,7 @@ export const CountryCodeSet: VariantSet = {
   ),
   'الحالة=مفتوح': ({ className, on, t, ic }) => (
     <>
-      <Tap on={on} className={cx(className, '')}>
+      <Tap on={on} className={cx(className, 'z-30')}>
         <Tap
           className="absolute left-[0px] w-[92px] top-[0px] h-[48px] flex justify-between items-center pr-[12px] pl-[12px] bg-surface-card rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-focus overflow-hidden"
           on={[change('country-code', 'الحالة=مغلق')]}
@@ -2578,7 +2578,7 @@ export const RelationMenuSet: VariantSet = {
   'الحالة=مغلق': ({ className, ic }) => (
     <>
       <Tap on={[change('relation-menu', 'الحالة=مفتوح')]} className={cx(className, '')}>
-        <div className="absolute left-[0px] w-[171px] top-[0px] h-[48px] flex justify-between items-center pr-[12px] pl-[12px] bg-surface-card rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong overflow-hidden">
+        <div className="absolute left-[0px] w-full top-[0px] h-[48px] flex justify-between items-center pr-[12px] pl-[12px] bg-surface-card rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong overflow-hidden">
           <p className="shrink-0 text-right whitespace-nowrap text-[16px] font-normal leading-[24px] text-text-primary">
             <Value of="child/relation" />
           </p>
@@ -2589,9 +2589,9 @@ export const RelationMenuSet: VariantSet = {
   ),
   'الحالة=مفتوح': ({ className, on, t, ic }) => (
     <>
-      <Tap on={on} className={cx(className, '')}>
+      <Tap on={on} className={cx(className, 'z-30')}>
         <Tap
-          className="absolute left-[0px] w-[171px] top-[0px] h-[48px] flex justify-between items-center pr-[12px] pl-[12px] bg-surface-card rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-focus overflow-hidden"
+          className="absolute left-[0px] w-full top-[0px] h-[48px] flex justify-between items-center pr-[12px] pl-[12px] bg-surface-card rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-focus overflow-hidden"
           on={[change('relation-menu', 'الحالة=مغلق')]}
         >
           <p className="shrink-0 text-right whitespace-nowrap text-[16px] font-normal leading-[24px] text-text-primary">
@@ -2600,7 +2600,7 @@ export const RelationMenuSet: VariantSet = {
           <Art name={ic('إضافة / icon / chevron-down', 'chevron-down')} className="relative text-icon-default" />
         </Tap>
         <div
-          className="absolute left-[0px] w-[171px] top-[52px] flex flex-col items-end pt-[4px] pb-[4px] pr-[4px] pl-[4px] bg-surface-card rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
+          className="absolute left-[0px] w-full top-[52px] flex flex-col items-end pt-[4px] pb-[4px] pr-[4px] pl-[4px] bg-surface-card rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
           style={{ boxShadow: '0px 8px 24px 0px var(--shadow-brand-14)' }}
         >
           <Tap
@@ -2720,7 +2720,7 @@ export const ChildPickerSet: VariantSet = {
           </div>
         </div>
         <Tap
-          className="relative w-full shrink-0 flex gap-[12px] justify-start items-center pt-[12px] pb-[12px] pr-[12px] pl-[12px] bg-dependent-blue rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default"
+          className="relative w-full shrink-0 flex gap-[12px] justify-start items-center pt-[12px] pb-[12px] pr-[12px] pl-[12px] bg-p-dependent-theme-color rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default"
           data-camp="tuwaiq"
           on={[
             set('child/pick', 'فهد'),
@@ -2889,7 +2889,7 @@ export const ChildPickerSet: VariantSet = {
           </div>
         </Tap>
         <div
-          className="relative w-full shrink-0 flex gap-[12px] justify-start items-center pt-[12px] pb-[12px] pr-[12px] pl-[12px] bg-dependent-blue rounded-[12px] outline-[2px] outline-solid -outline-offset-[2px] outline-theme-accent"
+          className="relative w-full shrink-0 flex gap-[12px] justify-start items-center pt-[12px] pb-[12px] pr-[12px] pl-[12px] bg-p-dependent-theme-color rounded-[12px] outline-[2px] outline-solid -outline-offset-[2px] outline-theme-accent"
           data-camp="tuwaiq"
         >
           <div className="relative w-[40px] shrink-0 h-[40px] bg-[#b8a9ff] rounded-[11px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden">

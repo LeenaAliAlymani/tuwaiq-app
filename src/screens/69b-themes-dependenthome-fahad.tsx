@@ -90,12 +90,12 @@ export default function Screen69bThemesDependenthomeFahad() {
         </div>
       </div>
       <div className="relative w-full flex-1 min-h-0 flex flex-col gap-[20px] items-start pt-[20px] pr-[20px] pl-[20px] overflow-y-auto overscroll-contain scrollbar-none">
-        <div className="relative w-full shrink-0 flex flex-col gap-[12px] items-start pt-[20px] pb-[20px] pr-[20px] pl-[20px] bg-dependent-blue rounded-[20px] outline-[1px] outline-solid -outline-offset-[1px] outline-dependent-blue-motif overflow-hidden">
-          <div className="absolute right-[28px] w-[28px] top-[0px] h-[28px] bg-dependent-blue-motif rounded-[4px]" />
-          <div className="absolute right-[0px] w-[28px] top-[0px] h-[28px] bg-dependent-blue-motif rounded-[4px]" />
-          <div className="absolute left-[0px] w-[28px] top-[178px] h-[28px] bg-dependent-blue-motif rounded-[4px]" />
-          <div className="absolute left-[28px] w-[28px] top-[178px] h-[28px] bg-dependent-blue-motif rounded-[4px]" />
-          <div className="absolute left-[0px] w-[28px] top-[206px] h-[28px] bg-dependent-blue-motif rounded-[4px]" />
+        <div className="relative w-full shrink-0 flex flex-col gap-[12px] items-start pt-[20px] pb-[20px] pr-[20px] pl-[20px] bg-p-dependent-theme-color rounded-[20px] outline-[1px] outline-solid -outline-offset-[1px] outline-p-dependent-theme-motif overflow-hidden">
+          <div className="absolute right-[28px] w-[28px] top-[0px] h-[28px] bg-p-dependent-theme-motif rounded-[4px]" />
+          <div className="absolute right-[0px] w-[28px] top-[0px] h-[28px] bg-p-dependent-theme-motif rounded-[4px]" />
+          <div className="absolute left-[0px] w-[28px] top-[178px] h-[28px] bg-p-dependent-theme-motif rounded-[4px]" />
+          <div className="absolute left-[28px] w-[28px] top-[178px] h-[28px] bg-p-dependent-theme-motif rounded-[4px]" />
+          <div className="absolute left-[0px] w-[28px] top-[206px] h-[28px] bg-p-dependent-theme-motif rounded-[4px]" />
           <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-center">
             <p className="flex-1 min-w-0 text-right text-[14px] font-semibold leading-[20px] text-text-primary">معسكرك الحالي</p>
             <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-primary">باقي 21 يومًا</p>
@@ -132,7 +132,7 @@ export default function Screen69bThemesDependenthomeFahad() {
               open('00c-shared-toastoverlay', 'fade'),
             ]}
           >
-            <div className="relative w-[48px] h-[48px] shrink-0 flex justify-center items-center bg-dependent-blue rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-dependent-blue-motif">
+            <div className="relative w-[48px] h-[48px] shrink-0 flex justify-center items-center bg-p-dependent-theme-color rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-p-dependent-theme-motif">
               <div className="relative w-[24px] shrink-0 h-[24px]">
                 <Art name="vector-6" className="absolute left-[4px] top-[2px] text-icon-default" />
               </div>
@@ -161,10 +161,10 @@ export default function Screen69bThemesDependenthomeFahad() {
             a={[[set('nav/events-from', 'fahad'), set('user/home', 'dependent'), go('15-shared-keyevents-list', 'forward')]]}
           />
         </div>
-        <div className="relative w-full shrink-0 flex flex-col gap-[4px] items-start pt-[16px] pb-[16px] pr-[16px] pl-[16px] bg-dependent-blue rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-dependent-blue-motif overflow-hidden">
-          <div className="absolute left-[0px] w-[28px] top-[48px] h-[28px] bg-dependent-blue-motif rounded-[4px]" />
-          <div className="absolute left-[28px] w-[28px] top-[48px] h-[28px] bg-dependent-blue-motif rounded-[4px]" />
-          <div className="absolute left-[0px] w-[28px] top-[76px] h-[28px] bg-dependent-blue-motif rounded-[4px]" />
+        <div className="relative w-full shrink-0 flex flex-col gap-[4px] items-start pt-[16px] pb-[16px] pr-[16px] pl-[16px] bg-p-dependent-theme-color rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-p-dependent-theme-motif overflow-hidden">
+          <div className="absolute left-[0px] w-[28px] top-[48px] h-[28px] bg-p-dependent-theme-motif rounded-[4px]" />
+          <div className="absolute left-[28px] w-[28px] top-[48px] h-[28px] bg-p-dependent-theme-motif rounded-[4px]" />
+          <div className="absolute left-[0px] w-[28px] top-[76px] h-[28px] bg-p-dependent-theme-motif rounded-[4px]" />
           <p className="w-full shrink-0 relative text-right text-[14px] font-semibold leading-[20px] text-theme-text">محطتك القادمة</p>
           <p className="w-full shrink-0 relative text-right text-[16px] font-semibold leading-[24px] text-text-primary">الأسبوع 2</p>
           <p className="w-full shrink-0 relative text-right text-[14px] font-normal leading-[20px] text-text-secondary-on-soft">

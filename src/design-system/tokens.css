@@ -80,6 +80,9 @@
   --dependent-blue: #e4ebfa;
   --dependent-blue-motif: #d2d8eb;
   --dependent-lavender: #f9f7fe;
+  --dependent-pink-motif: #e4d3dc;
+  --dependent-cream-motif: #e5dbd2;
+  --dependent-lavender-motif: #e5e3ef;
   --art-light-mint: #4aded1;
   --art-light-violet: #a880fa;
   --art-qr-panel: #2a1c6b;
@@ -162,6 +165,9 @@
   --dependent-blue: #242132;
   --dependent-blue-motif: #221e2f;
   --dependent-lavender: #282333;
+  --dependent-pink-motif: #251d2c;
+  --dependent-cream-motif: #251f2a;
+  --dependent-lavender-motif: #252030;
   --art-qr-tile: #cfc6ea;
   --surface-avatar-plate: #cfc6ea;
   --shadow-brand-12: #0000003d;
