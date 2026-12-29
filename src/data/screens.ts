@@ -1,5 +1,9 @@
 /** فهرس الواجهات */
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
+import { preloadable } from '../lib/preloadable';
+
+/** الشاشة التالية للسبلاش: تُجهَّز أثناءه لأن الانتقال إليها فوري */
+export const onboardingIntro = preloadable(() => import('../screens/01-onboarding-intro'));
 
 export interface ScreenEntry {
   title: string;
@@ -44,7 +48,7 @@ export const screens: Record<string, ScreenEntry> = {
     title: '01 · التعريف — صورة التخرج',
     figma: '315:56397',
     overlay: false,
-    component: lazy(() => import('../screens/01-onboarding-intro')),
+    component: onboardingIntro,
   },
   '01b-firstlaunch-onboarding-academyoffer': {
     title: '01b-FirstLaunch-Onboarding-AcademyOffer',
