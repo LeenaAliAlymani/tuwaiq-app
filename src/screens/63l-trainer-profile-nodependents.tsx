@@ -102,7 +102,11 @@ export default function Screen63lTrainerProfileNodependents() {
         </div>
         <div className="relative w-full h-[168px] shrink-0 overflow-hidden" />
       </div>
-      <AssistantButton v="default-2" className="absolute left-[20px] w-[56px] bottom-[calc(96px+var(--sab))] h-[56px]" />
+      <AssistantButton
+        v="default"
+        className="absolute left-[20px] w-[56px] bottom-[calc(96px+var(--sab))] h-[56px]"
+        a={[[set('nav/assistant-from', 'profile'), go('70-trainer-assistant-start', 'forward')]]}
+      />
       <TabBar
         active={3}
         items={[

@@ -1,7 +1,25 @@
 /** 10d-Shared-Search-Results — Figma 619:28557 */
-import { Art, Screen, ClearField, StatusBarSpace, Swap, Tap, TextField, img } from '../ui';
-import { change, go, set } from '../lib/actions';
-import { FieldCyber, StatusTag, TopBar } from '../design-system/components';
+import { Art, Screen, StatusBarSpace, Swap, Tap, ClearField, TextField } from '../ui';
+import { go, set, change } from '../lib/actions';
+import { FieldData, FieldApps, StatusTag, TopBar } from '../design-system/components';
+
+const results = [
+  { Cover: FieldData, v: 'default', kind: 'معسكر', title: 'معسكر هندسة الذكاء الاصطناعي', meta: '21 أسبوعًا، يبدأ الأحد 14 مارس' },
+  {
+    Cover: FieldApps,
+    v: 'default',
+    kind: 'معسكر',
+    title: 'معسكر استخدام الذكاء الاصطناعي في تطوير تطبيقات الويب',
+    meta: '14 أسبوعًا، يبدأ الأحد 14 فبراير',
+  },
+  {
+    Cover: FieldData,
+    v: 'default',
+    kind: 'لقاء',
+    title: 'لقاء وكلاء الذكاء الاصطناعي: الجيل التنفيذي الجديد',
+    meta: 'يوم واحد، الأربعاء 6 يناير',
+  },
+] as const;
 
 export default function Screen10dSharedSearchResults() {
   return (
@@ -18,7 +36,7 @@ export default function Screen10dSharedSearchResults() {
           <Art name="search" className="relative text-icon-default" />
           <TextField
             id={'search|activity'}
-            value={'الأمن السيبراني'}
+            value={'الذكاء الاصطناعي'}
             label={'بحث'}
             search
             className="text-right text-[16px] font-normal leading-[24px]"
@@ -89,50 +107,20 @@ export default function Screen10dSharedSearchResults() {
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[12px] items-end overflow-hidden">
           <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">3 نتائج</p>
-          <Tap
-            className="relative w-full shrink-0 flex gap-[12px] justify-end items-center pt-[12px] pb-[12px] pr-[12px] pl-[12px] bg-surface-card rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
-            on={[set('nav/details-from', 'search'), go('13-visitor-activitydetails-open', 'forward')]}
-          >
-            <FieldCyber v="default-2" className="relative w-[84px] shrink-0 h-[84px]" />
-            <div className="relative flex-1 min-w-0 flex flex-col gap-[4px] items-start overflow-hidden">
-              <StatusTag v="brand" className="relative h-[24px] shrink-0" t={['برنامج']} />
-              <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">
-                برنامج مقدمة في الأمن السيبراني
-              </p>
-              <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
-                أسبوعان، يبدأ الأحد 14 مارس
-              </p>
-            </div>
-          </Tap>
-          <Tap
-            className="relative w-full shrink-0 flex gap-[12px] justify-end items-center pt-[12px] pb-[12px] pr-[12px] pl-[12px] bg-surface-card rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
-            on={[set('nav/details-from', 'search'), go('13-visitor-activitydetails-open', 'forward')]}
-          >
-            <FieldCyber v="default-2" className="relative w-[84px] shrink-0 h-[84px]" />
-            <div className="relative flex-1 min-w-0 flex flex-col gap-[4px] items-start overflow-hidden">
-              <StatusTag v="brand" className="relative h-[24px] shrink-0" t={['معسكر']} />
-              <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">معسكر الأمن السيبراني</p>
-              <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
-                14 أسبوعًا، يبدأ الأحد 14 فبراير
-              </p>
-            </div>
-          </Tap>
-          <Tap
-            className="relative w-full shrink-0 flex gap-[12px] justify-end items-center pt-[12px] pb-[12px] pr-[12px] pl-[12px] bg-surface-card rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
-            on={[set('nav/details-from', 'search'), go('15b-shared-exhibition-details', 'forward')]}
-          >
-            <div
-              className="relative w-[84px] shrink-0 h-[84px] rounded-[12px]"
-              style={{ background: `url(${img('saif-expo')}) center / cover no-repeat` }}
-            />
-            <div className="relative flex-1 min-w-0 flex flex-col gap-[4px] items-start overflow-hidden">
-              <StatusTag v="brand" className="relative h-[24px] shrink-0" t={['فعالية']} />
-              <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">معرض سيف</p>
-              <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
-                معرض ومسابقة الأمن والابتكار
-              </p>
-            </div>
-          </Tap>
+          {results.map((r) => (
+            <Tap
+              key={r.title}
+              className="relative w-full min-h-[110px] shrink-0 flex gap-[12px] items-center pt-[12px] pb-[12px] pr-[12px] pl-[12px] bg-surface-card rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
+              on={[set('nav/details-from', 'search'), go('13-visitor-activitydetails-open', 'forward')]}
+            >
+              <r.Cover v={r.v} className="relative w-[84px] shrink-0 h-[84px]" />
+              <div className="relative flex-1 min-w-0 flex flex-col gap-[4px] items-start">
+                <StatusTag v="brand" className="relative h-[24px] shrink-0" t={[r.kind]} />
+                <p className="w-full truncate text-right text-[16px] font-semibold leading-[24px] text-text-primary">{r.title}</p>
+                <p className="w-full text-right text-[14px] font-normal leading-[20px] text-text-secondary">{r.meta}</p>
+              </div>
+            </Tap>
+          ))}
         </div>
         <div className="relative w-full h-[24px] shrink-0 overflow-hidden" />
       </div>

@@ -1,6 +1,6 @@
 /** 63k2-Profile-CV-Abdullah — Figma 650:31476 */
-import { Art, Screen, StatusBarSpace, TabBar } from '../ui';
-import { go, ref, when, eq, neq, and } from '../lib/actions';
+import { Art, Screen, StatusBarSpace, Tap } from '../ui';
+import { go, when, url, ref, eq } from '../lib/actions';
 import { AvatarCharacter, StatusTag, TopBar } from '../design-system/components';
 
 export default function Screen63k2ProfileCvAbdullah() {
@@ -62,54 +62,17 @@ export default function Screen63k2ProfileCvAbdullah() {
             <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">أكاديمية طويق، 2026</p>
           </div>
         </div>
-        <div className="relative w-full h-[112px] shrink-0 overflow-hidden" />
+        <div className="relative w-full h-[24px] shrink-0 overflow-hidden" />
       </div>
-      <TabBar
-        active={3}
-        items={[
-          {
-            label: 'الرئيسية',
-            icon: 'house',
-            on: [
-              when([eq(ref('user/home'), 'guest'), [go('09-guest-home', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainee'), [go('23-trainee-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'parent'), [go('44-shared-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainer'), [go('50-trainer-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'graduate'), [go('39-graduate-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'exec'), [go('59-executive-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'applicant'), [go('20b-applicant-home-status', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'dependent'), [go('49-dependent-home-under18-assumption', 'fade')]], [true, []]),
-            ],
-          },
-          { label: 'اكتشف', icon: 'compass', on: [go('10-visitor-activities-all', 'fade')] },
-          {
-            label: 'مبادراتي',
-            icon: 'route',
-            on: [
-              when([eq(ref('user/home'), 'guest'), [go('09d-guest-journeys', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainee'), [go('63b2-trainee-journeys-shahad', 'fade')]], [true, []]),
-              when(
-                [and(neq(ref('user/home'), 'guest'), neq(ref('user/home'), 'trainee')), [go('63b-shared-journeys-default', 'fade')]],
-                [true, []],
-              ),
-            ],
-          },
-          {
-            label: 'حسابي',
-            icon: 'user',
-            on: [
-              when([eq(ref('user/home'), 'guest'), [go('09e-guest-profile', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainee'), [go('63a-trainee-profile-star', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'parent'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainer'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'graduate'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'exec'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'applicant'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'dependent'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-            ],
-          },
-        ]}
-      />
+      <div className="relative w-full shrink-0 bleed-bar pt-[12px] pb-[24px] pr-[20px] pl-[20px] bg-surface-sheet outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
+        <Tap
+          className="relative w-full min-h-[48px] flex gap-[8px] justify-center items-center bg-action-primary rounded-[12px]"
+          on={[url('https://tuwaiq.edu.sa/')]}
+        >
+          <Art name="globe-20" className="relative text-text-on-action" />
+          <p className="whitespace-nowrap text-[16px] font-semibold leading-[24px] text-text-on-action">تعديل السيرة على الموقع</p>
+        </Tap>
+      </div>
     </Screen>
   );
 }

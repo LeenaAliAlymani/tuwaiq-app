@@ -1,6 +1,6 @@
 /** 09-Visitor-Home-Error — Figma 192:7755 */
 import { Art, Screen, TabBar } from '../ui';
-import { go, ref, set, when, eq, neq, and } from '../lib/actions';
+import { go, set, when, ref, eq, neq, and } from '../lib/actions';
 import { ArtOffline, AssistantButton, Button, HomeHeader } from '../design-system/components';
 
 export default function Screen09VisitorHomeError() {
@@ -29,7 +29,7 @@ export default function Screen09VisitorHomeError() {
       <AssistantButton
         v="default"
         className="absolute left-[20px] w-[56px] bottom-[calc(96px+var(--sab))] h-[56px]"
-        a={[[set('nav/assistant-from', 'guest-error'), go('70-trainee-assistant-start', 'forward')]]}
+        a={[[set('nav/assistant-from', 'guest-error'), go('70-guest-assistant-start', 'forward')]]}
       />
       <TabBar
         active={0}

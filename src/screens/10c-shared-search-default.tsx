@@ -22,7 +22,7 @@ export default function Screen10cSharedSearchDefault() {
           ],
         ]}
       />
-      <div className="relative w-full h-[0px] shrink-0 flex flex-col gap-[20px] items-start pt-[4px] pr-[20px] pl-[20px] overflow-y-auto overscroll-contain scrollbar-none">
+      <div className="relative w-full flex-1 min-h-0 flex flex-col gap-[20px] items-start pt-[4px] pr-[20px] pl-[20px] overflow-y-auto overscroll-contain scrollbar-none">
         <div
           className="relative w-full min-h-[48px] shrink-0 flex gap-[8px] justify-start items-center pr-[16px] pl-[16px] bg-surface-sheet rounded-full outline-[1px] outline-solid -outline-offset-[1px] outline-border-focus overflow-hidden"
           style={{ boxShadow: '0px 0px 0px 2px var(--border-focus)' }}
@@ -105,7 +105,7 @@ export default function Screen10cSharedSearchDefault() {
           <ListRow
             v="chevron"
             className="relative w-full shrink-0"
-            t={['الأمن السيبراني']}
+            t={['الذكاء الاصطناعي']}
             a={[[go('10d-shared-search-results', 'fade')]]}
           />
           <ListRow

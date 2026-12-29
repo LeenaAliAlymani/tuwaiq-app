@@ -1,7 +1,8 @@
 /** 63b2-Trainee-Journeys-Shahad — Figma 976:38594 */
-import { Art, Screen, Show, StatusBarSpace, Swap, TabBar, Tap } from '../ui';
-import { go, mode, open, set } from '../lib/actions';
+import { Art, Screen, StatusBarSpace, Show, Swap, TabBar, Tap } from '../ui';
+import { go, open, set, mode } from '../lib/actions';
 import { AssistantButton } from '../design-system/components';
+import { openAssistant } from '../data/assistant';
 
 export default function Screen63b2TraineeJourneysShahad() {
   return (
@@ -406,7 +407,7 @@ export default function Screen63b2TraineeJourneysShahad() {
       <AssistantButton
         v="default"
         className="absolute left-[20px] w-[56px] bottom-[calc(96px+var(--sab))] h-[56px]"
-        a={[[set('nav/assistant-from', 'journeys'), go('70-trainee-assistant-start', 'forward')]]}
+        a={[[set('nav/assistant-from', 'journeys'), ...openAssistant()]]}
       />
       <TabBar
         active={2}

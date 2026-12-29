@@ -12,7 +12,7 @@ export function StreakText({ part }: { part: Part }) {
   const next = done ? count : count + 1;
   const text: Record<Part, string> = {
     title: daysText(count),
-    hint: done ? 'أكملت يومك، عُد غدًا' : count === 6 ? 'لا تقطع السلسلة، كمّل يومك السابع' : 'لا تقطع السلسلة، كمّل يومك',
+    hint: done ? 'جاوبت سؤال اليوم، نشوفك بكرة' : count === 6 ? 'لا تقطع السلسلة، كمّل يومك السابع' : 'لا تقطع السلسلة، كمّل يومك',
     question: done ? 'أجبت سؤال اليوم' : 'سؤال اليوم جاهز',
     questionHint: done ? 'سؤال جديد ينتظرك غدًا' : 'دقيقة وحدة وتكمّل سلسلتك',
     cta: done ? 'تم' : 'ابدأ',

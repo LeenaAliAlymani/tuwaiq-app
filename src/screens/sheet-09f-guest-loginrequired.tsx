@@ -1,6 +1,6 @@
 /** Overlay / 09f-Guest-LoginRequired — Figma 852:37112 */
 import { Art, Screen, Tap } from '../ui';
-import { close, go, ref, swap, when, eq } from '../lib/actions';
+import { go, swap, close, set, when, ref, eq } from '../lib/actions';
 import { ArtLoadError, Button } from '../design-system/components';
 
 export default function ScreenSheet09fGuestLoginrequired() {
@@ -37,7 +37,7 @@ export default function ScreenSheet09fGuestLoginrequired() {
               v="primary-default-full"
               className="relative w-full min-h-[48px] shrink-0"
               t={['تسجيل الدخول']}
-              a={[[go('07-login-default', 'fade')]]}
+              a={[[set('nav/after-login', ref('nav/login-from')), go('07-login-default', 'fade')]]}
             />
             <Button
               v="secondary-default-full"

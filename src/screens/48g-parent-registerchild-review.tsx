@@ -1,7 +1,7 @@
 /** 48g-Parent-RegisterChild-Review — Figma 778:18899 */
 import { Art, Screen, StatusBarSpace, Swap, Tap } from '../ui';
-import { go, open, ref, set, when, eq } from '../lib/actions';
-import { FormSteps, TopBar } from '../design-system/components';
+import { go, open, set, when, ref, eq } from '../lib/actions';
+import { TopBar } from '../design-system/components';
 
 export default function Screen48gParentRegisterchildReview() {
   return (
@@ -13,10 +13,12 @@ export default function Screen48gParentRegisterchildReview() {
         v="none"
         className="relative w-full min-h-[56px] shrink-0"
         t={['مراجعة التسجيل']}
-        a={[[go('48f-parent-registerchild-step1', 'back')]]}
+        a={[[go('48-parent-registerchild-default', 'back')]]}
       />
       <div className="relative w-full flex-1 min-h-0 card-grid flex flex-col gap-[16px] items-start pt-[4px] pr-[20px] pl-[20px] overflow-y-auto overscroll-contain scrollbar-none">
-        <FormSteps v="3" className="relative w-full shrink-0" t={['الخطوة 2 من 2']} />
+        <p className="w-full shrink-0 text-right text-[16px] font-normal leading-[24px] text-text-secondary">
+          أخذنا البيانات من حساب نورة، فلا تحتاج إلى إدخالها.
+        </p>
         <div className="relative w-full shrink-0 card-cell flex flex-col gap-[4px] items-start pt-[16px] pb-[16px] pr-[16px] pl-[16px] bg-surface-sheet rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
           <div className="relative w-full shrink-0 flex gap-[12px] justify-start items-center">
             <Art name="chart-48" className="relative text-icon-default" />
@@ -46,7 +48,6 @@ export default function Screen48gParentRegisterchildReview() {
         <div className="relative w-full shrink-0 card-cell flex flex-col items-start pt-[4px] pb-[12px] pr-[16px] pl-[16px] bg-surface-sheet rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
           <div className="relative w-full min-h-[44px] shrink-0 flex gap-[8px] justify-start items-center">
             <p className="flex-1 min-w-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">بيانات التواصل</p>
-            <Art name="pencil" className="relative text-text-action" />
           </div>
           <div className="relative w-full shrink-0 min-h-[40px] flex gap-[12px] justify-start items-center">
             <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-normal leading-[20px] text-text-secondary">الاسم</p>
@@ -66,7 +67,6 @@ export default function Screen48gParentRegisterchildReview() {
         <div className="relative w-full shrink-0 card-cell flex flex-col items-start pt-[4px] pb-[12px] pr-[16px] pl-[16px] bg-surface-sheet rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
           <div className="relative w-full min-h-[44px] shrink-0 flex gap-[8px] justify-start items-center">
             <p className="flex-1 min-w-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">المرحلة والخبرة</p>
-            <Art name="pencil" className="relative text-text-action" />
           </div>
           <div className="relative w-full shrink-0 min-h-[40px] flex gap-[12px] justify-start items-center">
             <p className="shrink-0 text-right whitespace-nowrap text-[14px] font-normal leading-[20px] text-text-secondary">المرحلة</p>

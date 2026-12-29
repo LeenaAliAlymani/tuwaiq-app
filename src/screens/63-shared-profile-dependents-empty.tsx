@@ -1,6 +1,6 @@
 /** 63-Shared-Profile-Dependents-Empty — Figma 192:14658 */
 import { Art, Screen, StatusBarSpace, TabBar, Tap } from '../ui';
-import { go, ref, set, when, eq, neq, and } from '../lib/actions';
+import { go, set, when, ref, eq, neq, and } from '../lib/actions';
 import { ArtPeople, AssistantButton, Button } from '../design-system/components';
 
 export default function Screen63SharedProfileDependentsEmpty() {
@@ -36,7 +36,7 @@ export default function Screen63SharedProfileDependentsEmpty() {
       <AssistantButton
         v="default"
         className="absolute left-[20px] w-[56px] bottom-[calc(96px+var(--sab))] h-[56px]"
-        a={[[set('nav/assistant-from', 'dep-empty'), go('70-trainee-assistant-start', 'forward')]]}
+        a={[[set('nav/assistant-from', 'dep-empty'), go('70-parent-assistant-start', 'forward')]]}
       />
       <TabBar
         active={3}

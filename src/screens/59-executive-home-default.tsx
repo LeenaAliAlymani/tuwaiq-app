@@ -1,7 +1,10 @@
 /** 59-Executive-Home-Default — Figma 169:4197 */
 import { Art, Screen, StatusBarSpace, Swap, TabBar, Tap, img } from '../ui';
-import { change, go, open, set } from '../lib/actions';
-import { AssistantButton, Button, CoverAi, SectionHeader, StatusTag } from '../design-system/components';
+import { go, open, set, change } from '../lib/actions';
+import { AssistantButton, CoverAi, SectionHeader, StatusTag } from '../design-system/components';
+import { ExpoRail } from '../ui/ExpoRail';
+import { EventsRail } from '../ui/WeekEvents';
+import { HeaderChevron } from '../ui/HeaderChevron';
 
 export default function Screen59ExecutiveHomeDefault() {
   return (
@@ -80,6 +83,7 @@ export default function Screen59ExecutiveHomeDefault() {
               </div>
             </Swap>
           </Tap>
+          <HeaderChevron />
           <Tap
             className="relative flex-1 min-w-0 flex flex-col items-start"
             on={[set('nav/single-from', 'exec'), set('user/name', 'سلطان'), open('sheet-44d-shared-accountswitcher-single', 'sheet')]}
@@ -185,155 +189,10 @@ export default function Screen59ExecutiveHomeDefault() {
               a={[[set('nav/events-from', 'exec'), set('user/home', 'exec'), go('15-shared-keyevents-list', 'forward')]]}
             />
           </div>
-          <div className="relative w-full shrink-0 flex gap-[12px] items-start pt-[4px] pb-[8px] pr-[20px] pl-[20px] overflow-x-auto overflow-y-hidden scrollbar-none snap-x">
-            <Tap
-              className="relative w-[296px] shrink-0 min-h-[200px] flex flex-col gap-[14px] items-start pt-[18px] pb-[18px] pr-[18px] pl-[18px] bg-surface-base rounded-[20px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
-              on={[set('nav/events-from', 'exec'), set('user/home', 'exec'), go('23e-trainee-featuredofweek', 'forward')]}
-            >
-              <div className="absolute left-[250px] w-[30px] top-[6px] h-[30px] bg-surface-brand-soft rounded-[4px]" />
-              <div className="absolute left-[226px] w-[18px] top-[30px] h-[18px] bg-surface-brand-soft rounded-[4px]" />
-              <div className="absolute left-[8px] w-[24px] top-[150px] h-[24px] bg-surface-brand-soft rounded-[4px]" />
-              <div className="relative w-full shrink-0 flex justify-between items-end overflow-hidden">
-                <div className="relative shrink-0 flex flex-col items-start overflow-hidden">
-                  <p className="shrink-0 text-right whitespace-nowrap text-[13px] font-medium leading-[20px] text-text-action">
-                    طلاب المعسكرات
-                  </p>
-                  <p className="shrink-0 text-right whitespace-nowrap text-[24px] font-bold leading-[32px] text-text-action">المتميزين</p>
-                </div>
-                <div className="relative shrink-0 flex justify-end items-start pt-[4px] pb-[4px] pr-[12px] pl-[12px] bg-action-primary rounded-[10px] overflow-hidden">
-                  <p className="shrink-0 text-right whitespace-nowrap text-[12px] font-medium leading-[20px] text-text-on-action">
-                    20 - 24 ديسمبر
-                  </p>
-                </div>
-              </div>
-              <div className="relative w-full shrink-0 flex gap-[8px] justify-end items-start pt-[14px]">
-                <div className="relative flex-1 min-w-0 flex flex-col items-start pt-[24px] pb-[10px] pr-[8px] pl-[8px] bg-surface-brand-soft rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-action-primary">
-                  <p className="shrink-0 relative text-right whitespace-nowrap text-[11px] font-normal leading-[16px] text-text-secondary">
-                    المصممة
-                  </p>
-                  <p className="shrink-0 relative text-right whitespace-nowrap text-[15px] font-bold leading-[22px] text-text-primary">
-                    سارة
-                  </p>
-                  <div
-                    className="absolute origin-top-left w-[36px] h-[36px] left-[36.67px] top-[-18px] bg-type-meet rounded-[11px] overflow-hidden"
-                    style={{ transform: 'matrix(0.99, -0.14, 0.14, 0.99, 0, 0)' }}
-                  >
-                    <div
-                      className="absolute left-[1.5px] w-[33px] top-[3px] h-[33px]"
-                      style={{ background: `url(${img('girls-avatars')}) 99.61% 99.85% / 204.08% 207.38% no-repeat` }}
-                    />
-                  </div>
-                </div>
-                <div className="relative flex-1 min-w-0 flex flex-col items-start pt-[24px] pb-[10px] pr-[8px] pl-[8px] bg-surface-brand-soft rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-action-primary">
-                  <p className="shrink-0 relative text-right whitespace-nowrap text-[11px] font-normal leading-[16px] text-text-secondary">
-                    المصممة
-                  </p>
-                  <p className="shrink-0 relative text-right whitespace-nowrap text-[15px] font-bold leading-[22px] text-text-primary">
-                    لمى
-                  </p>
-                  <div
-                    className="absolute origin-top-left w-[36px] h-[36px] left-[36.67px] top-[-18px] bg-type-program rounded-[11px] overflow-hidden"
-                    style={{ transform: 'matrix(0.99, 0.14, -0.14, 0.99, 0, 0)' }}
-                  >
-                    <div
-                      className="absolute left-[1.5px] w-[33px] top-[3px] h-[33px]"
-                      style={{ background: `url(${img('girls-avatars')}) 99.61% 0% / 204.08% 207.38% no-repeat` }}
-                    />
-                  </div>
-                </div>
-                <div className="relative flex-1 min-w-0 flex flex-col items-start pt-[24px] pb-[10px] pr-[8px] pl-[8px] bg-surface-brand-soft rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-action-primary">
-                  <p className="shrink-0 relative text-right whitespace-nowrap text-[11px] font-normal leading-[16px] text-text-secondary">
-                    المصممة
-                  </p>
-                  <p className="shrink-0 relative text-right whitespace-nowrap text-[15px] font-bold leading-[22px] text-text-primary">
-                    لينا
-                  </p>
-                  <div
-                    className="absolute origin-top-left w-[36px] h-[36px] left-[36.67px] top-[-18px] bg-type-camp rounded-[11px] overflow-hidden"
-                    style={{ transform: 'matrix(0.99, -0.14, 0.14, 0.99, 0, 0)' }}
-                  >
-                    <div
-                      className="absolute left-[1.5px] w-[33px] top-[3px] h-[33px]"
-                      style={{ background: `url(${img('girls-avatars')}) 0% 99.85% / 204.08% 207.38% no-repeat` }}
-                    />
-                  </div>
-                </div>
-              </div>
-            </Tap>
-            <Tap
-              className="relative w-[296px] shrink-0 min-h-[200px] flex flex-col gap-[8px] items-start pt-[20px] pb-[20px] pr-[20px] pl-[20px] bg-surface-brand-strong rounded-[20px] overflow-hidden"
-              on={[set('nav/events-from', 'exec'), set('user/home', 'exec'), go('15-shared-keyevents-list', 'forward')]}
-            >
-              <div className="absolute left-[22px] w-[22px] top-[22px] h-[22px] bg-surface-motif-on-brand rounded-[4px] opacity-[0.8]" />
-              <div className="absolute left-[46px] w-[18px] top-[40px] h-[18px] bg-surface-motif-on-brand rounded-[4px] opacity-[0.8]" />
-              <div className="absolute left-[24px] w-[26px] top-[62px] h-[26px] bg-surface-motif-on-brand rounded-[4px] opacity-[0.8]" />
-              <div className="relative shrink-0 flex justify-end items-start pt-[2px] pb-[2px] pr-[10px] pl-[10px] bg-surface-motif-on-brand rounded-[6px] overflow-hidden">
-                <p className="shrink-0 text-right whitespace-nowrap text-[12px] font-medium leading-[20px] text-text-on-action">لقاء</p>
-              </div>
-              <p className="w-[256px] shrink-0 relative text-right text-[18px] font-bold leading-[28px] text-text-on-action">
-                لقاء خريجي الأمن السيبراني
-              </p>
-              <div className="relative w-full flex-1 min-h-0 overflow-hidden" />
-              <p className="w-[256px] shrink-0 relative text-right text-[14px] font-normal leading-[22px] text-text-on-brand-muted">
-                الخميس · 7:00 م · المسرح
-              </p>
-            </Tap>
-            <Tap
-              className="relative w-[296px] shrink-0 min-h-[200px] flex flex-col gap-[8px] items-start pt-[20px] pb-[20px] pr-[20px] pl-[20px] bg-theme-teal-soft rounded-[20px] overflow-hidden"
-              on={[set('nav/events-from', 'exec'), set('user/home', 'exec'), go('15-shared-keyevents-list', 'forward')]}
-            >
-              <div className="absolute left-[22px] w-[22px] top-[22px] h-[22px] bg-surface-card rounded-[4px] opacity-[0.8]" />
-              <div className="absolute left-[46px] w-[18px] top-[40px] h-[18px] bg-surface-card rounded-[4px] opacity-[0.8]" />
-              <div className="absolute left-[24px] w-[26px] top-[62px] h-[26px] bg-surface-card rounded-[4px] opacity-[0.8]" />
-              <div className="relative shrink-0 flex justify-end items-start pt-[2px] pb-[2px] pr-[10px] pl-[10px] bg-surface-card rounded-[6px] overflow-hidden">
-                <p className="shrink-0 text-right whitespace-nowrap text-[12px] font-medium leading-[20px] text-theme-teal-text">معرض</p>
-              </div>
-              <p className="w-[256px] shrink-0 relative text-right text-[18px] font-bold leading-[28px] text-theme-teal-text">
-                معرض مشاريع الخريجين
-              </p>
-              <div className="relative w-full flex-1 min-h-0 overflow-hidden" />
-              <p className="w-[256px] shrink-0 relative text-right text-[14px] font-normal leading-[22px] text-text-secondary">
-                الأحد · 4:00 م · بهو المقر الرئيسي
-              </p>
-            </Tap>
-            <Tap
-              className="relative w-[296px] shrink-0 min-h-[200px] flex flex-col gap-[8px] items-start pt-[20px] pb-[20px] pr-[20px] pl-[20px] bg-theme-blue-soft rounded-[20px] overflow-hidden"
-              on={[set('nav/events-from', 'exec'), set('user/home', 'exec'), go('15-shared-keyevents-list', 'forward')]}
-            >
-              <div className="absolute left-[22px] w-[22px] top-[22px] h-[22px] bg-surface-card rounded-[4px] opacity-[0.8]" />
-              <div className="absolute left-[46px] w-[18px] top-[40px] h-[18px] bg-surface-card rounded-[4px] opacity-[0.8]" />
-              <div className="absolute left-[24px] w-[26px] top-[62px] h-[26px] bg-surface-card rounded-[4px] opacity-[0.8]" />
-              <div className="relative shrink-0 flex justify-end items-start pt-[2px] pb-[2px] pr-[10px] pl-[10px] bg-surface-card rounded-[6px] overflow-hidden">
-                <p className="shrink-0 text-right whitespace-nowrap text-[12px] font-medium leading-[20px] text-theme-blue-text">فعالية</p>
-              </div>
-              <p className="w-[256px] shrink-0 relative text-right text-[18px] font-bold leading-[28px] text-theme-blue-text">
-                ورشة مفتوحة: مقدمة في النمذجة
-              </p>
-              <div className="relative w-full flex-1 min-h-0 overflow-hidden" />
-              <p className="w-[256px] shrink-0 relative text-right text-[14px] font-normal leading-[22px] text-text-secondary">
-                الثلاثاء · 10:00 ص · القاعة 2
-              </p>
-            </Tap>
-            <Tap
-              className="relative w-[296px] shrink-0 min-h-[200px] flex flex-col gap-[8px] items-start pt-[20px] pb-[20px] pr-[20px] pl-[20px] bg-theme-rose-soft rounded-[20px] overflow-hidden"
-              on={[set('nav/events-from', 'exec'), set('user/home', 'exec'), go('15-shared-keyevents-list', 'forward')]}
-            >
-              <div className="absolute left-[22px] w-[22px] top-[22px] h-[22px] bg-surface-card rounded-[4px] opacity-[0.8]" />
-              <div className="absolute left-[46px] w-[18px] top-[40px] h-[18px] bg-surface-card rounded-[4px] opacity-[0.8]" />
-              <div className="absolute left-[24px] w-[26px] top-[62px] h-[26px] bg-surface-card rounded-[4px] opacity-[0.8]" />
-              <div className="relative shrink-0 flex justify-end items-start pt-[2px] pb-[2px] pr-[10px] pl-[10px] bg-surface-card rounded-[6px] overflow-hidden">
-                <p className="shrink-0 text-right whitespace-nowrap text-[12px] font-medium leading-[20px] text-theme-rose-text">إعلان</p>
-              </div>
-              <p className="w-[256px] shrink-0 relative text-right text-[18px] font-bold leading-[28px] text-theme-rose-text">
-                تغيّر مكان ورشة اليوم
-              </p>
-              <div className="relative w-full flex-1 min-h-0 overflow-hidden" />
-              <p className="w-[256px] shrink-0 relative text-right text-[14px] font-normal leading-[22px] text-text-secondary">
-                انتقلت الورشة إلى القاعة 5 بدلًا من القاعة 3
-              </p>
-            </Tap>
-          </div>
-          <Art name="shape-12" className="relative shrink-0" />
+          <EventsRail
+            onFeatured={[set('nav/events-from', 'exec'), set('user/home', 'exec'), go('23e-trainee-featuredofweek', 'forward')]}
+            onEvent={[set('nav/events-from', 'exec'), set('user/home', 'exec'), go('15-shared-keyevents-list', 'forward')]}
+          />
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-end">
           <div className="relative w-full shrink-0 flex flex-col items-end pr-[20px] pl-[20px] overflow-hidden">
@@ -344,57 +203,14 @@ export default function Screen59ExecutiveHomeDefault() {
               a={[[set('nav/events-from', 'exec'), set('user/home', 'exec'), go('15-shared-keyevents-list', 'forward')]]}
             />
           </div>
-          <div className="relative w-full shrink-0 flex gap-[12px] items-start pt-[4px] pb-[8px] pr-[20px] pl-[20px] overflow-x-auto overflow-y-hidden scrollbar-none snap-x">
-            <Tap
-              className="relative w-[296px] shrink-0 self-stretch flex flex-col items-end bg-surface-card rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
-              on={[
-                set('user/name', 'سلطان'),
-                set('nav/details-from', 'home'),
-                set('user/home', 'exec'),
-                go('15b-shared-exhibition-details', 'forward'),
-              ]}
-            >
-              <div
-                className="relative w-full h-[198px] shrink-0"
-                style={{ background: `url(${img('saif-expo')}) center / cover no-repeat` }}
-              />
-              <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-end pt-[16px] pb-[16px] pr-[16px] pl-[16px] overflow-hidden">
-                <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-start overflow-hidden">
-                  <StatusTag v="brand" className="relative shrink-0 h-[24px]" t={['معرض']} />
-                  <StatusTag v="success" className="relative shrink-0 h-[24px]" t={['متاح التسجيل']} />
-                </div>
-                <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">معرض سيف</p>
-                <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
-                  معرض ومسابقة الأمن والابتكار، حضوري في الرياض
-                </p>
-                <Button v="primary-default-full-2" className="relative w-full min-h-[48px] shrink-0" t={['سجّل حضورك']} />
-              </div>
-            </Tap>
-            <Tap
-              className="relative w-[296px] shrink-0 self-stretch flex flex-col items-end bg-surface-card rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
-              on={[
-                set('user/name', 'سلطان'),
-                set('nav/details-from', 'home'),
-                set('user/home', 'exec'),
-                go('15b-shared-exhibition-details', 'forward'),
-              ]}
-            >
-              <div className="relative w-full h-[198px] shrink-0 bg-surface-brand-strong" />
-              <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-end pt-[16px] pb-[16px] pr-[16px] pl-[16px] overflow-hidden">
-                <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-start overflow-hidden">
-                  <StatusTag v="brand" className="relative shrink-0 h-[24px]" t={['هاكاثون']} />
-                  <StatusTag v="success" className="relative shrink-0 h-[24px]" t={['قريبًا']} />
-                </div>
-                <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">
-                  هاكاثون الذكاء الاصطناعي
-                </p>
-                <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
-                  تحدٍّ لمدة 48 ساعة لبناء حلول بالذكاء الاصطناعي
-                </p>
-                <Button v="primary-default-full-2" className="relative w-full min-h-[48px] shrink-0" t={['ذكّرني عند فتح التسجيل']} />
-              </div>
-            </Tap>
-          </div>
+          <ExpoRail
+            on={[
+              set('user/name', 'سلطان'),
+              set('nav/details-from', 'home'),
+              set('user/home', 'exec'),
+              go('15b-shared-exhibition-details', 'forward'),
+            ]}
+          />
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-end pr-[20px] pl-[20px]">
           <div className="relative w-full shrink-0 flex flex-col gap-[12px] items-start rounded-[16px]">
@@ -438,7 +254,7 @@ export default function Screen59ExecutiveHomeDefault() {
       <AssistantButton
         v="default"
         className="absolute left-[20px] w-[56px] bottom-[calc(96px+var(--sab))] h-[56px]"
-        a={[[set('nav/assistant-from', 'exec'), go('70-trainee-assistant-start', 'forward')]]}
+        a={[[set('nav/assistant-from', 'exec'), go('70-executive-assistant-start', 'forward')]]}
       />
       <TabBar
         active={0}

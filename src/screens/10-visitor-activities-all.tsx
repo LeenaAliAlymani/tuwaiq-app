@@ -1,6 +1,6 @@
 /** 10-Visitor-Activities-All — Figma 164:949 */
-import { Art, Screen, Show, StatusBarSpace, Swap, TabBar, Tap } from '../ui';
-import { go, open, ref, set, when, eq, neq, and, add, sub } from '../lib/actions';
+import { Art, Screen, StatusBarSpace, Show, Swap, TabBar, Tap } from '../ui';
+import { go, open, set, when, ref, eq, neq, and, add, sub } from '../lib/actions';
 import {
   AssistantButton,
   CoverAi,
@@ -17,6 +17,7 @@ import {
   FieldSoftware,
   Search,
 } from '../design-system/components';
+import { openAssistant } from '../data/assistant';
 
 export default function Screen10VisitorActivitiesAll() {
   return (
@@ -767,7 +768,7 @@ export default function Screen10VisitorActivitiesAll() {
       <AssistantButton
         v="default"
         className="absolute left-[20px] w-[56px] bottom-[calc(96px+var(--sab))] h-[56px]"
-        a={[[set('nav/assistant-from', 'discover'), go('70-trainee-assistant-start', 'forward')]]}
+        a={[[set('nav/assistant-from', 'discover'), ...openAssistant()]]}
       />
       <TabBar
         active={1}

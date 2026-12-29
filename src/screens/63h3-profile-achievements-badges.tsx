@@ -1,7 +1,8 @@
 /** 63h3-Profile-Achievements-Badges — Figma 934:37932 */
-import { Art, Screen, StatusBarSpace, TabBar, Tap } from '../ui';
-import { go, ref, when, eq, neq, and } from '../lib/actions';
+import { Art, Screen, StatusBarSpace } from '../ui';
+import { go, when, ref, eq } from '../lib/actions';
 import { AchievementBadge, StatusTag, TopBar } from '../design-system/components';
+import { AchievementTabs } from '../ui/AchievementTabs';
 
 export default function Screen63h3ProfileAchievementsBadges() {
   return (
@@ -23,17 +24,7 @@ export default function Screen63h3ProfileAchievementsBadges() {
         ]}
       />
       <div className="relative w-full flex-1 min-h-0 flex flex-col gap-[16px] items-start pt-[4px] pr-[20px] pl-[20px] overflow-y-auto overscroll-contain scrollbar-none">
-        <div className="relative w-full shrink-0 flex gap-[4px] justify-start items-center pt-[4px] pb-[4px] pr-[4px] pl-[4px] bg-surface-sheet rounded-full outline-[1px] outline-solid -outline-offset-[1px] outline-border-default">
-          <Tap
-            className="relative flex-1 min-w-0 min-h-[44px] flex justify-center items-center rounded-full"
-            on={[go('63h-profile-achievements', 'fade')]}
-          >
-            <p className="shrink-0 text-center whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-secondary">الشهادات</p>
-          </Tap>
-          <div className="relative flex-1 min-w-0 min-h-[44px] flex justify-center items-center bg-action-primary rounded-full">
-            <p className="shrink-0 text-center whitespace-nowrap text-[14px] font-semibold leading-[20px] text-text-on-action">الشارات</p>
-          </div>
-        </div>
+        <AchievementTabs active="badges" />
         <div className="relative w-full shrink-0 flex flex-col gap-[4px] items-start">
           <p className="w-full shrink-0 text-right text-[24px] font-bold leading-[32px] text-text-primary">الشارة التالية: المتقدم</p>
           <p className="w-full shrink-0 text-right text-[16px] font-normal leading-[24px] text-text-secondary">حصلت على شارتين من 5.</p>
@@ -100,52 +91,6 @@ export default function Screen63h3ProfileAchievementsBadges() {
         </div>
         <div className="relative w-full h-[112px] shrink-0 overflow-hidden" />
       </div>
-      <TabBar
-        active={3}
-        items={[
-          {
-            label: 'الرئيسية',
-            icon: 'house',
-            on: [
-              when([eq(ref('user/home'), 'guest'), [go('09-guest-home', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainee'), [go('23-trainee-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'parent'), [go('44-shared-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainer'), [go('50-trainer-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'graduate'), [go('39-graduate-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'exec'), [go('59-executive-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'applicant'), [go('20b-applicant-home-status', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'dependent'), [go('49-dependent-home-under18-assumption', 'fade')]], [true, []]),
-            ],
-          },
-          { label: 'اكتشف', icon: 'compass', on: [go('10-visitor-activities-all', 'fade')] },
-          {
-            label: 'مبادراتي',
-            icon: 'route',
-            on: [
-              when([eq(ref('user/home'), 'guest'), [go('09d-guest-journeys', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainee'), [go('63b2-trainee-journeys-shahad', 'fade')]], [true, []]),
-              when(
-                [and(neq(ref('user/home'), 'guest'), neq(ref('user/home'), 'trainee')), [go('63b-shared-journeys-default', 'fade')]],
-                [true, []],
-              ),
-            ],
-          },
-          {
-            label: 'حسابي',
-            icon: 'user',
-            on: [
-              when([eq(ref('user/home'), 'guest'), [go('09e-guest-profile', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainee'), [go('63a-trainee-profile-star', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'parent'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainer'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'graduate'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'exec'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'applicant'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'dependent'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-            ],
-          },
-        ]}
-      />
     </Screen>
   );
 }

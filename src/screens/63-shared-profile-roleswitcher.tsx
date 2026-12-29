@@ -1,7 +1,8 @@
 /** 63-Shared-Profile-RoleSwitcher — Figma 171:3997 */
-import { Art, Screen, Show, StatusBarSpace, Swap, TabBar, Tap, img } from '../ui';
-import { go, open, ref, set, when, eq, neq, and } from '../lib/actions';
+import { Art, Screen, StatusBarSpace, Show, Swap, TabBar, Tap, img } from '../ui';
+import { go, open, set, when, ref, eq, neq, and } from '../lib/actions';
 import { AssistantButton, AvatarCharacter, Button, ListRow, SectionHeader } from '../design-system/components';
+import { openAssistant } from '../data/assistant';
 
 export default function Screen63SharedProfileRoleswitcher() {
   return (
@@ -299,7 +300,7 @@ export default function Screen63SharedProfileRoleswitcher() {
       <AssistantButton
         v="default"
         className="absolute left-[20px] w-[56px] bottom-[calc(96px+var(--sab))] h-[56px]"
-        a={[[set('nav/assistant-from', 'profile'), go('70-trainee-assistant-start', 'forward')]]}
+        a={[[set('nav/assistant-from', 'profile'), ...openAssistant()]]}
       />
       <TabBar
         active={3}

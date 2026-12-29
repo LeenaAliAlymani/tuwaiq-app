@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from 'react';
 import { screens } from '../data/screens';
 import type { Transition } from '../lib/actions';
-import { getState, setVar, update } from '../lib/store';
+import { getState, read, setVar, update } from '../lib/store';
 import { homeOf, roleOfHome } from './roles';
 import { markAnswered } from './streak';
 
@@ -73,12 +73,33 @@ export const afterSplash = () => {
   return role ? homeOf(String(role)) : '01-onboarding-intro';
 };
 
+/** من طُلب منه الدخول أثناء خدمة يرجع لها بعد الدخول، ولا يبدأ من الرئيسية */
+const afterLogin: Record<string, string> = {
+  details: '13-visitor-activitydetails-open',
+  'details-closed': '13b-visitor-activitydetails-closed',
+  exhibition: '15b-shared-exhibition-details',
+  discover: '10-visitor-activities-all',
+  'no-results': '12-visitor-activities-noresults',
+};
+const signIn = (slug: string) => {
+  if (!/^0[78]/.test(current())) return slug;
+  if (slug === '09-guest-home' || (slug !== '23-trainee-home-default' && slug !== '09c-visitor-home-personalized')) return slug;
+  setVar('user/signed', true);
+  setVar('user/home', roleOfHome(slug) ?? 'guest');
+  const from = String(read('nav/after-login'));
+  setVar('nav/after-login', '');
+  return afterLogin[from] ?? slug;
+};
+
 export function goTo(slug: string, transition: Transition) {
   if (!screens[slug]) return;
   if (current() === HOME && slug === '01-onboarding-intro') slug = afterSplash();
+  slug = signIn(slug);
   if (slug === '65b-streak-answer-correct' || slug === '65c-streak-answer-wrong') markAnswered();
   const role = roleOfHome(slug);
   if (role) setVar('user/home', role);
+  if (slug === '09-guest-home' || slug === '07-login-default') setVar('user/signed', false);
+  if (slug === '09-guest-home') setVar('nav/after-login', '');
   if (slug === current()) {
     emit({ ...nav, overlays: [] });
     return;

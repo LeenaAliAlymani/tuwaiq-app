@@ -1,6 +1,6 @@
 /** 48-Parent-RegisterChild-Default — Figma 168:3629 */
 import { Art, Screen, StatusBarSpace, Swap, Tap, img } from '../ui';
-import { change, go, ref, set, when, eq } from '../lib/actions';
+import { go, set, when, change, ref, eq } from '../lib/actions';
 import { Selector, TopBar } from '../design-system/components';
 
 export default function Screen48ParentRegisterchildDefault() {
@@ -241,11 +241,11 @@ export default function Screen48ParentRegisterchildDefault() {
           bind={{ State: 'child/button-state' }}
           t={{ label: 'متابعة' }}
           className="relative w-full min-h-[48px] shrink-0"
-          on={[when([eq(ref('child/pick'), 'نورة'), [go('48f-parent-registerchild-step1', 'forward')]], [true, []])]}
+          on={[when([eq(ref('child/pick'), 'نورة'), [go('48g-parent-registerchild-review', 'forward')]], [true, []])]}
         >
           <Tap
             className="relative w-full min-h-[48px] shrink-0 flex gap-[8px] justify-center items-center pr-[16px] pl-[16px] bg-action-primary rounded-[12px]"
-            on={[when([eq(ref('child/pick'), 'نورة'), [go('48f-parent-registerchild-step1', 'forward')]], [true, []])]}
+            on={[when([eq(ref('child/pick'), 'نورة'), [go('48g-parent-registerchild-review', 'forward')]], [true, []])]}
           >
             <p className="shrink-0 text-right whitespace-nowrap text-[16px] font-semibold leading-[24px] text-text-on-action">متابعة</p>
           </Tap>

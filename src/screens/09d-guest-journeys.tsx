@@ -1,6 +1,6 @@
 /** 09d-Guest-Journeys — Figma 730:24847 */
 import { Art, Screen, StatusBarSpace, TabBar } from '../ui';
-import { go, ref, set, when, eq, neq, and } from '../lib/actions';
+import { go, set, when, ref, eq, neq, and } from '../lib/actions';
 import { ArtCamp, AssistantButton, Button } from '../design-system/components';
 
 export default function Screen09dGuestJourneys() {
@@ -34,7 +34,7 @@ export default function Screen09dGuestJourneys() {
       <AssistantButton
         v="default"
         className="absolute left-[20px] w-[56px] bottom-[calc(96px+var(--sab))] h-[56px]"
-        a={[[set('nav/assistant-from', 'guest-journeys'), go('70-trainee-assistant-start', 'forward')]]}
+        a={[[set('nav/assistant-from', 'guest-journeys'), go('70-guest-assistant-start', 'forward')]]}
       />
       <TabBar
         active={2}

@@ -1,4 +1,5 @@
 import { Art, StatusBarSpace, Swap, Tap, img, cx } from '../../ui';
+import { HeaderChevron } from '../../ui/HeaderChevron';
 import { variants } from '../variants';
 
 export const HomeHeader = variants('HomeHeader', {
@@ -85,6 +86,7 @@ export const HomeHeader = variants('HomeHeader', {
             </div>
           </Swap>
         </Tap>
+        <HeaderChevron />
         <Tap className="relative flex-1 min-w-0 flex flex-col items-start" on={a[1]}>
           <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">{t[4]}</p>
           <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary-on-soft">{t[5]}</p>
@@ -170,6 +172,7 @@ export const HomeHeader = variants('HomeHeader', {
             </div>
           </Swap>
         </Tap>
+        <HeaderChevron />
         <Tap className="relative flex-1 min-w-0 flex flex-col items-start" on={a[1]}>
           <p className="w-full shrink-0 text-right text-[20px] font-bold leading-[28px] text-text-primary">{t[4]}</p>
           <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary-on-soft">{t[5]}</p>

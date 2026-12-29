@@ -1,6 +1,6 @@
 /** 26-Trainee-AttendanceLog-Default — Figma 166:2235 */
-import { Art, Screen, StatusBarSpace, TabBar, Tap } from '../ui';
-import { go, ref, set, when, eq } from '../lib/actions';
+import { Art, Screen, StatusBarSpace, Tap } from '../ui';
+import { go, when, ref, eq } from '../lib/actions';
 import { Button, TopBar } from '../design-system/components';
 
 export default function Screen26TraineeAttendancelogDefault() {
@@ -41,6 +41,17 @@ export default function Screen26TraineeAttendancelogDefault() {
           </div>
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[12px] items-end overflow-hidden">
+          <div className="relative w-full shrink-0 flex gap-[12px] justify-center items-center pt-[4px] overflow-hidden">
+            <Tap
+              className="relative w-[44px] shrink-0 h-[44px] flex justify-center items-center bg-surface-sheet rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong overflow-hidden"
+              on={[go('26b-trainee-attendancelog-previousweek', 'fade')]}
+              label="الأسبوع السابق"
+            >
+              <Art name="chevron-right-20" className="relative text-text-action" />
+            </Tap>
+            <p className="flex-1 min-w-0 text-center text-[16px] font-semibold leading-[24px] text-text-primary">13 – 17 ديسمبر</p>
+            <Art name="chevron-left" className="relative opacity-[0.4]" />
+          </div>
           <div className="relative w-full shrink-0 flex flex-col gap-[10px] items-end pt-[12px] pb-[12px] pr-[16px] pl-[16px] bg-surface-card rounded-[16px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden">
             <div className="relative w-full shrink-0 flex gap-[8px] justify-end items-center overflow-hidden">
               <p className="flex-1 min-w-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">الخميس 17 ديسمبر</p>
@@ -122,59 +133,9 @@ export default function Screen26TraineeAttendancelogDefault() {
               </div>
             </div>
           </div>
-          <div className="relative w-full shrink-0 flex gap-[12px] justify-center items-center pt-[4px] overflow-hidden">
-            <Tap
-              className="relative w-[44px] shrink-0 h-[44px] flex justify-center items-center bg-surface-sheet rounded-[12px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-strong overflow-hidden"
-              on={[go('26b-trainee-attendancelog-previousweek', 'fade')]}
-              label="الأسبوع السابق"
-            >
-              <Art name="chevron-right-20" className="relative text-text-action" />
-            </Tap>
-            <p className="flex-1 min-w-0 text-center text-[16px] font-semibold leading-[24px] text-text-primary">13 – 17 ديسمبر</p>
-            <Art name="chevron-left" className="relative opacity-[0.4]" />
-          </div>
         </div>
         <div className="relative w-full h-[112px] shrink-0 overflow-hidden" />
       </div>
-      <TabBar
-        active={2}
-        items={[
-          {
-            label: 'الرئيسية',
-            icon: 'house',
-            on: [
-              when([eq(ref('user/home'), 'guest'), [go('23-trainee-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainee'), [go('23-trainee-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'parent'), [go('44-shared-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainer'), [go('50-trainer-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'graduate'), [go('39-graduate-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'exec'), [go('59-executive-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'applicant'), [go('20b-applicant-home-status', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'dependent'), [go('49-dependent-home-under18-assumption', 'fade')]], [true, []]),
-            ],
-          },
-          {
-            label: 'اكتشف',
-            icon: 'compass',
-            on: [when([eq(ref('user/home'), 'guest'), [set('user/home', 'trainee')]], [true, []]), go('10-visitor-activities-all', 'fade')],
-          },
-          { label: 'مبادراتي', icon: 'route', on: [go('63b2-trainee-journeys-shahad', 'fade')] },
-          {
-            label: 'حسابي',
-            icon: 'user',
-            on: [
-              when([eq(ref('user/home'), 'guest'), [go('63a-trainee-profile-star', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainee'), [go('63a-trainee-profile-star', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'parent'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainer'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'graduate'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'exec'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'applicant'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'dependent'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-            ],
-          },
-        ]}
-      />
     </Screen>
   );
 }

@@ -1,6 +1,6 @@
 /** 09e-Guest-Profile — Figma 730:24923 */
-import { Art, Screen, DemoNote, StatusBarSpace, TabBar } from '../ui';
-import { go, ref, set, when, eq, neq, and } from '../lib/actions';
+import { Art, Screen, StatusBarSpace, TabBar, DemoNote } from '../ui';
+import { go, set, when, ref, eq, neq, and } from '../lib/actions';
 import { ArtPeople, AssistantButton, Button } from '../design-system/components';
 
 export default function Screen09eGuestProfile() {
@@ -34,7 +34,7 @@ export default function Screen09eGuestProfile() {
       <AssistantButton
         v="default"
         className="absolute left-[20px] w-[56px] bottom-[calc(96px+var(--sab))] h-[56px]"
-        a={[[set('nav/assistant-from', 'guest-profile'), go('70-trainee-assistant-start', 'forward')]]}
+        a={[[set('nav/assistant-from', 'guest-profile'), go('70-guest-assistant-start', 'forward')]]}
       />
       <TabBar
         active={3}

@@ -1,6 +1,6 @@
 /** 57-Trainer-LeaveRequest-Tracking — Figma 169:4021 */
-import { Art, Screen, StatusBarSpace, TabBar, Tap } from '../ui';
-import { go, ref, set, when, eq } from '../lib/actions';
+import { Art, Screen, StatusBarSpace, Tap } from '../ui';
+import { go, when, ref, eq } from '../lib/actions';
 import { Button, SectionHeader, StatusTag, TrackerStep } from '../design-system/components';
 
 export default function Screen57TrainerLeaverequestTracking() {
@@ -85,45 +85,6 @@ export default function Screen57TrainerLeaverequestTracking() {
         />
         <div className="relative w-full h-[112px] shrink-0 overflow-hidden" />
       </div>
-      <TabBar
-        active={3}
-        items={[
-          {
-            label: 'الرئيسية',
-            icon: 'house',
-            on: [
-              when([eq(ref('user/home'), 'guest'), [go('50-trainer-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainee'), [go('23-trainee-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'parent'), [go('44-shared-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainer'), [go('50-trainer-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'graduate'), [go('39-graduate-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'exec'), [go('59-executive-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'applicant'), [go('20b-applicant-home-status', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'dependent'), [go('49-dependent-home-under18-assumption', 'fade')]], [true, []]),
-            ],
-          },
-          {
-            label: 'اكتشف',
-            icon: 'compass',
-            on: [when([eq(ref('user/home'), 'guest'), [set('user/home', 'trainer')]], [true, []]), go('10-visitor-activities-all', 'fade')],
-          },
-          { label: 'مبادراتي', icon: 'route', on: [go('63b-shared-journeys-default', 'fade')] },
-          {
-            label: 'حسابي',
-            icon: 'user',
-            on: [
-              when([eq(ref('user/home'), 'guest'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainee'), [go('63a-trainee-profile-star', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'parent'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainer'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'graduate'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'exec'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'applicant'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'dependent'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-            ],
-          },
-        ]}
-      />
     </Screen>
   );
 }

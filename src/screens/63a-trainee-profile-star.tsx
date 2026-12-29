@@ -1,6 +1,6 @@
 /** 63a-Trainee-Profile-Star — Figma 497:28925 */
 import { Art, Screen, StatusBarSpace, TabBar, Tap } from '../ui';
-import { go, ref, set, when, eq, neq, and } from '../lib/actions';
+import { go, set, when, ref, eq, neq, and } from '../lib/actions';
 import { AssistantButton, AvatarCharacter, Button, ListRow, SectionHeader } from '../design-system/components';
 
 export default function Screen63aTraineeProfileStar() {
@@ -63,7 +63,7 @@ export default function Screen63aTraineeProfileStar() {
                 set('user/home', 'trainee'),
                 set('profile/name-ar', 'شهد العتيبي'),
                 set('profile/name-en', 'Shahad Alotaibi'),
-                go('63h4-trainee-achievements-starofweek', 'forward'),
+                go('63h-profile-achievements', 'forward'),
               ],
             ]}
           />

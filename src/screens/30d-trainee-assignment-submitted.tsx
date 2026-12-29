@@ -1,6 +1,6 @@
 /** 30d-Trainee-Assignment-Submitted — Figma 611:27911 */
-import { Art, After, MountainProgress, Screen, StatusBarSpace, TabBar, Tap } from '../ui';
-import { go, open, ref, set, when, eq } from '../lib/actions';
+import { Art, After, MountainProgress, Screen, StatusBarSpace, Tap } from '../ui';
+import { go, open, set, when, ref, eq } from '../lib/actions';
 import { Button, ConfirmationToast, FieldApps, ListRow, SectionHeader, StatusTag, TopBar } from '../design-system/components';
 
 export default function Screen30dTraineeAssignmentSubmitted() {
@@ -196,45 +196,6 @@ export default function Screen30dTraineeAssignmentSubmitted() {
         </div>
         <div className="relative w-full h-[112px] shrink-0 overflow-hidden" />
       </div>
-      <TabBar
-        active={2}
-        items={[
-          {
-            label: 'الرئيسية',
-            icon: 'house',
-            on: [
-              when([eq(ref('user/home'), 'guest'), [go('23-trainee-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainee'), [go('23-trainee-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'parent'), [go('44-shared-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainer'), [go('50-trainer-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'graduate'), [go('39-graduate-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'exec'), [go('59-executive-home-default', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'applicant'), [go('20b-applicant-home-status', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'dependent'), [go('49-dependent-home-under18-assumption', 'fade')]], [true, []]),
-            ],
-          },
-          {
-            label: 'اكتشف',
-            icon: 'compass',
-            on: [when([eq(ref('user/home'), 'guest'), [set('user/home', 'trainee')]], [true, []]), go('10-visitor-activities-all', 'fade')],
-          },
-          { label: 'مبادراتي', icon: 'route', on: [go('63b2-trainee-journeys-shahad', 'fade')] },
-          {
-            label: 'حسابي',
-            icon: 'user',
-            on: [
-              when([eq(ref('user/home'), 'guest'), [go('63a-trainee-profile-star', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainee'), [go('63a-trainee-profile-star', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'parent'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'trainer'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'graduate'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'exec'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'applicant'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-              when([eq(ref('user/home'), 'dependent'), [go('63-shared-profile-roleswitcher', 'fade')]], [true, []]),
-            ],
-          },
-        ]}
-      />
       <ConfirmationToast
         v="default"
         className="absolute left-[20px] right-[20px] top-[calc(62px+var(--dt))] min-h-[60px]"

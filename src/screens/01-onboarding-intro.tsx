@@ -1,6 +1,6 @@
 /** 01 · التعريف — صورة التخرج — Figma 315:56397 */
 import { Screen, Tap, img } from '../ui';
-import { go } from '../lib/actions';
+import { go, set } from '../lib/actions';
 import { Button } from '../design-system/components';
 
 export default function Screen01OnboardingIntro() {
@@ -14,6 +14,12 @@ export default function Screen01OnboardingIntro() {
         className="absolute inset-x-0 inset-y-0 bleed-media"
         style={{ background: 'linear-gradient(180deg, #2a1c6b00 0%, #2a1c6b26 45%, #2a1c6bf2 100%)' }}
       />
+      <Tap
+        className="absolute left-[18px] top-[calc(58px+var(--dt))] min-w-[44px] h-[44px] flex justify-center items-center text-[14px] font-semibold leading-[20px] text-text-on-action"
+        on={[set('nav/interests-from', 'intro'), go('05-firstlaunch-interests-selected', 'fade')]}
+      >
+        تخطي
+      </Tap>
       <div className="absolute inset-x-0 bottom-[calc(12px+var(--sab))] flex flex-col gap-[12px] items-start pr-[21.5px] pl-[21.5px] overflow-hidden">
         <div className="relative shrink-0 flex justify-end items-start pt-[5px] pb-[5px] pr-[12px] pl-[12px] bg-surface-motif-on-brand rounded-full overflow-hidden">
           <p className="shrink-0 text-right whitespace-nowrap text-[12px] font-medium leading-[16px] text-text-on-action">

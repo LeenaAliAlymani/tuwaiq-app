@@ -2,7 +2,7 @@ import { useLayoutEffect, useState } from 'react';
 import { HOME } from './navigation';
 
 /** الشاشات التي تطلب بيانات شخصية: يظهر فوقها تنبيه ثابت */
-const asksForData = /^(07|08|09[a-d]?-forgot|16|17|45|63d)/;
+const asksForData = /^(07|08|09[a-d]?-forgot|45|63d)/;
 const KEY = 'tuwaiq-demo-notice';
 const seenBefore = () => {
   try {

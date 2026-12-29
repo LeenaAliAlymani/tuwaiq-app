@@ -1,6 +1,6 @@
 /** Overlay / 05b-FirstLaunch-Notifications-PrePermission — Figma 852:37028 */
 import { Art, Screen, Tap } from '../ui';
-import { close, go, ref, swap, when, eq } from '../lib/actions';
+import { go, swap, close, when, ref, eq, or } from '../lib/actions';
 import { ArtChat, Button } from '../design-system/components';
 
 export default function ScreenSheet05bFirstlaunchNotificationsPrepermission() {
@@ -46,7 +46,11 @@ export default function ScreenSheet05bFirstlaunchNotificationsPrepermission() {
             on={[
               when(
                 [eq(ref('nav/interests-from'), 'shared'), [go('44-shared-home-default', 'fade')]],
-                [true, [go('09c-visitor-home-personalized', 'fade')]],
+                [
+                  or(eq(ref('nav/interests-from'), 'guest'), eq(ref('nav/interests-from'), 'personal')),
+                  [go('09c-visitor-home-personalized', 'fade')],
+                ],
+                [true, [go('09-guest-home', 'fade')]],
               ),
             ]}
             label="مو الحين"

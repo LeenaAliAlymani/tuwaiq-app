@@ -1,6 +1,6 @@
 /** Overlay / 07e-Login-EnableFaceID-Sheet — Figma 852:36088 */
 import { Art, Screen, Tap } from '../ui';
-import { close, go, ref, when, eq } from '../lib/actions';
+import { go, close, when, ref, eq } from '../lib/actions';
 import { MButton } from '../design-system/components';
 
 export default function ScreenSheet07eLoginEnablefaceidSheet() {
@@ -51,7 +51,7 @@ export default function ScreenSheet07eLoginEnablefaceidSheet() {
             a={[
               [
                 when(
-                  [eq(ref('nav/faceid-from'), 'register'), [go('05-firstlaunch-interests-selected', 'none')]],
+                  [eq(ref('nav/faceid-from'), 'register'), [go('09c-visitor-home-personalized', 'fade')]],
                   [true, [go('23-trainee-home-default', 'none')]],
                 ),
               ],

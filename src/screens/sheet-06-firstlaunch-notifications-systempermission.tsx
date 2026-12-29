@@ -1,6 +1,6 @@
 /** Overlay / 06-FirstLaunch-Notifications-SystemPermission — Figma 928:37928 */
 import { Screen, Tap } from '../ui';
-import { go, ref, when, eq } from '../lib/actions';
+import { go, when, ref, eq, or } from '../lib/actions';
 
 export default function ScreenSheet06FirstlaunchNotificationsSystempermission() {
   return (
@@ -30,7 +30,11 @@ export default function ScreenSheet06FirstlaunchNotificationsSystempermission() 
             on={[
               when(
                 [eq(ref('nav/interests-from'), 'shared'), [go('44-shared-home-default', 'fade')]],
-                [true, [go('09c-visitor-home-personalized', 'fade')]],
+                [
+                  or(eq(ref('nav/interests-from'), 'guest'), eq(ref('nav/interests-from'), 'personal')),
+                  [go('09c-visitor-home-personalized', 'fade')],
+                ],
+                [true, [go('09-guest-home', 'fade')]],
               ),
             ]}
           >
@@ -44,7 +48,11 @@ export default function ScreenSheet06FirstlaunchNotificationsSystempermission() 
             on={[
               when(
                 [eq(ref('nav/interests-from'), 'shared'), [go('44-shared-home-default', 'fade')]],
-                [true, [go('09c-visitor-home-personalized', 'fade')]],
+                [
+                  or(eq(ref('nav/interests-from'), 'guest'), eq(ref('nav/interests-from'), 'personal')),
+                  [go('09c-visitor-home-personalized', 'fade')],
+                ],
+                [true, [go('09-guest-home', 'fade')]],
               ),
             ]}
           >

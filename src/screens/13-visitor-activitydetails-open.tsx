@@ -1,6 +1,6 @@
 /** 13-Visitor-ActivityDetails-Open — Figma 164:1373 */
 import { Art, Screen, StatusBarSpace, Swap, Tap } from '../ui';
-import { go, ref, set, when, eq, and } from '../lib/actions';
+import { go, open, set, when, ref, eq, and, not } from '../lib/actions';
 import { Button, CoverAi, ListRow, StatusTag } from '../design-system/components';
 
 export default function Screen13VisitorActivitydetailsOpen() {
@@ -51,6 +51,7 @@ export default function Screen13VisitorActivitydetailsOpen() {
               [true, []],
             ),
             when([eq(ref('nav/details-from'), 'personal'), [go('09c-visitor-home-personalized', 'back')]], [true, []]),
+            when([eq(ref('nav/details-from'), 'timer'), [go('23b-trainee-home-sessiontimer', 'back')]], [true, []]),
             when([eq(ref('nav/details-from'), 'closed'), [go('13b-visitor-activitydetails-closed', 'back')]], [true, []]),
             when([eq(ref('nav/details-from'), 'excluded'), [go('22-applicant-status-autoexcluded', 'back')]], [true, []]),
             when([eq(ref('nav/details-from'), 'no-results'), [go('12-visitor-activities-noresults', 'back')]], [true, []]),
@@ -268,7 +269,11 @@ export default function Screen13VisitorActivitydetailsOpen() {
               set('nav/form-from', 'details'),
               when(
                 [eq(ref('user/home'), 'parent'), [go('48-parent-registerchild-default', 'forward')]],
-                [true, [go('16-applicant-applicationform-step1', 'forward')]],
+                [
+                  and(eq(ref('user/home'), 'guest'), not(ref('user/signed'))),
+                  [set('nav/login-from', 'details'), open('sheet-09f-guest-loginrequired', 'sheet')],
+                ],
+                [true, [go('18-applicant-review-default', 'forward')]],
               ),
             ],
           ]}

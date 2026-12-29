@@ -1,6 +1,6 @@
 /** 05-FirstLaunch-Interests-Selected — Figma 466:26340 */
 import { Art, Screen, Swap, Tap } from '../ui';
-import { go, open, ref, set, url, when, eq } from '../lib/actions';
+import { go, open, set, when, url, ref, eq } from '../lib/actions';
 import { MAssessmentPill, MButton, MTopBar } from '../design-system/components';
 
 export default function Screen05FirstlaunchInterestsSelected() {
@@ -35,6 +35,7 @@ export default function Screen05FirstlaunchInterestsSelected() {
         className="absolute inset-x-0 top-[calc(54px+var(--dt))] min-h-[60px]"
         a={[
           [
+            when([eq(ref('nav/interests-from'), 'intro'), [go('01-onboarding-intro', 'back')]], [true, []]),
             when([eq(ref('nav/interests-from'), 'offer'), [go('01b-firstlaunch-onboarding-academyoffer', 'back')]], [true, []]),
             when([eq(ref('nav/interests-from'), 'numbers'), [go('01c-firstlaunch-onboarding-academynumbers', 'back')]], [true, []]),
             when([eq(ref('nav/interests-from'), 'guest'), [go('09-guest-home', 'back')]], [true, []]),
@@ -47,6 +48,7 @@ export default function Screen05FirstlaunchInterestsSelected() {
         className="absolute left-[16px] w-[80px] top-[calc(62px+var(--dt))] min-h-[44px] flex justify-end items-center pr-[8px] pl-[8px] overflow-hidden"
         on={[
           when([eq(ref('nav/interests-from'), 'offer'), [go('09-guest-home', 'back')]], [true, []]),
+          when([eq(ref('nav/interests-from'), 'intro'), [go('09-guest-home', 'back')]], [true, []]),
           when([eq(ref('nav/interests-from'), 'numbers'), [go('09-guest-home', 'back')]], [true, []]),
           when([eq(ref('nav/interests-from'), 'guest'), [go('09-guest-home', 'back')]], [true, []]),
           when([eq(ref('nav/interests-from'), 'shared'), [go('44-shared-home-default', 'back')]], [true, []]),

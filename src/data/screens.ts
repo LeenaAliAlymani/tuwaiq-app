@@ -64,12 +64,6 @@ export const screens: Record<string, ScreenEntry> = {
     overlay: false,
     component: preloadable(() => import('../screens/05-firstlaunch-interests-selected')),
   },
-  '05b-firstlaunch-notifications-prepermission': {
-    title: '05b-FirstLaunch-Notifications-PrePermission',
-    figma: '386:25622',
-    overlay: false,
-    component: preloadable(() => import('../screens/05b-firstlaunch-notifications-prepermission')),
-  },
   '07-login-default': {
     title: '07-Login-Default',
     figma: '449:25827',
@@ -105,12 +99,6 @@ export const screens: Record<string, ScreenEntry> = {
     figma: '598:29463',
     overlay: false,
     component: preloadable(() => import('../screens/07d2-login-faceid-success')),
-  },
-  '07e-login-enablefaceid-sheet': {
-    title: '07e-Login-EnableFaceID-Sheet',
-    figma: '449:26080',
-    overlay: false,
-    component: preloadable(() => import('../screens/07e-login-enablefaceid-sheet')),
   },
   '08-register-details': {
     title: '08-Register-Details',
@@ -208,12 +196,6 @@ export const screens: Record<string, ScreenEntry> = {
     overlay: false,
     component: preloadable(() => import('../screens/09e-guest-profile')),
   },
-  '09f-guest-loginrequired': {
-    title: '09f-Guest-LoginRequired',
-    figma: '260:6446',
-    overlay: false,
-    component: preloadable(() => import('../screens/09f-guest-loginrequired')),
-  },
   '10-visitor-activities-all': {
     title: '10-Visitor-Activities-All',
     figma: '164:949',
@@ -292,29 +274,17 @@ export const screens: Record<string, ScreenEntry> = {
     overlay: false,
     component: preloadable(() => import('../screens/15c-shared-exhibition-ticket')),
   },
-  '16-applicant-applicationform-step1': {
-    title: '16-Applicant-ApplicationForm-Step1',
+  '16-applicant-profile-incomplete': {
+    title: '16-Applicant-Profile-Incomplete',
     figma: '165:1383',
     overlay: false,
-    component: preloadable(() => import('../screens/16-applicant-applicationform-step1')),
-  },
-  '17-applicant-applicationform-error': {
-    title: '17-Applicant-ApplicationForm-Error',
-    figma: '165:1457',
-    overlay: false,
-    component: preloadable(() => import('../screens/17-applicant-applicationform-error')),
+    component: preloadable(() => import('../screens/16-applicant-profile-incomplete')),
   },
   '18-applicant-review-default': {
     title: '18-Applicant-Review-Default',
     figma: '165:1526',
     overlay: false,
     component: preloadable(() => import('../screens/18-applicant-review-default')),
-  },
-  '18b-applicant-review-confirmdialog': {
-    title: '18b-Applicant-Review-ConfirmDialog',
-    figma: '165:1527',
-    overlay: false,
-    component: preloadable(() => import('../screens/18b-applicant-review-confirmdialog')),
   },
   '19-applicant-submission-success': {
     title: '19-Applicant-Submission-Success',
@@ -568,24 +538,6 @@ export const screens: Record<string, ScreenEntry> = {
     overlay: false,
     component: preloadable(() => import('../screens/44-shared-home-default')),
   },
-  '44b-parent-accountswitcher-sheet': {
-    title: '44b-Parent-AccountSwitcher-Sheet',
-    figma: '168:3203',
-    overlay: false,
-    component: preloadable(() => import('../screens/44b-parent-accountswitcher-sheet')),
-  },
-  '44c-parent-unlinkdependent-confirm': {
-    title: '44c-Parent-UnlinkDependent-Confirm',
-    figma: '692:19687',
-    overlay: false,
-    component: preloadable(() => import('../screens/44c-parent-unlinkdependent-confirm')),
-  },
-  '44d-shared-accountswitcher-single': {
-    title: '44d-Shared-AccountSwitcher-Single',
-    figma: '733:19560',
-    overlay: false,
-    component: preloadable(() => import('../screens/44d-shared-accountswitcher-single')),
-  },
   '45-parent-addchild-default': {
     title: '45-Parent-AddChild-Default',
     figma: '168:3337',
@@ -664,23 +616,11 @@ export const screens: Record<string, ScreenEntry> = {
     overlay: false,
     component: preloadable(() => import('../screens/48e-dependent-status-excluded')),
   },
-  '48f-parent-registerchild-step1': {
-    title: '48f-Parent-RegisterChild-Step1',
-    figma: '778:18879',
-    overlay: false,
-    component: preloadable(() => import('../screens/48f-parent-registerchild-step1')),
-  },
   '48g-parent-registerchild-review': {
     title: '48g-Parent-RegisterChild-Review',
     figma: '778:18899',
     overlay: false,
     component: preloadable(() => import('../screens/48g-parent-registerchild-review')),
-  },
-  '48h-parent-registerchild-confirmdialog': {
-    title: '48h-Parent-RegisterChild-ConfirmDialog',
-    figma: '778:18954',
-    overlay: false,
-    component: preloadable(() => import('../screens/48h-parent-registerchild-confirmdialog')),
   },
   '48i-parent-registerchild-success': {
     title: '48i-Parent-RegisterChild-Success',
@@ -753,12 +693,6 @@ export const screens: Record<string, ScreenEntry> = {
     figma: '169:3680',
     overlay: false,
     component: preloadable(() => import('../screens/53-trainer-createtask-homework')),
-  },
-  '53b-trainer-assignment-datetime': {
-    title: '53b-Trainer-Assignment-DateTime',
-    figma: '493:26691',
-    overlay: false,
-    component: preloadable(() => import('../screens/53b-trainer-assignment-datetime')),
   },
   '53c-trainer-createtask-project': {
     title: '53c-Trainer-CreateTask-Project',
@@ -1012,12 +946,6 @@ export const screens: Record<string, ScreenEntry> = {
     overlay: false,
     component: preloadable(() => import('../screens/63f-profile-initiatives')),
   },
-  '63f2-profile-initiative-details': {
-    title: '63f2-Profile-Initiative-Details',
-    figma: '650:29506',
-    overlay: false,
-    component: preloadable(() => import('../screens/63f2-profile-initiative-details')),
-  },
   '63g-profile-initiative-rate': {
     title: '63g-Profile-Initiative-Rate',
     figma: '650:29989',
@@ -1036,6 +964,12 @@ export const screens: Record<string, ScreenEntry> = {
     overlay: false,
     component: preloadable(() => import('../screens/63h-profile-achievements')),
   },
+  '63h1-profile-achievements-certificates': {
+    title: '63h1-Profile-Achievements-Certificates',
+    figma: '1608:55709',
+    overlay: false,
+    component: preloadable(() => import('../screens/63h1-profile-achievements-certificates')),
+  },
   '63h2-profile-certificate': {
     title: '63h2-Profile-Certificate',
     figma: '650:30778',
@@ -1047,12 +981,6 @@ export const screens: Record<string, ScreenEntry> = {
     figma: '934:37932',
     overlay: false,
     component: preloadable(() => import('../screens/63h3-profile-achievements-badges')),
-  },
-  '63h4-trainee-achievements-starofweek': {
-    title: '63h4-Trainee-Achievements-StarOfWeek',
-    figma: '1017:33439',
-    overlay: false,
-    component: preloadable(() => import('../screens/63h4-trainee-achievements-starofweek')),
   },
   '63i-profile-updates': {
     title: '63i-Profile-Updates',
@@ -1095,18 +1023,6 @@ export const screens: Record<string, ScreenEntry> = {
     figma: '619:27907',
     overlay: false,
     component: preloadable(() => import('../screens/64b-shared-faq')),
-  },
-  '64c-shared-logout-confirm': {
-    title: '64c-Shared-Logout-Confirm',
-    figma: '773:18868',
-    overlay: false,
-    component: preloadable(() => import('../screens/64c-shared-logout-confirm')),
-  },
-  '64c-shared-settings-bustime': {
-    title: '64c-Shared-Settings-BusTime',
-    figma: '677:22808',
-    overlay: false,
-    component: preloadable(() => import('../screens/64c-shared-settings-bustime')),
   },
   '64d-shared-settings-language': {
     title: '64d-Shared-Settings-Language',
@@ -1180,11 +1096,47 @@ export const screens: Record<string, ScreenEntry> = {
     overlay: false,
     component: preloadable(() => import('../screens/69c-themes-dependenthome-justjoined')),
   },
+  '70-applicant-assistant-start': {
+    title: '70-Applicant-Assistant-Start',
+    figma: '1165:57',
+    overlay: false,
+    component: preloadable(() => import('../screens/70-applicant-assistant-start')),
+  },
+  '70-executive-assistant-start': {
+    title: '70-Executive-Assistant-Start',
+    figma: '1165:197',
+    overlay: false,
+    component: preloadable(() => import('../screens/70-executive-assistant-start')),
+  },
+  '70-graduate-assistant-start': {
+    title: '70-Graduate-Assistant-Start',
+    figma: '1165:92',
+    overlay: false,
+    component: preloadable(() => import('../screens/70-graduate-assistant-start')),
+  },
+  '70-guest-assistant-start': {
+    title: '70-Guest-Assistant-Start',
+    figma: '1165:22',
+    overlay: false,
+    component: preloadable(() => import('../screens/70-guest-assistant-start')),
+  },
+  '70-parent-assistant-start': {
+    title: '70-Parent-Assistant-Start',
+    figma: '1165:127',
+    overlay: false,
+    component: preloadable(() => import('../screens/70-parent-assistant-start')),
+  },
   '70-trainee-assistant-start': {
     title: '70-Trainee-Assistant-Start',
     figma: '677:17714',
     overlay: false,
     component: preloadable(() => import('../screens/70-trainee-assistant-start')),
+  },
+  '70-trainer-assistant-start': {
+    title: '70-Trainer-Assistant-Start',
+    figma: '1165:162',
+    overlay: false,
+    component: preloadable(() => import('../screens/70-trainer-assistant-start')),
   },
   '70b-shared-assistant-answer': {
     title: '70b-Shared-Assistant-Answer',

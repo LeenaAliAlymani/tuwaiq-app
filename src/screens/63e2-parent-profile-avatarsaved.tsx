@@ -1,6 +1,6 @@
 /** 63e2-Parent-Profile-AvatarSaved — Figma 628:29215 */
-import { Art, Screen, Show, StatusBarSpace, Swap, TabBar, Tap, img } from '../ui';
-import { go, open, ref, set, when, eq, neq, and } from '../lib/actions';
+import { Art, Screen, StatusBarSpace, Show, Swap, TabBar, Tap, img } from '../ui';
+import { go, open, set, when, ref, eq, neq, and } from '../lib/actions';
 import { AssistantButton, AvatarCharacter, Button, ConfirmationToast, ListRow, SectionHeader } from '../design-system/components';
 
 export default function Screen63e2ParentProfileAvatarsaved() {
@@ -298,7 +298,7 @@ export default function Screen63e2ParentProfileAvatarsaved() {
       <AssistantButton
         v="default"
         className="absolute left-[20px] w-[56px] bottom-[calc(96px+var(--sab))] h-[56px]"
-        a={[[set('nav/assistant-from', 'saved'), go('70-trainee-assistant-start', 'forward')]]}
+        a={[[set('nav/assistant-from', 'saved'), go('70-parent-assistant-start', 'forward')]]}
       />
       <TabBar
         active={3}

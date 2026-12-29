@@ -1,6 +1,6 @@
 /** 50d-Trainer-Notes — Figma 992:39238 */
-import { Art, Screen, Show, StatusBarSpace, Swap, TabBar, Tap } from '../ui';
-import { go, open, ref, set, when, eq } from '../lib/actions';
+import { Art, Screen, StatusBarSpace, Show, Swap, Tap } from '../ui';
+import { go, open, set, when, ref, eq } from '../lib/actions';
 import { SectionHeader, TopBar } from '../design-system/components';
 
 export default function Screen50dTrainerNotes() {
@@ -180,24 +180,6 @@ export default function Screen50dTrainerNotes() {
         </div>
         <div className="relative w-full h-[100px] shrink-0 overflow-hidden" />
       </div>
-      <TabBar
-        active={2}
-        items={[
-          { label: 'الرئيسية', icon: 'house', on: [go('50-trainer-home-default', 'fade')] },
-          { label: 'اكتشف', icon: 'compass', on: [set('user/home', 'trainer'), go('10-visitor-activities-all', 'fade')] },
-          { label: 'مبادراتي', icon: 'route', on: [go('63b-shared-journeys-default', 'fade')] },
-          {
-            label: 'حسابي',
-            icon: 'user',
-            on: [
-              when(
-                [eq(ref('user/home'), 'trainee'), [go('63a-trainee-profile-star', 'fade')]],
-                [true, [go('63-shared-profile-roleswitcher', 'fade')]],
-              ),
-            ],
-          },
-        ]}
-      />
     </Screen>
   );
 }

@@ -136,7 +136,7 @@ export default function Screen60ExecutiveProgramdetailsRegistrationAssumption() 
           v="primary-default-full"
           className="relative w-full min-h-[48px] shrink-0"
           t={['ابدأ التسجيل']}
-          a={[[set('nav/form-from', 'exec'), go('16-applicant-applicationform-step1', 'forward')]]}
+          a={[[set('nav/form-from', 'exec'), go('18-applicant-review-default', 'forward')]]}
         />
       </div>
     </Screen>

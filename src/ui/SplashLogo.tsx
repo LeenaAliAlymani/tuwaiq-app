@@ -220,7 +220,15 @@ const at = (seconds: number) => ({ '--at': `${seconds}s` }) as CSSProperties;
 export function SplashLogo({ className }: { className?: string }) {
   const id = useId();
   return (
-    <svg viewBox="0 -0.75 207 136.5" width={207} height={136.5} fill="none" aria-hidden className={className} style={{ overflow: 'visible' }}>
+    <svg
+      viewBox="0 -0.75 207 136.5"
+      width={207}
+      height={136.5}
+      fill="none"
+      aria-hidden
+      className={className}
+      style={{ overflow: 'visible' }}
+    >
       <g className="splash-pieces" fill="#4a2bad">
         {pieces.map(([x, y, width, height, time], i) => (
           <g key={time} className="splash-piece" style={at(time)}>

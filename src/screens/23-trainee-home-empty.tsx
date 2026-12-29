@@ -1,6 +1,6 @@
 /** 23-Trainee-Home-Empty — Figma 192:8913 */
 import { Art, Screen, StatusBarSpace, Swap, TabBar, Tap, img } from '../ui';
-import { change, go, ref, set, when, eq, neq, and } from '../lib/actions';
+import { go, set, when, change, ref, eq, neq, and } from '../lib/actions';
 import { ArtCamp, AssistantButton, Button } from '../design-system/components';
 
 export default function Screen23TraineeHomeEmpty() {

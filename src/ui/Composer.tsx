@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { goTo } from '../app/navigation';
 import { answerFor } from '../data/assistant';
-import { getState, setField, setVar, useStore } from '../lib/store';
+import { getState, read, setField, setVar, useStore } from '../lib/store';
 import { Art } from './Art';
 
 type Kind = 'assistant' | 'chat';
@@ -51,10 +51,10 @@ function send(kind: Kind) {
     setTimeout(() => push({ me: false, text: 'وصلتني رسالتك، أرد عليك بعد الجلسة.' }), 1400);
     return;
   }
-  const { answer, topic } = answerFor(text);
+  const { answer, id } = answerFor(text, String(read('assistant/role')));
   setVar('assistant/question', text);
   setVar('assistant/answer', answer);
-  setVar('assistant/topic', topic);
+  setVar('assistant/topic', id);
   goTo('70b-shared-assistant-answer', 'forward');
 }
 

@@ -1,7 +1,8 @@
 /** 63b-Shared-Journeys-Default — Figma 260:6774 */
-import { Art, Screen, Show, StatusBarSpace, Swap, TabBar, Tap } from '../ui';
-import { go, mode, ref, set, when, eq } from '../lib/actions';
+import { Art, Screen, StatusBarSpace, Show, Swap, TabBar, Tap } from '../ui';
+import { go, set, mode, when, ref, eq } from '../lib/actions';
 import { AssistantButton, Button, ListRow, SectionHeader, StatusTag } from '../design-system/components';
+import { openAssistant } from '../data/assistant';
 
 export default function Screen63bSharedJourneysDefault() {
   return (
@@ -186,7 +187,7 @@ export default function Screen63bSharedJourneysDefault() {
       <AssistantButton
         v="default"
         className="absolute left-[20px] w-[56px] bottom-[calc(96px+var(--sab))] h-[56px]"
-        a={[[set('nav/assistant-from', 'journeys'), go('70-trainee-assistant-start', 'forward')]]}
+        a={[[set('nav/assistant-from', 'journeys'), ...openAssistant()]]}
       />
       <TabBar
         active={2}
