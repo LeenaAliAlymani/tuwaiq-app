@@ -67,11 +67,15 @@ const record = (fn: () => void) => {
   }
 };
 
+/** من أكمل التعريف سابقًا ينتقل من السبلاش إلى رئيسيته مباشرة */
+export const afterSplash = () => {
+  const role = getState().vars['user/home'];
+  return role ? homeOf(String(role)) : '01-onboarding-intro';
+};
+
 export function goTo(slug: string, transition: Transition) {
   if (!screens[slug]) return;
-  // من أكمل التعريف سابقًا ينتقل من السبلاش إلى رئيسيته مباشرة
-  if (current() === HOME && slug === '01-onboarding-intro' && getState().vars['user/home'])
-    slug = homeOf(String(getState().vars['user/home']));
+  if (current() === HOME && slug === '01-onboarding-intro') slug = afterSplash();
   if (slug === '65b-streak-answer-correct' || slug === '65c-streak-answer-wrong') markAnswered();
   const role = roleOfHome(slug);
   if (role) setVar('user/home', role);
