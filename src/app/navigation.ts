@@ -1,0 +1,112 @@
+/** تنقّل بأسلوب iOS: مكدّس شاشات مربوط بسجل المتصفح، فيعمل السحب من الحافة للرجوع */
+import { useSyncExternalStore } from 'react';
+import { screens } from '../data/screens';
+import type { Transition } from '../lib/actions';
+import { getState, setVar, update } from '../lib/store';
+import { homeOf, roleOfHome } from './roles';
+import { markAnswered } from './streak';
+
+export interface Entry {
+  key: number;
+  slug: string;
+}
+interface Nav {
+  stack: Entry[];
+  overlays: Entry[];
+  transition: Transition;
+}
+
+export const HOME = '00-splash';
+let seq = 1;
+let nav: Nav = { stack: [], overlays: [], transition: 'none' };
+const listeners = new Set<() => void>();
+const emit = (n: Nav) => {
+  nav = n;
+  listeners.forEach((l) => l());
+};
+
+export const getNav = () => nav;
+export const useNav = () =>
+  useSyncExternalStore(
+    (l) => {
+      listeners.add(l);
+      return () => listeners.delete(l);
+    },
+    () => nav,
+  );
+export const current = () => nav.stack[nav.stack.length - 1]?.slug ?? HOME;
+
+const fromHash = () => {
+  const s = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+  return screens[s] ? s : '';
+};
+
+export function start(initial: string) {
+  const slug = fromHash() || initial;
+  record(() => history.replaceState({ depth: 0 }, '', `#/${slug}`));
+  emit({ stack: [{ key: seq++, slug }], overlays: [], transition: 'none' });
+  addEventListener('popstate', (e) => {
+    const depth = (e.state as { depth?: number } | null)?.depth ?? 0;
+    const slug = fromHash() || HOME;
+    // iOS يرسم حركة السحب بنفسه، فلا نكررها
+    const stack = nav.stack.slice(0, depth + 1);
+    if (stack[stack.length - 1]?.slug !== slug) stack.push({ key: seq++, slug });
+    emit({ stack, overlays: [], transition: pendingBack ? 'back' : 'none' });
+    pendingBack = false;
+    update({ lastScreen: slug });
+  });
+}
+let pendingBack = false;
+/** بعض المتصفحات تمنع سجل التصفح عند فتح الملف من الجهاز، فنكمل بالمكدّس الداخلي */
+let useHistory = true;
+const record = (fn: () => void) => {
+  try {
+    fn();
+  } catch {
+    useHistory = false;
+  }
+};
+
+export function goTo(slug: string, transition: Transition) {
+  if (!screens[slug]) return;
+  // من أكمل التعريف سابقًا ينتقل من السبلاش إلى رئيسيته مباشرة
+  if (current() === HOME && slug === '01-onboarding-intro' && getState().vars['user/home'])
+    slug = homeOf(String(getState().vars['user/home']));
+  if (slug === '65b-streak-answer-correct' || slug === '65c-streak-answer-wrong') markAnswered();
+  const role = roleOfHome(slug);
+  if (role) setVar('user/home', role);
+  if (slug === current()) {
+    emit({ ...nav, overlays: [] });
+    return;
+  }
+  const prev = nav.stack[nav.stack.length - 2];
+  if (transition === 'back' && prev?.slug === slug) {
+    goBack();
+    return;
+  }
+  const stack = [...nav.stack, { key: seq++, slug }].slice(-60);
+  if (useHistory) record(() => history.pushState({ depth: stack.length - 1 }, '', `#/${slug}`));
+  emit({ stack, overlays: [], transition });
+  update({ lastScreen: slug });
+}
+export function goBack() {
+  if (nav.overlays.length) {
+    closeOverlay();
+    return;
+  }
+  if (nav.stack.length > 1 && !useHistory) {
+    emit({ stack: nav.stack.slice(0, -1), overlays: [], transition: 'back' });
+    return;
+  }
+  if (nav.stack.length > 1) {
+    pendingBack = true;
+    history.back();
+    return;
+  }
+  // فُتحت الشاشة مباشرة من رابط: الرجوع يعيد إلى رئيسية الدور
+  const home = homeOf(String(getState().vars['user/home'] ?? 'guest'));
+  goTo(current() === home ? 'guide' : home, 'back');
+}
+export const openOverlay = (slug: string) => screens[slug] && emit({ ...nav, overlays: [...nav.overlays, { key: seq++, slug }] });
+export const swapOverlay = (slug: string) => emit({ ...nav, overlays: [...nav.overlays.slice(0, -1), { key: seq++, slug }] });
+export const closeOverlay = () => emit({ ...nav, overlays: nav.overlays.slice(0, -1) });
