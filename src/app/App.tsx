@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion
 import { Suspense, useEffect } from 'react';
 import { screens } from '../data/screens';
 import type { Transition } from '../lib/actions';
+import { DemoNotice } from './DemoNotice';
 import { closeOverlay, useNav } from './navigation';
 import { paintStatusBar, useTheme } from './theme';
 
@@ -78,6 +79,7 @@ export function App() {
           );
         })}
       </AnimatePresence>
+      <DemoNotice slug={top.slug} />
     </div>
   );
 }

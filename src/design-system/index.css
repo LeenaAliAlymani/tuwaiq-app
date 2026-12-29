@@ -58,6 +58,22 @@
   background: var(--surface-base);
   isolation: isolate;
 }
+/* تنبيه النموذج فوق الشاشات التي تطلب بيانات: يزيح المحتوى تحته بدل أن يغطيه */
+:root.demo-strip {
+  --sat: calc(env(safe-area-inset-top) + 28px);
+}
+.demo-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 70;
+  padding-top: env(safe-area-inset-top);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 28px;
+  color: #262626;
+  background: #ffe08a;
+}
 @utility scrollbar-none {
   scrollbar-width: none;
   &::-webkit-scrollbar {

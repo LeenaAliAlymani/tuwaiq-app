@@ -12,9 +12,9 @@ export default defineConfig({
       includeAssets: ['icons/*.png'],
       manifest: {
         id: '/',
-        name: 'أكاديمية طويق',
-        short_name: 'طويق',
-        description: 'نموذج تفاعلي لتطبيق أكاديمية طويق — مشروع تخرج',
+        name: 'نموذج تطبيق طويق — مشروع تخرج',
+        short_name: 'نموذج طويق',
+        description: 'نموذج طلابي تجريبي لمشروع تخرج، وليس التطبيق الرسمي لأكاديمية طويق',
         lang: 'ar',
         dir: 'rtl',
         start_url: '/',
