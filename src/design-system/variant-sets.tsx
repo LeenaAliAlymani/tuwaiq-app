@@ -4360,7 +4360,7 @@ export const AvatarEyesSet: VariantSet = {
           <div className="absolute left-[60.81px] w-[12.09px] top-[93.4px] h-[4.86px] bg-[#ffffff] rounded-full" />
           <div
             className="absolute left-[52px] w-[56px] top-[81.83px] h-[22.86px]"
-            style={{ background: `url(${img('face-eyes')}) 0% 30.81% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+            style={{ background: `url(${img('face-eyes')}) 0% 30.81% / 300.03% 714.29% no-repeat` }}
           />
         </div>
       </Tap>
@@ -4374,7 +4374,7 @@ export const AvatarEyesSet: VariantSet = {
           <div className="absolute left-[62.79px] w-[11.57px] top-[91.81px] h-[6.31px] bg-[#ffffff] rounded-full" />
           <div
             className="absolute left-[52px] w-[56px] top-[81.83px] h-[22.86px]"
-            style={{ background: `url(${img('face-eyes')}) 49.99% 30.81% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+            style={{ background: `url(${img('face-eyes')}) 49.99% 30.81% / 300.03% 714.29% no-repeat` }}
           />
         </div>
       </Tap>
@@ -4388,7 +4388,7 @@ export const AvatarEyesSet: VariantSet = {
           <div className="absolute left-[61.67px] w-[12.09px] top-[93.93px] h-[4.37px] bg-[#ffffff] rounded-full" />
           <div
             className="absolute left-[52px] w-[56px] top-[81.83px] h-[22.86px]"
-            style={{ background: `url(${img('face-eyes')}) 100% 30.81% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+            style={{ background: `url(${img('face-eyes')}) 100% 30.81% / 300.03% 714.29% no-repeat` }}
           />
         </div>
       </Tap>
@@ -4400,7 +4400,7 @@ export const AvatarEyesSet: VariantSet = {
         <div className="absolute left-[0px] w-[160px] top-[0px] bottom-[0px]">
           <div
             className="absolute left-[52px] w-[56px] top-[81.83px] h-[22.86px]"
-            style={{ background: `url(${img('face-eyes')}) 0% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+            style={{ background: `url(${img('face-eyes')}) 0% 69.19% / 300.03% 714.29% no-repeat` }}
           />
         </div>
       </Tap>
@@ -4414,7 +4414,7 @@ export const AvatarEyesSet: VariantSet = {
           <div className="absolute left-[63.84px] w-[9.46px] top-[95.77px] h-[5.83px] bg-[#ffffff] rounded-full" />
           <div
             className="absolute left-[52px] w-[56px] top-[81.83px] h-[22.86px]"
-            style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+            style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
           />
         </div>
       </Tap>
@@ -4428,7 +4428,7 @@ export const AvatarEyesSet: VariantSet = {
           <div className="absolute left-[62.24px] w-[12.09px] top-[94.96px] h-[6.31px] bg-[#ffffff] rounded-full" />
           <div
             className="absolute left-[52px] w-[56px] top-[81.83px] h-[22.86px]"
-            style={{ background: `url(${img('face-eyes')}) 100% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+            style={{ background: `url(${img('face-eyes')}) 100% 69.19% / 300.03% 714.29% no-repeat` }}
           />
         </div>
       </Tap>
@@ -4444,7 +4444,7 @@ export const AvatarMouthSet: VariantSet = {
         <div className="absolute left-[0px] w-[160px] top-[0px] bottom-[0px]">
           <div
             className="absolute left-[63px] w-[34px] top-[101.7px] h-[12.6px]"
-            style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+            style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
           />
         </div>
       </Tap>
@@ -4456,7 +4456,7 @@ export const AvatarMouthSet: VariantSet = {
         <div className="absolute left-[0px] w-[160px] top-[0px] bottom-[0px]">
           <div
             className="absolute left-[63px] w-[34px] top-[101.7px] h-[12.6px]"
-            style={{ background: `url(${img('face-mouths')}) 49.99% 31.25% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+            style={{ background: `url(${img('face-mouths')}) 49.99% 31.25% / 300.03% 833.33% no-repeat` }}
           />
         </div>
       </Tap>
@@ -4468,7 +4468,7 @@ export const AvatarMouthSet: VariantSet = {
         <div className="absolute left-[0px] w-[160px] top-[0px] bottom-[0px]">
           <div
             className="absolute left-[63px] w-[34px] top-[101.7px] h-[12.6px]"
-            style={{ background: `url(${img('face-mouths')}) 100% 31.25% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+            style={{ background: `url(${img('face-mouths')}) 100% 31.25% / 300.03% 833.33% no-repeat` }}
           />
         </div>
       </Tap>
@@ -4480,7 +4480,7 @@ export const AvatarMouthSet: VariantSet = {
         <div className="absolute left-[0px] w-[160px] top-[0px] bottom-[0px]">
           <div
             className="absolute left-[63px] w-[34px] top-[101.7px] h-[12.6px]"
-            style={{ background: `url(${img('face-mouths')}) 0% 74.43% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+            style={{ background: `url(${img('face-mouths')}) 0% 74.43% / 300.03% 833.33% no-repeat` }}
           />
         </div>
       </Tap>
@@ -4492,7 +4492,7 @@ export const AvatarMouthSet: VariantSet = {
         <div className="absolute left-[0px] w-[160px] top-[0px] bottom-[0px]">
           <div
             className="absolute left-[63px] w-[34px] top-[101.7px] h-[12.6px]"
-            style={{ background: `url(${img('face-mouths')}) 49.99% 74.43% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+            style={{ background: `url(${img('face-mouths')}) 49.99% 74.43% / 300.03% 833.33% no-repeat` }}
           />
         </div>
       </Tap>
@@ -4504,7 +4504,7 @@ export const AvatarMouthSet: VariantSet = {
         <div className="absolute left-[0px] w-[160px] top-[0px] bottom-[0px]">
           <div
             className="absolute left-[63px] w-[34px] top-[101.7px] h-[12.6px]"
-            style={{ background: `url(${img('face-mouths')}) 100% 74.43% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+            style={{ background: `url(${img('face-mouths')}) 100% 74.43% / 300.03% 833.33% no-repeat` }}
           />
         </div>
       </Tap>
@@ -4657,7 +4657,7 @@ export const AvatarEyesPlainSet: VariantSet = {
           <div className="absolute left-[60.81px] w-[12.09px] top-[95.4px] h-[4.86px] bg-[#ffffff] rounded-full" />
           <div
             className="absolute left-[52px] w-[56px] top-[83.83px] h-[22.86px]"
-            style={{ background: `url(${img('face-eyes')}) 0% 30.81% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+            style={{ background: `url(${img('face-eyes')}) 0% 30.81% / 300.03% 714.29% no-repeat` }}
           />
         </div>
       </Tap>
@@ -4671,7 +4671,7 @@ export const AvatarEyesPlainSet: VariantSet = {
           <div className="absolute left-[62.79px] w-[11.57px] top-[93.81px] h-[6.31px] bg-[#ffffff] rounded-full" />
           <div
             className="absolute left-[52px] w-[56px] top-[83.83px] h-[22.86px]"
-            style={{ background: `url(${img('face-eyes')}) 49.99% 30.81% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+            style={{ background: `url(${img('face-eyes')}) 49.99% 30.81% / 300.03% 714.29% no-repeat` }}
           />
         </div>
       </Tap>
@@ -4685,7 +4685,7 @@ export const AvatarEyesPlainSet: VariantSet = {
           <div className="absolute left-[61.67px] w-[12.09px] top-[95.93px] h-[4.37px] bg-[#ffffff] rounded-full" />
           <div
             className="absolute left-[52px] w-[56px] top-[83.83px] h-[22.86px]"
-            style={{ background: `url(${img('face-eyes')}) 100% 30.81% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+            style={{ background: `url(${img('face-eyes')}) 100% 30.81% / 300.03% 714.29% no-repeat` }}
           />
         </div>
       </Tap>
@@ -4697,7 +4697,7 @@ export const AvatarEyesPlainSet: VariantSet = {
         <div className="absolute left-[0px] w-[160px] top-[0px] bottom-[0px]">
           <div
             className="absolute left-[52px] w-[56px] top-[83.83px] h-[22.86px]"
-            style={{ background: `url(${img('face-eyes')}) 0% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+            style={{ background: `url(${img('face-eyes')}) 0% 69.19% / 300.03% 714.29% no-repeat` }}
           />
         </div>
       </Tap>
@@ -4711,7 +4711,7 @@ export const AvatarEyesPlainSet: VariantSet = {
           <div className="absolute left-[63.84px] w-[9.46px] top-[97.77px] h-[5.83px] bg-[#ffffff] rounded-full" />
           <div
             className="absolute left-[52px] w-[56px] top-[83.83px] h-[22.86px]"
-            style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+            style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
           />
         </div>
       </Tap>
@@ -4725,7 +4725,7 @@ export const AvatarEyesPlainSet: VariantSet = {
           <div className="absolute left-[62.24px] w-[12.09px] top-[96.96px] h-[6.31px] bg-[#ffffff] rounded-full" />
           <div
             className="absolute left-[52px] w-[56px] top-[83.83px] h-[22.86px]"
-            style={{ background: `url(${img('face-eyes')}) 100% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+            style={{ background: `url(${img('face-eyes')}) 100% 69.19% / 300.03% 714.29% no-repeat` }}
           />
         </div>
       </Tap>
@@ -5225,14 +5225,14 @@ export const PickerOptionSet: VariantSet = {
   'المختار=1': ({ className, on }) => (
     <>
       <Tap on={on} className={cx(className, '')}>
-        <div className="absolute left-[244px] w-[109px] top-[0px] h-[109px] rounded-[16px] outline-[2px] outline-solid outline-action-primary" />
+        <div className="absolute right-[0px] w-[109px] top-[0px] h-[109px] rounded-[16px] outline-[2px] outline-solid outline-action-primary" />
       </Tap>
     </>
   ),
   'المختار=2': ({ className, on }) => (
     <>
       <Tap on={on} className={cx(className, '')}>
-        <div className="absolute left-[122px] w-[109px] top-[0px] h-[109px] rounded-[16px] outline-[2px] outline-solid outline-action-primary" />
+        <div className="absolute left-[calc(50%-54.5px)] w-[109px] top-[0px] h-[109px] rounded-[16px] outline-[2px] outline-solid outline-action-primary" />
       </Tap>
     </>
   ),
@@ -5246,14 +5246,14 @@ export const PickerOptionSet: VariantSet = {
   'المختار=4': ({ className, on }) => (
     <>
       <Tap on={on} className={cx(className, '')}>
-        <div className="absolute left-[244px] w-[109px] top-[121px] h-[109px] rounded-[16px] outline-[2px] outline-solid outline-action-primary" />
+        <div className="absolute right-[0px] w-[109px] top-[121px] h-[109px] rounded-[16px] outline-[2px] outline-solid outline-action-primary" />
       </Tap>
     </>
   ),
   'المختار=5': ({ className, on }) => (
     <>
       <Tap on={on} className={cx(className, '')}>
-        <div className="absolute left-[122px] w-[109px] top-[121px] h-[109px] rounded-[16px] outline-[2px] outline-solid outline-action-primary" />
+        <div className="absolute left-[calc(50%-54.5px)] w-[109px] top-[121px] h-[109px] rounded-[16px] outline-[2px] outline-solid outline-action-primary" />
       </Tap>
     </>
   ),
@@ -5271,14 +5271,14 @@ export const PickerAccessorySet: VariantSet = {
   'المختار=0': ({ className, on }) => (
     <>
       <Tap on={on} className={cx(className, '')}>
-        <div className="absolute left-[244px] w-[109px] top-[0px] h-[109px] rounded-[16px] outline-[2px] outline-solid outline-action-primary" />
+        <div className="absolute right-[0px] w-[109px] top-[0px] h-[109px] rounded-[16px] outline-[2px] outline-solid outline-action-primary" />
       </Tap>
     </>
   ),
   'المختار=1': ({ className, on }) => (
     <>
       <Tap on={on} className={cx(className, '')}>
-        <div className="absolute left-[122px] w-[109px] top-[0px] h-[109px] rounded-[16px] outline-[2px] outline-solid outline-action-primary" />
+        <div className="absolute left-[calc(50%-54.5px)] w-[109px] top-[0px] h-[109px] rounded-[16px] outline-[2px] outline-solid outline-action-primary" />
       </Tap>
     </>
   ),
@@ -5292,14 +5292,14 @@ export const PickerAccessorySet: VariantSet = {
   'المختار=6': ({ className, on }) => (
     <>
       <Tap on={on} className={cx(className, '')}>
-        <div className="absolute left-[244px] w-[109px] top-[121px] h-[109px] rounded-[16px] outline-[2px] outline-solid outline-action-primary" />
+        <div className="absolute right-[0px] w-[109px] top-[121px] h-[109px] rounded-[16px] outline-[2px] outline-solid outline-action-primary" />
       </Tap>
     </>
   ),
   'المختار=3': ({ className, on }) => (
     <>
       <Tap on={on} className={cx(className, '')}>
-        <div className="absolute left-[122px] w-[109px] top-[121px] h-[109px] rounded-[16px] outline-[2px] outline-solid outline-action-primary" />
+        <div className="absolute left-[calc(50%-54.5px)] w-[109px] top-[121px] h-[109px] rounded-[16px] outline-[2px] outline-solid outline-action-primary" />
       </Tap>
     </>
   ),

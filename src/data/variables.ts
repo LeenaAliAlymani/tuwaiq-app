@@ -151,6 +151,7 @@ export const initialVariables: Record<string, Primitive> = {
   'nav/search-from': 'discover',
   'nav/form-from': 'details',
   'nav/qr-from': 'trainee',
+  'attendance/excuse': '',
   'nav/attendance-from': 'trainee',
   'nav/camp-from': 'trainee',
   'nav/content-from': 'camp',

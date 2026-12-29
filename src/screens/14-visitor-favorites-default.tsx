@@ -29,12 +29,12 @@ export default function Screen14VisitorFavoritesDefault() {
       <div className="relative w-full flex-1 min-h-0 flex flex-col gap-[16px] items-start pt-[4px] pr-[20px] pl-[20px] overflow-y-auto overscroll-contain scrollbar-none">
         <div className="relative w-full shrink-0 flex flex-col gap-[4px] items-start">
           <Tap
-            className="relative w-full shrink-0 flex flex-col items-start bg-surface-sheet rounded-[20px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
+            className="relative w-full shrink-0 min-h-[364px] flex flex-col items-start bg-surface-sheet rounded-[20px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
             style={{ boxShadow: '0px 2px 8px 0px var(--shadow-brand-6)' }}
             on={[set('nav/details-from', 'favorites'), go('13-visitor-activitydetails-open', 'forward')]}
           >
             <CoverData v="default" className="relative w-full h-[124px] shrink-0" />
-            <div className="relative w-full shrink-0 flex flex-col gap-[10px] items-start pt-[14px] pb-[14px] pr-[16px] pl-[16px] overflow-hidden">
+            <div className="relative w-full grow shrink-0 flex flex-col gap-[10px] items-start pt-[14px] pb-[14px] pr-[16px] pl-[16px] overflow-hidden">
               <div className="relative h-[24px] shrink-0 flex justify-end items-center pr-[12px] pl-[12px] bg-type-camp rounded-full overflow-hidden">
                 <p className="shrink-0 text-right whitespace-nowrap text-[12px] font-medium leading-[16px] text-text-primary">معسكر</p>
               </div>
@@ -55,7 +55,7 @@ export default function Screen14VisitorFavoritesDefault() {
                 <Art name="users-16" className="relative text-icon-default" />
                 <p className="flex-1 min-w-0 text-right text-[14px] font-normal leading-[20px] text-text-primary">الفئة: كبار</p>
               </div>
-              <div className="relative w-full h-[1px] shrink-0 bg-border-default" />
+              <div className="relative w-full mt-auto h-[1px] shrink-0 bg-border-default" />
               <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-center">
                 <p className="flex-1 min-w-0 text-right text-[14px] font-semibold leading-[20px] text-text-primary">يبدأ الأحد 10 يناير</p>
                 <div className="relative shrink-0 h-[24px] flex justify-start items-center pr-[10px] pl-[10px] bg-surface-success rounded-full">
@@ -84,12 +84,12 @@ export default function Screen14VisitorFavoritesDefault() {
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[4px] items-start">
           <Tap
-            className="relative w-full shrink-0 flex flex-col items-start bg-surface-sheet rounded-[20px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
+            className="relative w-full shrink-0 min-h-[364px] flex flex-col items-start bg-surface-sheet rounded-[20px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden"
             style={{ boxShadow: '0px 2px 8px 0px var(--shadow-brand-6)' }}
             on={[set('nav/details-from', 'favorites'), go('13-visitor-activitydetails-open', 'forward')]}
           >
             <CoverAi v="default" className="relative w-full h-[124px] shrink-0" />
-            <div className="relative w-full shrink-0 flex flex-col gap-[10px] items-start pt-[14px] pb-[14px] pr-[16px] pl-[16px] overflow-hidden">
+            <div className="relative w-full grow shrink-0 flex flex-col gap-[10px] items-start pt-[14px] pb-[14px] pr-[16px] pl-[16px] overflow-hidden">
               <div className="relative h-[24px] shrink-0 flex justify-end items-center pr-[12px] pl-[12px] bg-type-camp rounded-full overflow-hidden">
                 <p className="shrink-0 text-right whitespace-nowrap text-[12px] font-medium leading-[16px] text-text-primary">معسكر</p>
               </div>
@@ -110,7 +110,7 @@ export default function Screen14VisitorFavoritesDefault() {
                 <Art name="users-16" className="relative text-icon-default" />
                 <p className="flex-1 min-w-0 text-right text-[14px] font-normal leading-[20px] text-text-primary">الفئة: كبار</p>
               </div>
-              <div className="relative w-full h-[1px] shrink-0 bg-border-default" />
+              <div className="relative w-full mt-auto h-[1px] shrink-0 bg-border-default" />
               <div className="relative w-full shrink-0 flex gap-[8px] justify-start items-center">
                 <p className="flex-1 min-w-0 text-right text-[14px] font-semibold leading-[20px] text-text-primary">يبدأ الأحد 14 مارس</p>
                 <div className="relative shrink-0 h-[24px] flex justify-start items-center pr-[10px] pl-[10px] bg-surface-success rounded-full">

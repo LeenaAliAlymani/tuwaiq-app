@@ -132,7 +132,7 @@ export default function Screen45ParentAddchildDefault() {
                     <div className="absolute left-[28.15px] w-[4.17px] top-[43.12px] h-[2.57px] bg-[#ffffff] rounded-full" />
                     <div
                       className="absolute left-[22.93px] w-[24.7px] top-[36.97px] h-[10.08px]"
-                      style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+                      style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
                     />
                   </div>
                 </div>
@@ -149,7 +149,7 @@ export default function Screen45ParentAddchildDefault() {
                   <div className="absolute left-[0px] w-[70.56px] top-[0px] bottom-[0px]">
                     <div
                       className="absolute left-[27.78px] w-[14.99px] top-[44.85px] h-[5.56px]"
-                      style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+                      style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
                     />
                   </div>
                 </div>

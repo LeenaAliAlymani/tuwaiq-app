@@ -48,7 +48,7 @@ export default function Screen59ExecutiveHomeDefault() {
                   <div className="absolute left-[22.12px] w-[3.28px] top-[33.88px] h-[2.02px] bg-[#ffffff] rounded-full" />
                   <div
                     className="absolute left-[18.02px] w-[19.4px] top-[29.05px] h-[7.92px]"
-                    style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+                    style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
                   />
                 </div>
               </div>
@@ -65,7 +65,7 @@ export default function Screen59ExecutiveHomeDefault() {
                 <div className="absolute left-[0px] w-[55.44px] top-[0px] bottom-[0px]">
                   <div
                     className="absolute left-[21.83px] w-[11.78px] top-[35.24px] h-[4.37px]"
-                    style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+                    style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
                   />
                 </div>
               </div>

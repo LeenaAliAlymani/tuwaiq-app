@@ -45,14 +45,14 @@ export function ActivityCard({
   return (
     <Tap
       className={cx(
-        'relative shrink-0 flex flex-col items-start bg-surface-sheet rounded-[20px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden',
+        'relative shrink-0 min-h-[364px] flex flex-col items-start bg-surface-sheet rounded-[20px] outline-[1px] outline-solid -outline-offset-[1px] outline-border-default overflow-hidden',
         className,
       )}
       style={{ boxShadow: '0px 2px 8px 0px var(--shadow-brand-6)' }}
       on={on}
     >
       <div className="relative w-full h-[124px] shrink-0" style={{ background: `url(${img(item.photo)}) center / cover no-repeat` }} />
-      <div className="relative w-full shrink-0 flex flex-col gap-[10px] items-start pt-[14px] pb-[14px] pr-[16px] pl-[16px]">
+      <div className="relative w-full grow shrink-0 flex flex-col gap-[10px] items-start pt-[14px] pb-[14px] pr-[16px] pl-[16px]">
         <div className={cx('shrink-0 h-[24px] flex items-center pr-[12px] pl-[12px] rounded-full', toneClass[item.tone])}>
           <p className="whitespace-nowrap text-[12px] font-medium leading-[16px] text-text-primary">{item.kind}</p>
         </div>
@@ -65,7 +65,7 @@ export function ActivityCard({
           <Art name="users-16" className="relative text-icon-default" />
           <p className="flex-1 min-w-0 text-right text-[14px] font-normal leading-[20px] text-text-primary">الفئة: {item.audience}</p>
         </div>
-        <div className="w-full h-[1px] shrink-0 bg-border-default" />
+        <div className="w-full mt-auto h-[1px] shrink-0 bg-border-default" />
         <div className="w-full shrink-0 flex gap-[8px] items-center">
           <p
             className={cx(

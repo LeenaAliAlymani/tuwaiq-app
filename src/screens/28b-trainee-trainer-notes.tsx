@@ -47,7 +47,7 @@ export default function Screen28bTraineeTrainerNotes() {
                   <div className="absolute left-[20.11px] w-[2.98px] top-[30.8px] h-[1.84px] bg-[#ffffff] rounded-full" />
                   <div
                     className="absolute left-[16.38px] w-[17.64px] top-[26.41px] h-[7.2px]"
-                    style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+                    style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
                   />
                 </div>
               </div>
@@ -64,7 +64,7 @@ export default function Screen28bTraineeTrainerNotes() {
                 <div className="absolute left-[0px] w-[50.4px] top-[0px] bottom-[0px]">
                   <div
                     className="absolute left-[19.85px] w-[10.71px] top-[32.04px] h-[3.97px]"
-                    style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+                    style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
                   />
                 </div>
               </div>

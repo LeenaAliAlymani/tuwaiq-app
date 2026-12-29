@@ -1,8 +1,11 @@
 /** 00d-Shared-ToastOverlay-Warning — Figma 768:18870 */
 import { Art, After, Screen } from '../ui';
 import { close } from '../lib/actions';
+import { useVar } from '../lib/store';
 
 export default function Screen00dSharedToastoverlayWarning() {
+  const title = String(useVar('toast/title'));
+  const body = String(useVar('toast/body'));
   return (
     <Screen name="00d-shared-toastoverlay-warning" minHeight={83} overlay className="" on={[close()]}>
       <After seconds={2} on={[close()]} />
@@ -12,10 +15,8 @@ export default function Screen00dSharedToastoverlayWarning() {
       >
         <Art name="alert" className="relative" />
         <div className="relative flex-1 min-w-0 flex flex-col items-end overflow-hidden">
-          <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">حُفظ التحضير</p>
-          <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">
-            وصل للأكاديمية، ورجعناك لصفحة المعسكر.
-          </p>
+          <p className="w-full shrink-0 text-right text-[16px] font-semibold leading-[24px] text-text-primary">{title}</p>
+          <p className="w-full shrink-0 text-right text-[14px] font-normal leading-[20px] text-text-secondary">{body}</p>
         </div>
       </div>
     </Screen>

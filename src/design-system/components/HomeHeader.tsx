@@ -51,7 +51,7 @@ export const HomeHeader = variants('HomeHeader', {
                 <div className="absolute left-[17.56px] w-[2.6px] top-[26.34px] h-[1.6px] bg-[#ffffff] rounded-full" />
                 <div
                   className="absolute left-[14.3px] w-[15.4px] top-[22.5px] h-[6.29px]"
-                  style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+                  style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
                 />
               </div>
             </div>
@@ -68,7 +68,7 @@ export const HomeHeader = variants('HomeHeader', {
               <div className="absolute left-[0px] w-[44px] top-[0px] bottom-[0px]">
                 <div
                   className="absolute left-[17.33px] w-[9.35px] top-[27.97px] h-[3.47px]"
-                  style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+                  style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
                 />
               </div>
             </div>
@@ -137,7 +137,7 @@ export const HomeHeader = variants('HomeHeader', {
                 <div className="absolute left-[17.56px] w-[2.6px] top-[26.34px] h-[1.6px] bg-[#ffffff] rounded-full" />
                 <div
                   className="absolute left-[14.3px] w-[15.4px] top-[22.5px] h-[6.29px]"
-                  style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+                  style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
                 />
               </div>
             </div>
@@ -154,7 +154,7 @@ export const HomeHeader = variants('HomeHeader', {
               <div className="absolute left-[0px] w-[44px] top-[0px] bottom-[0px]">
                 <div
                   className="absolute left-[17.33px] w-[9.35px] top-[27.97px] h-[3.47px]"
-                  style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+                  style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
                 />
               </div>
             </div>

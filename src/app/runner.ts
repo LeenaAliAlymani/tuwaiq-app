@@ -9,7 +9,7 @@ export type ChangeVariant = (set: string, variant: string) => void;
 export function run(actions: Action[], change?: ChangeVariant): void {
   let moved = false;
   const exec = (list: Action[]) => {
-    for (const a of list) {
+    for (const [i, a] of list.entries()) {
       switch (a.type) {
         case 'set':
           setVar(a.name, evaluate(a.value));
@@ -32,7 +32,8 @@ export function run(actions: Action[], change?: ChangeVariant): void {
           break;
         }
         default:
-          if (moved) break;
+          // إشعار بعد الانتقال يظهر فوق الشاشة الجديدة
+          if (moved && !(a.type === 'open' && list[i - 1]?.type === 'go')) break;
           moved = true;
           if (a.type === 'go') goTo(a.to, a.transition);
           else if (a.type === 'open') openOverlay(a.to);

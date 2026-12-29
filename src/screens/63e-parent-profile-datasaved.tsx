@@ -98,7 +98,6 @@ export default function Screen63eParentProfileDatasaved() {
                           className="absolute left-[16.38px] w-[17.64px] top-[26.41px] h-[7.2px]"
                           style={{
                             background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`,
-                            mixBlendMode: 'multiply',
                           }}
                         />
                       </div>
@@ -118,7 +117,6 @@ export default function Screen63eParentProfileDatasaved() {
                           className="absolute left-[19.85px] w-[10.71px] top-[32.04px] h-[3.97px]"
                           style={{
                             background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`,
-                            mixBlendMode: 'multiply',
                           }}
                         />
                       </div>
@@ -186,7 +184,6 @@ export default function Screen63eParentProfileDatasaved() {
                           className="absolute left-[13px] w-[14px] top-[20.46px] h-[5.71px]"
                           style={{
                             background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`,
-                            mixBlendMode: 'multiply',
                           }}
                         />
                       </div>
@@ -206,7 +203,6 @@ export default function Screen63eParentProfileDatasaved() {
                           className="absolute left-[15.75px] w-[8.5px] top-[25.42px] h-[3.15px]"
                           style={{
                             background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`,
-                            mixBlendMode: 'multiply',
                           }}
                         />
                       </div>

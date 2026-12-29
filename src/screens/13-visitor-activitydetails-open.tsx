@@ -273,6 +273,7 @@ export default function Screen13VisitorActivitydetailsOpen() {
                   and(eq(ref('user/home'), 'guest'), not(ref('user/signed'))),
                   [set('nav/login-from', 'details'), open('sheet-09f-guest-loginrequired', 'sheet')],
                 ],
+                [eq(ref('user/home'), 'guest'), [go('16-applicant-profile-incomplete', 'forward')]],
                 [true, [go('18-applicant-review-default', 'forward')]],
               ),
             ],

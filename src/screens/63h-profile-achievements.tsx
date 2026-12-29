@@ -74,7 +74,6 @@ export default function Screen63hProfileAchievements() {
                               className="absolute left-[19.5px] w-[21px] top-[30.69px] h-[8.57px]"
                               style={{
                                 background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`,
-                                mixBlendMode: 'multiply',
                               }}
                             />
                           </div>
@@ -94,7 +93,6 @@ export default function Screen63hProfileAchievements() {
                               className="absolute left-[23.63px] w-[12.75px] top-[38.14px] h-[4.73px]"
                               style={{
                                 background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`,
-                                mixBlendMode: 'multiply',
                               }}
                             />
                           </div>

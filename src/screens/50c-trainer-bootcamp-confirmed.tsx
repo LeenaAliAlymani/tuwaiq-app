@@ -1,9 +1,12 @@
 /** 50c-Trainer-Bootcamp-Confirmed — Figma 493:26248 */
 import { Art, After, Screen, StatusBarSpace, Tap } from '../ui';
 import { go, when, ref, eq } from '../lib/actions';
+import { useVar } from '../lib/store';
 import { Button, ConfirmationToast, StatusTag, TopBar } from '../design-system/components';
 
 export default function Screen50cTrainerBootcampConfirmed() {
+  const title = String(useVar('toast/title'));
+  const body = String(useVar('toast/body'));
   return (
     <Screen name="50c-trainer-bootcamp-confirmed" size="wide" layout="flex flex-col items-start" className="bg-surface-base">
       <After seconds={2.5} on={[go('50b-trainer-bootcamp-default', 'fade')]} />
@@ -109,7 +112,7 @@ export default function Screen50cTrainerBootcampConfirmed() {
       <ConfirmationToast
         v="default"
         className="absolute left-[20px] right-[20px] top-[calc(62px+var(--dt))] min-h-[60px]"
-        t={['حُفظ التحضير', 'وصل للأكاديمية، ورجعناك لصفحة المعسكر.']}
+        t={[title, body]}
       />
     </Screen>
   );

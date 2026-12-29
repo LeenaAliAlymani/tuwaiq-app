@@ -47,7 +47,7 @@ export default function Screen51TrainerTraineerecordDefault() {
                   <div className="absolute left-[25.54px] w-[3.79px] top-[38.31px] h-[2.33px] bg-[#ffffff] rounded-full" />
                   <div
                     className="absolute left-[20.8px] w-[22.4px] top-[32.73px] h-[9.14px]"
-                    style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+                    style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
                   />
                 </div>
               </div>
@@ -64,7 +64,7 @@ export default function Screen51TrainerTraineerecordDefault() {
                 <div className="absolute left-[0px] w-[64px] top-[0px] bottom-[0px]">
                   <div
                     className="absolute left-[25.2px] w-[13.6px] top-[40.68px] h-[5.04px]"
-                    style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+                    style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
                   />
                 </div>
               </div>

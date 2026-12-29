@@ -53,7 +53,7 @@ export default function Screen46bParentChildprofileNoura() {
                   <div className="absolute left-[15.96px] w-[2.37px] top-[23.94px] h-[1.46px] bg-[#ffffff] rounded-full" />
                   <div
                     className="absolute left-[13px] w-[14px] top-[20.46px] h-[5.71px]"
-                    style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+                    style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
                   />
                 </div>
               </div>
@@ -70,7 +70,7 @@ export default function Screen46bParentChildprofileNoura() {
                 <div className="absolute left-[0px] w-[40px] top-[0px] bottom-[0px]">
                   <div
                     className="absolute left-[15.75px] w-[8.5px] top-[25.42px] h-[3.15px]"
-                    style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+                    style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
                   />
                 </div>
               </div>

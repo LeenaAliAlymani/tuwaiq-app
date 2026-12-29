@@ -34,7 +34,7 @@ export const AvatarCharacter = variants('AvatarCharacter', {
             <div className="absolute left-[48.26px] w-[7.15px] top-[73.92px] h-[4.41px] bg-[#ffffff] rounded-full" />
             <div
               className="absolute left-[39.31px] w-[42.34px] top-[63.37px] h-[17.28px]"
-              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
             />
           </div>
         </div>
@@ -51,7 +51,7 @@ export const AvatarCharacter = variants('AvatarCharacter', {
           <div className="absolute left-[0px] w-[120.96px] top-[0px] bottom-[0px]">
             <div
               className="absolute left-[47.63px] w-[25.7px] top-[76.89px] h-[9.53px]"
-              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
             />
           </div>
         </div>
@@ -102,7 +102,7 @@ export const AvatarCharacter = variants('AvatarCharacter', {
             <div className="absolute left-[48.26px] w-[7.15px] top-[73.92px] h-[4.41px] bg-[#ffffff] rounded-full" />
             <div
               className="absolute left-[39.31px] w-[42.34px] top-[63.37px] h-[17.28px]"
-              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
             />
           </div>
         </div>
@@ -119,7 +119,7 @@ export const AvatarCharacter = variants('AvatarCharacter', {
           <div className="absolute left-[0px] w-[120.96px] top-[0px] bottom-[0px]">
             <div
               className="absolute left-[47.63px] w-[25.7px] top-[76.89px] h-[9.53px]"
-              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
             />
           </div>
         </div>
@@ -170,7 +170,7 @@ export const AvatarCharacter = variants('AvatarCharacter', {
             <div className="absolute left-[38.3px] w-[5.68px] top-[57.46px] h-[3.5px] bg-[#ffffff] rounded-full" />
             <div
               className="absolute left-[31.2px] w-[33.6px] top-[49.1px] h-[13.71px]"
-              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
             />
           </div>
         </div>
@@ -187,7 +187,7 @@ export const AvatarCharacter = variants('AvatarCharacter', {
           <div className="absolute left-[0px] w-[96px] top-[0px] bottom-[0px]">
             <div
               className="absolute left-[37.8px] w-[20.4px] top-[61.02px] h-[7.56px]"
-              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
             />
           </div>
         </div>
@@ -238,7 +238,7 @@ export const AvatarCharacter = variants('AvatarCharacter', {
             <div className="absolute left-[47.88px] w-[7.1px] top-[71.83px] h-[4.37px] bg-[#ffffff] rounded-full" />
             <div
               className="absolute left-[39px] w-[42px] top-[61.37px] h-[17.14px]"
-              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
             />
           </div>
         </div>
@@ -255,7 +255,7 @@ export const AvatarCharacter = variants('AvatarCharacter', {
           <div className="absolute left-[0px] w-[120px] top-[0px] bottom-[0px]">
             <div
               className="absolute left-[47.25px] w-[25.5px] top-[76.27px] h-[9.45px]"
-              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
             />
           </div>
         </div>
@@ -306,7 +306,7 @@ export const AvatarCharacter = variants('AvatarCharacter', {
             <div className="absolute left-[60.33px] w-[8.94px] top-[92.39px] h-[5.51px] bg-[#ffffff] rounded-full" />
             <div
               className="absolute left-[49.14px] w-[52.92px] top-[79.22px] h-[21.6px]"
-              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
             />
           </div>
         </div>
@@ -323,7 +323,7 @@ export const AvatarCharacter = variants('AvatarCharacter', {
           <div className="absolute left-[0px] w-[151.2px] top-[0px] bottom-[0px]">
             <div
               className="absolute left-[59.54px] w-[32.13px] top-[96.11px] h-[11.91px]"
-              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
             />
           </div>
         </div>
@@ -374,7 +374,7 @@ export const AvatarCharacter = variants('AvatarCharacter', {
             <div className="absolute left-[76.61px] w-[11.36px] top-[114.93px] h-[6.99px] bg-[#ffffff] rounded-full" />
             <div
               className="absolute left-[62.4px] w-[67.2px] top-[98.19px] h-[27.43px]"
-              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
             />
           </div>
         </div>
@@ -391,7 +391,7 @@ export const AvatarCharacter = variants('AvatarCharacter', {
           <div className="absolute left-[0px] w-[192px] top-[0px] bottom-[0px]">
             <div
               className="absolute left-[75.6px] w-[40.8px] top-[122.04px] h-[15.12px]"
-              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
             />
           </div>
         </div>
@@ -442,7 +442,7 @@ export const AvatarCharacter = variants('AvatarCharacter', {
             <div className="absolute left-[96.53px] w-[14.31px] top-[147.83px] h-[8.81px] bg-[#ffffff] rounded-full" />
             <div
               className="absolute left-[78.62px] w-[84.67px] top-[126.75px] h-[34.56px]"
-              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
             />
           </div>
         </div>
@@ -459,7 +459,7 @@ export const AvatarCharacter = variants('AvatarCharacter', {
           <div className="absolute left-[0px] w-[241.92px] top-[0px] bottom-[0px]">
             <div
               className="absolute left-[95.26px] w-[51.41px] top-[153.77px] h-[19.05px]"
-              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
             />
           </div>
         </div>
@@ -510,7 +510,7 @@ export const AvatarCharacter = variants('AvatarCharacter', {
             <div className="absolute left-[38.3px] w-[5.68px] top-[57.46px] h-[3.5px] bg-[#ffffff] rounded-full" />
             <div
               className="absolute left-[31.2px] w-[33.6px] top-[49.1px] h-[13.71px]"
-              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+              style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
             />
           </div>
         </div>
@@ -527,7 +527,7 @@ export const AvatarCharacter = variants('AvatarCharacter', {
           <div className="absolute left-[0px] w-[96px] top-[0px] bottom-[0px]">
             <div
               className="absolute left-[37.8px] w-[20.4px] top-[61.02px] h-[7.56px]"
-              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat`, mixBlendMode: 'multiply' }}
+              style={{ background: `url(${img('face-mouths')}) 0% 31.25% / 300.03% 833.33% no-repeat` }}
             />
           </div>
         </div>

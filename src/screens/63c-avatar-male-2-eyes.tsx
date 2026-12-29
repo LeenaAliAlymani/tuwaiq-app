@@ -51,7 +51,7 @@ export default function Screen63cAvatarMale2Eyes() {
                 <div className="absolute left-[99.58px] w-[19.8px] top-[156.22px] h-[7.95px] bg-[#ffffff] rounded-full" />
                 <div
                   className="absolute left-[85.15px] w-[91.7px] top-[137.27px] h-[37.43px]"
-                  style={{ background: `url(${img('face-eyes')}) 0% 30.81% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+                  style={{ background: `url(${img('face-eyes')}) 0% 30.81% / 300.03% 714.29% no-repeat` }}
                 />
               </div>
             </div>
@@ -67,7 +67,7 @@ export default function Screen63cAvatarMale2Eyes() {
                 <div className="absolute left-[102.82px] w-[18.94px] top-[153.62px] h-[10.34px] bg-[#ffffff] rounded-full" />
                 <div
                   className="absolute left-[85.15px] w-[91.7px] top-[137.27px] h-[37.43px]"
-                  style={{ background: `url(${img('face-eyes')}) 49.99% 30.81% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+                  style={{ background: `url(${img('face-eyes')}) 49.99% 30.81% / 300.03% 714.29% no-repeat` }}
                 />
               </div>
             </div>
@@ -83,7 +83,7 @@ export default function Screen63cAvatarMale2Eyes() {
                 <div className="absolute left-[100.98px] w-[19.8px] top-[157.08px] h-[7.16px] bg-[#ffffff] rounded-full" />
                 <div
                   className="absolute left-[85.15px] w-[91.7px] top-[137.27px] h-[37.43px]"
-                  style={{ background: `url(${img('face-eyes')}) 100% 30.81% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+                  style={{ background: `url(${img('face-eyes')}) 100% 30.81% / 300.03% 714.29% no-repeat` }}
                 />
               </div>
             </div>
@@ -97,7 +97,7 @@ export default function Screen63cAvatarMale2Eyes() {
               <div className="absolute left-[0px] w-[262px] top-[0px] bottom-[0px]">
                 <div
                   className="absolute left-[85.15px] w-[91.7px] top-[137.27px] h-[37.43px]"
-                  style={{ background: `url(${img('face-eyes')}) 0% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+                  style={{ background: `url(${img('face-eyes')}) 0% 69.19% / 300.03% 714.29% no-repeat` }}
                 />
               </div>
             </div>
@@ -113,7 +113,7 @@ export default function Screen63cAvatarMale2Eyes() {
                 <div className="absolute left-[104.54px] w-[15.5px] top-[160.1px] h-[9.54px] bg-[#ffffff] rounded-full" />
                 <div
                   className="absolute left-[85.15px] w-[91.7px] top-[137.27px] h-[37.43px]"
-                  style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+                  style={{ background: `url(${img('face-eyes')}) 49.99% 69.19% / 300.03% 714.29% no-repeat` }}
                 />
               </div>
             </div>
@@ -129,7 +129,7 @@ export default function Screen63cAvatarMale2Eyes() {
                 <div className="absolute left-[101.92px] w-[19.8px] top-[158.77px] h-[10.34px] bg-[#ffffff] rounded-full" />
                 <div
                   className="absolute left-[85.15px] w-[91.7px] top-[137.27px] h-[37.43px]"
-                  style={{ background: `url(${img('face-eyes')}) 100% 69.19% / 300.03% 714.29% no-repeat`, mixBlendMode: 'multiply' }}
+                  style={{ background: `url(${img('face-eyes')}) 100% 69.19% / 300.03% 714.29% no-repeat` }}
                 />
               </div>
             </div>

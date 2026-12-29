@@ -16,7 +16,7 @@ export default function Screen23bTraineeHomeSessiontimer() {
       <Art name="pixel-stairs" className="absolute left-[-30px] top-[calc(24px+var(--dt))] text-art-sky opacity-[0.7]" />
       <Art name="pixel-wave" className="absolute right-[-149px] bottom-[calc(184px+var(--sab))] text-art-sky opacity-[0.7]" />
       <div className="absolute inset-x-0 top-[calc(131px+var(--dt))] bottom-0 flex flex-col items-center overflow-y-auto overscroll-contain scrollbar-none">
-        <div className={cx('relative w-full shrink-0 pr-[20px] pl-[20px]', done && 'pt-[16px]')}>
+        <div className={cx('relative w-full shrink-0 pr-[20px] pl-[20px]', done ? 'pt-[20px]' : 'pt-[4px]')}>
           <StreakCard from="trainee" />
         </div>
         <div className="relative w-full shrink-0 flex flex-col gap-[8px] items-end pt-[12px] pr-[20px] pl-[20px]">
