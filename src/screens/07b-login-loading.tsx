@@ -1,9 +1,20 @@
 /** 07b-Login-Loading — Figma 449:25871 */
+import { useEffect, useRef } from 'react';
+import { current, goTo, useNav } from '../app/navigation';
 import { Art, After, Screen, Swap, TextField, img } from '../ui';
 import { change, open, set } from '../lib/actions';
 import { MCheckbox, MDivider } from '../design-system/components';
 
+const SLUG = '07b-login-loading';
+
 export default function Screen07bLoginLoading() {
+  // إغلاق نافذة بصمة الوجه بدون اختيار يعني «لاحقًا»: نكمل إلى الرئيسية بدل البقاء على التحميل
+  const { overlays } = useNav();
+  const sheetShown = useRef(false);
+  useEffect(() => {
+    if (overlays.length) sheetShown.current = true;
+    else if (sheetShown.current && current() === SLUG) goTo('23-trainee-home-default', 'fade');
+  }, [overlays.length]);
   return (
     <Screen name="07b-login-loading" minHeight={793} className="bg-surface-canvas">
       <After seconds={1.5} on={[set('nav/faceid-from', 'login'), open('sheet-07e-login-enablefaceid-sheet', 'sheet')]} />
